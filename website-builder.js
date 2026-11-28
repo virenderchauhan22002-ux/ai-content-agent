@@ -1,6 +1,21 @@
 const express = require("express");
 const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
+const archiver = require("archiver");
+const multer = require("multer");
+const unzipper = require("unzipper");
+const {
+    upload,
+    getProjectDirectory,
+    getSafeAssetPath,
+    deleteProjectAssets,
+    putAsset,
+    getAsset,
+    listAssets
+} = require("./website-builder-storage");
 const { getAuth } = require("firebase-admin/auth");
+const { getApp } = require("firebase-admin/app");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 
 const router = express.Router();
@@ -18,7 +33,9 @@ router.setWebsiteGenerator = function (generator) {
 const db = getFirestore();
 const firebaseAuth = getAuth();
 
-const MAX_PROJECT_BYTES = 70 * 1024;
+const MAX_PROJECT_BYTES = 700 * 1024;
+// A plan stuck in "generating" (e.g. server restarted mid-request) can be retried after this time.
+const GENERATION_LOCK_TIMEOUT_MS = 10 * 60 * 1000;
 
 function requireFirebaseUser(req, res, next) {
     const authorization = req.headers.authorization || "";
@@ -60,7 +77,7 @@ function validateFiles(files) {
     const size = Buffer.byteLength(JSON.stringify(files), "utf8");
 
     if (size > MAX_PROJECT_BYTES) {
-        return "Website files are too large. Maximum size is 70 KB.";
+        return "Website files are too large. Maximum size is 700 KB.";
     }
 
     return null;
@@ -69,6 +86,85 @@ function validateFiles(files) {
 function cleanTitle(value) {
     if (typeof value !== "string") return "";
     return value.trim().slice(0, 80);
+}
+
+
+// Verify that the signed-in user owns the requested website project.
+async function requireOwnedWebsiteProject(req, res, next) {
+    try {
+        const ref = db.collection("websiteProjects").doc(req.params.projectId);
+        const snapshot = await ref.get();
+
+        if (!snapshot.exists || snapshot.data().ownerUid !== req.user.uid) {
+            return res.status(404).json({
+                success: false,
+                message: "Website project not found."
+            });
+        }
+
+        req.websiteProjectRef = ref;
+        req.websiteProject = snapshot.data();
+        next();
+    } catch (error) {
+        console.error("Website ownership check failed:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Could not verify website project."
+        });
+    }
+}
+
+function hasValidAssetSignature(buffer, mime) {
+    if (!Buffer.isBuffer(buffer) || buffer.length < 4) return false;
+
+    const data = buffer.subarray(0, 16);
+
+    if (mime === "image/jpeg") {
+        return data.length >= 3 &&
+            data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff;
+    }
+
+    if (mime === "image/png") {
+        return data.length >= 8 &&
+            data.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+    }
+
+    if (mime === "image/gif") {
+        return data.subarray(0, 6).toString("ascii") === "GIF87a" ||
+            data.subarray(0, 6).toString("ascii") === "GIF89a";
+    }
+
+    if (mime === "image/webp") {
+        return data.length >= 12 &&
+            data.toString("ascii", 0, 4) === "RIFF" &&
+            data.toString("ascii", 8, 12) === "WEBP";
+    }
+
+    if (mime === "video/mp4" || mime === "video/quicktime") {
+        return data.length >= 12 &&
+            data.toString("ascii", 4, 8) === "ftyp";
+    }
+
+    if (mime === "video/webm") {
+        return data.length >= 4 &&
+            data.subarray(0, 4).equals(Buffer.from([0x1a,0x45,0xdf,0xa3]));
+    }
+
+    return false;
+}
+function getAssetMime(filename) {
+    const ext = path.extname(filename).toLowerCase();
+    const types = {
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".png": "image/png",
+        ".webp": "image/webp",
+        ".gif": "image/gif",
+        ".mp4": "video/mp4",
+        ".webm": "video/webm",
+        ".mov": "video/quicktime"
+    };
+    return types[ext] || "application/octet-stream";
 }
 
 router.use(requireFirebaseUser);
@@ -471,12 +567,19 @@ router.post("/plans/:planId/generate", async (req, res) => {
                 };
             }
 
-            if (saved.status === "generating") {
+            const lockUpdatedAt = saved.updatedAt && typeof saved.updatedAt.toMillis === "function"
+                ? saved.updatedAt.toMillis()
+                : 0;
+            const staleGenerating =
+                saved.status === "generating" &&
+                Date.now() - lockUpdatedAt > GENERATION_LOCK_TIMEOUT_MS;
+
+            if (saved.status === "generating" && !staleGenerating) {
                 return { error: "generating" };
             }
 
             if (
-                saved.status !== "approved" ||
+                (saved.status !== "approved" && !staleGenerating) ||
                 saved.readyForApproval !== true ||
                 !saved.plan ||
                 typeof saved.plan !== "object"
@@ -646,6 +749,12 @@ router.post("/plans/:planId/generate", async (req, res) => {
                 generatedAt: FieldValue.serverTimestamp(),
                 updatedAt: FieldValue.serverTimestamp()
             });
+        });
+
+        console.log("Website project saved:", {
+            projectId: reservedProjectId,
+            ownerUidSuffix: String(req.user.uid).slice(-6),
+            planId
         });
 
         return res.status(201).json({
@@ -820,7 +929,7 @@ router.post("/generate", async (req, res) => {
     }
 });
 
-// AI edit an existing website and return an unsaved draft
+// AI edit an existing website and return a validated unsaved draft.
 router.post("/:projectId/edit", async (req, res) => {
     try {
         if (!websiteGenerator) {
@@ -871,85 +980,142 @@ router.post("/:projectId/edit", async (req, res) => {
             });
         }
 
-        const existingCss = typeof existingProject.files.css === "string"
-            ? existingProject.files.css
-            : "";
-
-        if (existingCss.length > 18000) {
-            return res.status(413).json({
-                success: false,
-                message: "This website's CSS is too large for the current AI Edit limit. Manual editing is still available."
-            });
-        }
+        const existingFiles = {
+            html: existingProject.files.html || "",
+            css: existingProject.files.css || "",
+            js: existingProject.files.js || ""
+        };
 
         const aiPrompt = `
-You are an expert CSS website designer.
+You are an expert full-stack website developer.
 
-Update ONLY the existing CSS according to the user's instructions.
+Modify the user's EXISTING website according to the requested instructions.
 
-Rules:
-1. Make only the requested visual changes.
-2. Preserve all unrelated existing CSS.
-3. Do not generate or modify HTML or JavaScript.
-4. Return the COMPLETE updated CSS.
-5. Return ONLY valid JSON without Markdown fences.
-6. Required structure: {"css":"complete updated CSS"}
+Existing website files:
+HTML:
+${existingFiles.html}
 
-Website title:
-${existingProject.title}
+CSS:
+${existingFiles.css}
 
-Existing CSS:
-${existingCss}
+JavaScript:
+${existingFiles.js}
 
-User's requested changes:
+User instructions:
 ${editPrompt.trim()}
+
+STRICT RULES:
+1. Make only the changes requested by the user.
+2. Preserve unrelated existing functionality and design.
+3. You may modify HTML, CSS and JavaScript when necessary.
+4. Preserve existing working features.
+5. Return only changed files. For unchanged files return null.
+6. Every changed file must contain its COMPLETE updated content.
+7. Return valid JSON only, without Markdown fences.
+8. Do not claim that the changes have been tested.
+
+Required JSON structure:
+{
+  "summary": "Short explanation of changes",
+  "changes": {
+    "html": null,
+    "css": null,
+    "js": null
+  }
+}
 `;
 
-        const aiResult = await websiteGenerator(aiPrompt);
+        const aiResult = await websiteGenerator(aiPrompt, {
+            responseType: "edit"
+        });
+
+        if (typeof aiResult !== "string" || !aiResult.trim()) {
+            throw new Error("AI returned an empty edit response.");
+        }
 
         const cleanedResult = aiResult
             .trim()
             .replace(/^```(?:json)?\s*/i, "")
             .replace(/\s*```$/, "");
 
-        const updatedWebsite = JSON.parse(cleanedResult);
+        const result = JSON.parse(cleanedResult);
 
         if (
-            !updatedWebsite ||
-            typeof updatedWebsite !== "object" ||
-            typeof updatedWebsite.css !== "string" ||
-            !updatedWebsite.css.trim()
+            !result ||
+            typeof result !== "object" ||
+            typeof result.summary !== "string" ||
+            !result.summary.trim() ||
+            !result.changes ||
+            typeof result.changes !== "object" ||
+            Array.isArray(result.changes)
         ) {
-            throw new Error("Invalid AI CSS response.");
+            throw new Error("Invalid AI edit response structure.");
         }
 
-        const title = existingProject.title;
-        const files = {
-            ...existingProject.files,
-            css: updatedWebsite.css
-        };
+        const allowedKeys = ["html", "css", "js"];
+
+        if (Object.keys(result.changes).some(key => !allowedKeys.includes(key))) {
+            throw new Error("AI returned an unsupported file.");
+        }
+
+        const files = { ...existingFiles };
+        let changedCount = 0;
+
+        for (const key of allowedKeys) {
+            const value = result.changes[key];
+
+            if (value === null || value === undefined) {
+                continue;
+            }
+
+            if (typeof value !== "string") {
+                throw new Error("AI returned invalid file content.");
+            }
+
+            files[key] = value;
+            changedCount++;
+        }
+
+        if (changedCount === 0) {
+            throw new Error("AI did not return any file changes.");
+        }
+
+        if (!files.html.trim()) {
+            throw new Error("Website HTML cannot be empty.");
+        }
 
         const filesError = validateFiles(files);
 
-        if (
-            !title ||
-            filesError ||
-            typeof files.html !== "string" ||
-            !files.html.trim()
-        ) {
-            return res.status(502).json({
+        if (filesError) {
+            return res.status(422).json({
                 success: false,
-                message: "AI returned an invalid website draft. Please try again."
+                message: filesError
             });
         }
 
-        // Draft only: original Firestore project remains unchanged.
+        const vm = require("vm");
+
+        try {
+            new vm.Script(files.js, {
+                filename: "website-draft.js"
+            });
+        } catch (error) {
+            return res.status(422).json({
+                success: false,
+                message: "JavaScript syntax validation failed. Saved website remains unchanged."
+            });
+        }
+
         return res.status(200).json({
             success: true,
-            message: "Website edit draft generated successfully.",
+            message: "Website edit draft generated and validated.",
+            summary: result.summary.trim().slice(0, 1000),
+            changedFiles: allowedKeys.filter(
+                key => files[key] !== existingFiles[key]
+            ),
             project: {
                 projectId: req.params.projectId,
-                title,
+                title: existingProject.title,
                 files
             }
         });
@@ -964,6 +1130,376 @@ ${editPrompt.trim()}
     }
 });
 
+// Import a website project from a ZIP archive.
+// Extract only validated website files and supported media into private project storage.
+const zipUpload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 25 * 1024 * 1024, files: 1 },
+    fileFilter: (req, file, cb) => {
+        if (path.extname(file.originalname).toLowerCase() !== ".zip") {
+            return cb(new Error("Only ZIP files are accepted."));
+        }
+        cb(null, true);
+    }
+});
+
+router.post("/import-zip", (req, res) => {
+    zipUpload.single("file")(req, res, async (uploadError) => {
+        if (uploadError) {
+            return res.status(400).json({
+                success: false,
+                message: uploadError.message
+            });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: "Select a ZIP file."
+            });
+        }
+
+        let projectId = null;
+        let storageCreated = false;
+
+        try {
+            const zipBuffer = req.file.buffer;
+
+            // Check ZIP local-file or empty-archive signatures.
+            if (
+                !zipBuffer ||
+                zipBuffer.length < 4 ||
+                zipBuffer[0] !== 0x50 ||
+                zipBuffer[1] !== 0x4b ||
+                ![0x03, 0x05, 0x07].includes(zipBuffer[2]) ||
+                ![0x04, 0x06, 0x08].includes(zipBuffer[3])
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "The uploaded file is not a valid ZIP archive."
+                });
+            }
+
+            const archive = await unzipper.Open.buffer(zipBuffer);
+            const allEntries = archive.files || [];
+
+            if (!allEntries.length || allEntries.length > 200) {
+                return res.status(400).json({
+                    success: false,
+                    message: "ZIP must contain between 1 and 200 entries."
+                });
+            }
+
+            let expandedSize = 0;
+            const seenPaths = new Set();
+
+            for (const entry of allEntries) {
+                const entryPath = entry.path;
+
+                if (entry.type === "SymbolicLink") {
+                    return res.status(400).json({
+                        success: false,
+                        message: "ZIP symbolic links are not allowed."
+                    });
+                }
+
+                if (
+                    typeof entryPath !== "string" ||
+                    !entryPath ||
+                    entryPath.includes("\\") ||
+                    entryPath.includes("\0") ||
+                    path.posix.isAbsolute(entryPath) ||
+                    /^[a-zA-Z]:/.test(entryPath) ||
+                    path.posix.normalize(entryPath).split("/").includes("..")
+                ) {
+                    return res.status(400).json({
+                        success: false,
+                        message: "ZIP contains an unsafe file path."
+                    });
+                }
+
+                if (entry.type !== "File") continue;
+
+                const normalized = path.posix.normalize(entryPath);
+                if (seenPaths.has(normalized)) {
+                    return res.status(400).json({
+                        success: false,
+                        message: "ZIP contains duplicate file paths."
+                    });
+                }
+                seenPaths.add(normalized);
+
+                expandedSize += Number(entry.uncompressedSize || 0);
+                if (
+                    !Number.isSafeInteger(expandedSize) ||
+                    expandedSize > 20 * 1024 * 1024
+                ) {
+                    return res.status(413).json({
+                        success: false,
+                        message: "ZIP expands beyond the 20 MB import limit."
+                    });
+                }
+            }
+
+            const entries = allEntries.filter(entry => entry.type === "File");
+
+            const indexEntry = entries.find(entry =>
+                entry.path.toLowerCase() === "index.html"
+            ) || entries.find(entry =>
+                entry.path.toLowerCase().endsWith("/index.html")
+            );
+
+            if (!indexEntry) {
+                return res.status(400).json({
+                    success: false,
+                    message: "ZIP must contain an index.html file."
+                });
+            }
+
+            const prefix = indexEntry.path.includes("/")
+                ? indexEntry.path.slice(0, indexEntry.path.lastIndexOf("/") + 1)
+                : "";
+
+            const relevantEntries = entries.filter(entry =>
+                entry.path.startsWith(prefix)
+            );
+
+            const html = (await indexEntry.buffer()).toString("utf8");
+            const cssParts = [];
+            const jsParts = [];
+            const assetEntries = [];
+
+            for (const entry of relevantEntries) {
+                const relative = entry.path.slice(prefix.length);
+                if (!relative) continue;
+
+                const extension = path.posix.extname(relative).toLowerCase();
+
+                if (!relative.includes("/") && extension === ".css") {
+                    cssParts.push((await entry.buffer()).toString("utf8"));
+                } else if (!relative.includes("/") && extension === ".js") {
+                    jsParts.push((await entry.buffer()).toString("utf8"));
+                } else if (
+                    relative.startsWith("assets/") &&
+                    /\.(jpg|jpeg|png|webp|gif|mp4|webm|mov)$/i.test(relative)
+                ) {
+                    assetEntries.push({ entry, relative });
+                }
+            }
+
+            const files = {
+                html,
+                css: cssParts.join("\n\n"),
+                js: jsParts.join("\n\n")
+            };
+
+            const filesError = validateFiles(files);
+            if (filesError) {
+                return res.status(400).json({
+                    success: false,
+                    message: filesError
+                });
+            }
+
+            projectId = crypto.randomUUID();
+
+            storageCreated = true;
+
+            const mimeByExtension = {
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".png": "image/png",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".mp4": "video/mp4",
+                ".webm": "video/webm",
+                ".mov": "video/quicktime"
+            };
+
+            const referenceMap = new Map();
+            let importedAssets = 0;
+            let importedAssetBytes = 0;
+
+            for (const item of assetEntries) {
+                const extension = path.posix.extname(item.relative).toLowerCase();
+                const mimeType = mimeByExtension[extension];
+                const buffer = await item.entry.buffer();
+
+                importedAssetBytes += buffer.length;
+
+                if (
+                    !mimeType ||
+                    !buffer.length ||
+                    importedAssetBytes > 20 * 1024 * 1024
+                ) {
+                    throw new Error("ZIP media exceeds the allowed import limit.");
+                }
+
+                const filename = crypto.randomUUID() + extension;
+
+                if (!hasValidAssetSignature(buffer, mimeType)) {
+                    throw new Error("ZIP contains an invalid or unsupported media file.");
+                }
+
+                await putAsset(
+                    req.user.uid,
+                    projectId,
+                    filename,
+                    buffer,
+                    mimeType
+                );
+
+                referenceMap.set(item.relative, "assets/" + filename);
+                importedAssets++;
+            }
+
+            // Update relative asset references in HTML, CSS and JavaScript.
+            for (const [originalPath, newPath] of referenceMap) {
+                const variants = [
+                    originalPath,
+                    "./" + originalPath
+                ];
+
+                for (const variant of variants) {
+                    files.html = files.html.split(variant).join(newPath);
+                    files.css = files.css.split(variant).join(newPath);
+                    files.js = files.js.split(variant).join(newPath);
+                }
+            }
+
+            const finalFilesError = validateFiles(files);
+            if (finalFilesError) {
+                throw new Error(finalFilesError);
+            }
+
+            const title = cleanTitle(
+                path.basename(req.file.originalname, path.extname(req.file.originalname))
+            ) || "Imported Website";
+
+            const project = {
+                projectId,
+                ownerUid: req.user.uid,
+                title,
+                files,
+                createdAt: FieldValue.serverTimestamp(),
+                updatedAt: FieldValue.serverTimestamp()
+            };
+
+            await db.collection("websiteImportDrafts").doc(projectId).create({
+                projectId,
+                ownerUid: req.user.uid,
+                title,
+                files,
+                importedAssets,
+                createdAt: FieldValue.serverTimestamp()
+            });
+
+            return res.status(200).json({
+                success: true,
+                preview: true,
+                message: "ZIP extracted and validated. Review before saving.",
+                draft: { draftId: projectId, title, files },
+                importedAssets
+            });
+        } catch (error) {
+            console.error("Website ZIP import error:", error.message);
+
+            if (storageCreated && projectId) {
+                try {
+                    await deleteProjectAssets(req.user.uid, projectId);
+                } catch (cleanupError) {
+                    console.error("ZIP import cleanup warning:", cleanupError.message);
+                }
+            }
+
+            return res.status(400).json({
+                success: false,
+                message: "Could not safely import this ZIP. Check its files and format."
+            });
+        }
+    });
+});
+// Confirm a validated ZIP import and save it to My Websites.
+router.post("/import-zip/:draftId/confirm", async (req, res) => {
+    try {
+        const draftId = req.params.draftId;
+        const draftRef = db.collection("websiteImportDrafts").doc(draftId);
+        const projectRef = db.collection("websiteProjects").doc(draftId);
+
+        const result = await db.runTransaction(async (tx) => {
+            const draftSnap = await tx.get(draftRef);
+            const projectSnap = await tx.get(projectRef);
+
+            if (!draftSnap.exists || draftSnap.data().ownerUid !== req.user.uid) {
+                throw new Error("Import draft not found.");
+            }
+            if (projectSnap.exists) {
+                throw new Error("Project already exists.");
+            }
+
+            const draft = draftSnap.data();
+            const filesError = validateFiles(draft.files);
+            if (filesError) throw new Error(filesError);
+
+            const project = {
+                projectId: draftId,
+                ownerUid: req.user.uid,
+                title: draft.title,
+                files: draft.files,
+                createdAt: FieldValue.serverTimestamp(),
+                updatedAt: FieldValue.serverTimestamp()
+            };
+
+            tx.create(projectRef, project);
+            tx.delete(draftRef);
+
+            return {
+                projectId: draftId,
+                title: draft.title,
+                files: draft.files,
+                importedAssets: draft.importedAssets || 0
+            };
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Website ZIP imported successfully.",
+            project: result
+        });
+    } catch (error) {
+        console.error("ZIP import confirmation error:", error.message);
+        return res.status(400).json({
+            success: false,
+            message: error.message || "Could not save imported website."
+        });
+    }
+});
+
+// Discard a ZIP import preview and remove its staged assets.
+router.delete("/import-zip/:draftId", async (req, res) => {
+    try {
+        const draftRef = db.collection("websiteImportDrafts").doc(req.params.draftId);
+        const draftSnap = await draftRef.get();
+
+        if (!draftSnap.exists || draftSnap.data().ownerUid !== req.user.uid) {
+            return res.status(404).json({
+                success: false,
+                message: "Import draft not found."
+            });
+        }
+
+        await draftRef.delete();
+        await deleteProjectAssets(req.user.uid, req.params.draftId);
+
+        return res.json({ success: true, message: "Import preview discarded." });
+    } catch (error) {
+        console.error("ZIP import discard error:", error.message);
+        return res.status(400).json({
+            success: false,
+            message: "Could not discard import preview."
+        });
+    }
+});
 // Create a website project
 router.post("/", async (req, res) => {
     try {
@@ -1019,6 +1555,43 @@ router.post("/", async (req, res) => {
     }
 });
 
+// Read-only self-check: shows which Firebase project and account the backend sees.
+// Returns only the caller's own data. No secrets.
+router.get("/diagnostics", async (req, res) => {
+    try {
+        const snapshot = await db.collection("websiteProjects")
+            .where("ownerUid", "==", req.user.uid)
+            .get();
+
+        let adminProjectId = null;
+        try {
+            const options = getApp().options || {};
+            adminProjectId = options.projectId ||
+                (options.credential && options.credential.projectId) ||
+                process.env.GOOGLE_CLOUD_PROJECT ||
+                null;
+        } catch (error) {
+            adminProjectId = null;
+        }
+
+        return res.json({
+            success: true,
+            uid: req.user.uid,
+            signInProvider: req.user.firebase ? req.user.firebase.sign_in_provider : null,
+            tokenFirebaseProject: req.user.aud || null,
+            backendAdminProject: adminProjectId,
+            projectsOwnedByThisUid: snapshot.size,
+            projectIds: snapshot.docs.map((doc) => doc.id)
+        });
+    } catch (error) {
+        console.error("Website diagnostics error:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Diagnostics failed."
+        });
+    }
+});
+
 // List only the signed-in user's projects
 router.get("/", async (req, res) => {
     try {
@@ -1039,6 +1612,11 @@ router.get("/", async (req, res) => {
             const aTime = a.updatedAt?.toMillis?.() || 0;
             const bTime = b.updatedAt?.toMillis?.() || 0;
             return bTime - aTime;
+        });
+
+        console.log("Website project list:", {
+            ownerUidSuffix: String(req.user.uid).slice(-6),
+            count: projects.length
         });
 
         return res.json({ success: true, projects });
@@ -1087,53 +1665,392 @@ router.get("/:projectId", async (req, res) => {
 router.put("/:projectId", async (req, res) => {
     try {
         const ref = db.collection("websiteProjects").doc(req.params.projectId);
-        const snapshot = await ref.get();
 
-        if (!snapshot.exists || snapshot.data().ownerUid !== req.user.uid) {
-            return res.status(404).json({
-                success: false,
-                message: "Website project not found."
-            });
-        }
+        const result = await db.runTransaction(async (transaction) => {
+            const snapshot = await transaction.get(ref);
 
-        const updates = {
-            updatedAt: FieldValue.serverTimestamp()
-        };
-
-        if (req.body.title !== undefined) {
-            const title = cleanTitle(req.body.title);
-            if (!title) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Project title cannot be empty."
-                });
+            if (!snapshot.exists || snapshot.data().ownerUid !== req.user.uid) {
+                return { status: 404, message: "Website project not found." };
             }
-            updates.title = title;
-        }
 
-        if (req.body.files !== undefined) {
-            const filesError = validateFiles(req.body.files);
-            if (filesError) {
-                return res.status(400).json({
-                    success: false,
-                    message: filesError
-                });
+            const existing = snapshot.data();
+            const updates = {
+                updatedAt: FieldValue.serverTimestamp()
+            };
+
+            if (req.body.title !== undefined) {
+                const title = cleanTitle(req.body.title);
+                if (!title) {
+                    return { status: 400, message: "Project title cannot be empty." };
+                }
+                updates.title = title;
             }
-            updates.files = req.body.files;
-        }
 
-        await ref.update(updates);
+            if (req.body.files !== undefined) {
+                const filesError = validateFiles(req.body.files);
 
-        return res.json({
-            success: true,
-            message: "Website project saved."
+                if (filesError) {
+                    return { status: 422, message: filesError };
+                }
+
+                const files = {
+                    html: req.body.files.html || "",
+                    css: req.body.files.css || "",
+                    js: req.body.files.js || ""
+                };
+
+                if (!files.html.trim()) {
+                    return { status: 422, message: "Website HTML cannot be empty." };
+                }
+
+                try {
+                    const vm = require("vm");
+                    new vm.Script(files.js, { filename: "website-save.js" });
+                } catch (error) {
+                    return {
+                        status: 422,
+                        message: "JavaScript syntax validation failed. Previous version remains unchanged."
+                    };
+                }
+
+                if (JSON.stringify(files) !== JSON.stringify({
+                    html: existing.files?.html || "",
+                    css: existing.files?.css || "",
+                    js: existing.files?.js || ""
+                })) {
+                    const versionRef = ref.collection("versions").doc();
+
+                    transaction.set(versionRef, {
+                        files: existing.files || {},
+                        title: existing.title || "",
+                        createdAt: FieldValue.serverTimestamp()
+                    });
+                }
+
+                updates.files = files;
+            }
+
+            transaction.update(ref, updates);
+
+            return { status: 200, message: "Website project saved successfully." };
         });
+
+        return res.status(result.status).json({
+            success: result.status === 200,
+            message: result.message
+        });
+
     } catch (error) {
         console.error("Website project update error:", error.message);
         return res.status(500).json({
             success: false,
             message: "Could not save website project."
         });
+    }
+});
+// List saved website versions
+router.get("/:projectId/versions", async (req, res) => {
+    try {
+        const ref = db.collection("websiteProjects").doc(req.params.projectId);
+        const snapshot = await ref.get();
+
+        if (!snapshot.exists || snapshot.data().ownerUid !== req.user.uid) {
+            return res.status(404).json({ success: false, message: "Website project not found." });
+        }
+
+        const versions = await ref.collection("versions")
+            .orderBy("createdAt", "desc")
+            .limit(30)
+            .get();
+
+        return res.json({
+            success: true,
+            versions: versions.docs.map(doc => ({
+                versionId: doc.id,
+                title: doc.data().title || "",
+                createdAt: doc.data().createdAt || null
+            }))
+        });
+    } catch (error) {
+        console.error("Website versions error:", error.message);
+        return res.status(500).json({ success: false, message: "Could not load versions." });
+    }
+});
+
+// Restore a saved website version
+router.post("/:projectId/restore", async (req, res) => {
+    try {
+        const ref = db.collection("websiteProjects").doc(req.params.projectId);
+        const versionId = req.body.versionId;
+
+        if (typeof versionId !== "string" || !versionId.trim()) {
+            return res.status(400).json({ success: false, message: "Version ID is required." });
+        }
+
+        const result = await db.runTransaction(async transaction => {
+            const projectSnapshot = await transaction.get(ref);
+
+            if (!projectSnapshot.exists || projectSnapshot.data().ownerUid !== req.user.uid) {
+                return { status: 404, message: "Website project not found." };
+            }
+
+            const versionRef = ref.collection("versions").doc(versionId);
+            const versionSnapshot = await transaction.get(versionRef);
+
+            if (!versionSnapshot.exists) {
+                return { status: 404, message: "Saved version not found." };
+            }
+
+            const current = projectSnapshot.data();
+            const previous = versionSnapshot.data();
+
+            const filesError = validateFiles(previous.files);
+            if (filesError || !previous.files.html?.trim()) {
+                return { status: 422, message: "This saved version is invalid and cannot be restored." };
+            }
+
+            const currentVersionRef = ref.collection("versions").doc();
+
+            transaction.set(currentVersionRef, {
+                files: current.files || {},
+                title: current.title || "",
+                createdAt: FieldValue.serverTimestamp()
+            });
+
+            transaction.update(ref, {
+                files: previous.files,
+                updatedAt: FieldValue.serverTimestamp()
+            });
+
+            return { status: 200, message: "Website version restored successfully.", files: previous.files };
+        });
+
+        return res.status(result.status).json({
+            success: result.status === 200,
+            message: result.message,
+            ...(result.files ? { project: { projectId: req.params.projectId, files: result.files } } : {})
+        });
+    } catch (error) {
+        console.error("Website version restore error:", error.message);
+        return res.status(500).json({ success: false, message: "Could not restore website version." });
+    }
+});
+// Upload one image or video to an owned website project.
+router.post("/:projectId/assets", requireOwnedWebsiteProject, (req, res) => {
+    upload.single("file")(req, res, async (error) => {
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                error: error.message || "Asset upload failed."
+            });
+        }
+
+        try {
+            if (!req.file) {
+                return res.status(400).json({
+                    success: false,
+                    error: "Please select an image or video."
+                });
+            }
+
+            if (!hasValidAssetSignature(req.file.buffer, req.file.mimetype)) {
+                return res.status(400).json({
+                    success: false,
+                    error: "Invalid image or video file."
+                });
+            }
+
+            const extension = path.extname(req.file.originalname).toLowerCase();
+            const filename = crypto.randomUUID() + extension;
+
+            await putAsset(
+                req.user.uid,
+                req.params.projectId,
+                filename,
+                req.file.buffer,
+                req.file.mimetype
+            );
+
+            return res.status(201).json({
+                success: true,
+                message: "Asset uploaded successfully.",
+                asset: {
+                    filename,
+                    mimeType: req.file.mimetype,
+                    size: req.file.size,
+                    url: "/api/websites/" +
+                        encodeURIComponent(req.params.projectId) +
+                        "/assets/" + encodeURIComponent(filename),
+                    relativePath: "assets/" + filename
+                }
+            });
+        } catch (uploadError) {
+            console.error("Website asset upload error:", uploadError);
+
+            return res.status(500).json({
+                success: false,
+                error: "Asset upload failed."
+            });
+        }
+    });
+});
+
+// List assets belonging to an owned website project.
+router.get("/:projectId/assets", requireOwnedWebsiteProject, async (req, res) => {
+    try {
+        const storedAssets = await listAssets(
+            req.user.uid,
+            req.params.projectId
+        );
+
+        const assets = storedAssets.map((item) => ({
+            filename: item.filename,
+            mimeType: item.mimeType,
+            size: item.size,
+            url: "/api/websites/" +
+                encodeURIComponent(req.params.projectId) +
+                "/assets/" + encodeURIComponent(item.filename),
+            relativePath: "assets/" + item.filename
+        }));
+
+        return res.json({
+            success: true,
+            assets
+        });
+    } catch (error) {
+        console.error("Website asset listing error:", error);
+
+        return res.status(500).json({
+            success: false,
+            error: "Could not load website assets."
+        });
+    }
+});
+
+// Deliver an asset from R2 or legacy local storage.
+router.get("/:projectId/assets/:filename", requireOwnedWebsiteProject, async (req, res) => {
+    try {
+        const asset = await getAsset(
+            req.user.uid,
+            req.params.projectId,
+            req.params.filename
+        );
+
+        if (!asset) {
+            return res.status(404).json({
+                success: false,
+                error: "Asset not found."
+            });
+        }
+
+        res.setHeader(
+            "Content-Type",
+            asset.mimeType || getAssetMime(req.params.filename)
+        );
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        res.setHeader("Cache-Control", "private, no-store");
+
+        return res.send(asset.buffer);
+    } catch (error) {
+        console.error("Website asset delivery error:", error);
+
+        return res.status(500).json({
+            success: false,
+            error: "Could not load website asset."
+        });
+    }
+});
+// Export the complete website and its uploaded assets as a ZIP file.
+router.get("/:projectId/export.zip", requireOwnedWebsiteProject, async (req, res) => {
+    try {
+        const project = req.websiteProject;
+
+        const filesError = validateFiles(project.files);
+        if (filesError) {
+            return res.status(400).json({
+                success: false,
+                message: "Website project files are invalid."
+            });
+        }
+
+        let html = project.files.html || "<!DOCTYPE html><html><head></head><body></body></html>";
+        const css = String(project.files.css || "").replace(/<\/style/gi, "<\\/style");
+        const js = String(project.files.js || "").replace(/<\/script/gi, "<\\/script");
+
+        if (css) {
+            const styleTag = "<style>" + css + "</style>";
+            html = /<\/head>/i.test(html)
+                ? html.replace(/<\/head>/i, styleTag + "</head>")
+                : styleTag + html;
+        }
+
+        if (js) {
+            const scriptTag = "<script>" + js + "</script>";
+            html = /<\/body>/i.test(html)
+                ? html.replace(/<\/body>/i, scriptTag + "</body>")
+                : html + scriptTag;
+        }
+
+        const safeTitle = String(project.title || "website")
+            .replace(/[^a-z0-9-_]/gi, "-")
+            .replace(/-+/g, "-")
+            .slice(0, 60) || "website";
+
+        res.setHeader("Content-Type", "application/zip");
+        res.setHeader(
+            "Content-Disposition",
+            'attachment; filename="' + safeTitle + '.zip"'
+        );
+        res.setHeader("Cache-Control", "private, no-store");
+
+        const archive = typeof archiver === "function"
+    ? archiver("zip", { zlib: { level: 6 } })
+    : new archiver.ZipArchive({ zlib: { level: 6 } });
+
+        archive.on("error", (error) => {
+            console.error("Website ZIP error:", error.message);
+            if (!res.headersSent) {
+                res.status(500).json({
+                    success: false,
+                    message: "Could not create website ZIP."
+                });
+            } else {
+                res.destroy(error);
+            }
+        });
+
+        archive.pipe(res);
+        archive.append(html, { name: "index.html" });
+
+        const storedAssets = await listAssets(
+            req.user.uid,
+            req.params.projectId
+        );
+
+        for (const item of storedAssets) {
+            const asset = await getAsset(
+                req.user.uid,
+                req.params.projectId,
+                item.filename
+            );
+
+            if (asset) {
+                archive.append(asset.buffer, {
+                    name: "assets/" + item.filename
+                });
+            }
+        }
+
+        archive.finalize();
+    } catch (error) {
+        console.error("Website ZIP export error:", error.message);
+        if (!res.headersSent) {
+            return res.status(500).json({
+                success: false,
+                message: "Could not export website project."
+            });
+        }
+        res.destroy(error);
     }
 });
 
@@ -1151,6 +2068,12 @@ router.delete("/:projectId", async (req, res) => {
         }
 
         await ref.delete();
+
+        try {
+            await deleteProjectAssets(req.user.uid, req.params.projectId);
+        } catch (cleanupError) {
+            console.error("Website asset cleanup warning:", cleanupError.message);
+        }
 
         return res.json({
             success: true,
