@@ -1,4 +1,4 @@
-const express = require("express");
+﻿const express = require("express");
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -941,6 +941,7 @@ router.post("/:projectId/edit", async (req, res) => {
         }
 
         const editPrompt = req.body.prompt;
+        const attachmentIds = req.body.attachmentIds === undefined ? [] : req.body.attachmentIds;
 
         if (
             typeof editPrompt !== "string" ||
@@ -950,6 +951,18 @@ router.post("/:projectId/edit", async (req, res) => {
             return res.status(400).json({
                 success: false,
                 message: "Edit instructions must be between 1 and 2000 characters."
+            });
+        }
+
+        if (
+            !Array.isArray(attachmentIds) ||
+            attachmentIds.length > 10 ||
+            attachmentIds.some(id => typeof id !== "string") ||
+            new Set(attachmentIds).size !== attachmentIds.length
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid attachment list. Maximum 10 unique files are allowed."
             });
         }
 
@@ -1027,7 +1040,9 @@ Required JSON structure:
 `;
 
         const aiResult = await websiteGenerator(aiPrompt, {
-            responseType: "edit"
+            responseType: "edit",
+            attachmentIds,
+            uid: req.user.uid
         });
 
         if (typeof aiResult !== "string" || !aiResult.trim()) {
@@ -2093,3 +2108,9 @@ router.delete("/:projectId", async (req, res) => {
 });
 
 module.exports = router;
+
+
+
+
+
+
