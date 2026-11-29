@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
     "use strict";
 
     let workspace = null;
@@ -146,7 +146,7 @@
             <header class="wb-topbar">
                 <div class="wb-title">Website Builder</div>
                 <button type="button" class="wb-back" data-wb-back>
-                    â† Back to Chat
+                    ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Back to Chat
                 </button>
             </header>
             <main class="wb-content">
@@ -165,201 +165,22 @@
 
                 <section data-wb-projects hidden
                     style="max-width:700px;margin:0 auto 25px;padding:18px;background:#fff;border:1px solid #e1e6ef;border-radius:14px;text-align:left;">
-                    <h2 style="margin:0 0 14px;font-size:19px;">My Saved Websites</h2>
-                    <div data-wb-project-list style="display:grid;gap:12px;"></div>
+                    <h2 style="margin:0 0 14px;font-size:19px;">My Saved Websites</h2>                    <div data-wb-project-list style="display:grid;gap:12px;"></div>
                     <div data-wb-project-message style="margin-top:12px;font-size:14px;color:#69758a;" role="status"></div>
                 </section>
-                <div style="max-width:700px;margin:0 auto 18px;display:flex;gap:10px;flex-wrap:wrap;">
-                    <button type="button" data-wb-open-planner
-                        style="padding:11px 16px;border:0;border-radius:10px;background:#5268d8;color:#fff;font-weight:650;cursor:pointer;">
-                        AI Planning & Consultation
-                    </button>
-                    <button type="button" data-wb-direct-mode
-                        style="padding:11px 16px;border:1px solid #d8deea;border-radius:10px;background:#fff;color:#26344d;font-weight:600;cursor:pointer;">
-                        Direct Generation
-                    </button>
-                </div>
-
-                <section data-wb-planner hidden
-                    style="max-width:700px;margin:0 auto 24px;padding:18px;background:#fff;border:1px solid #dce3ef;border-radius:14px;text-align:left;">
-                    <h2 style="margin:0 0 6px;font-size:19px;">Website Planning & Consultation</h2>
-                    <p style="margin:0 0 14px;color:#69758a;font-size:13px;line-height:1.5;">
-                        Pehle requirements discuss karein. AI plan ready hone par summary dikhayega. Aapki approval ke baad hi website generate hogi.
-                    </p>
-                    <div data-wb-plan-messages aria-live="polite"
-                        style="max-height:280px;overflow:auto;display:grid;gap:9px;margin-bottom:12px;"></div>
-                    <textarea data-wb-plan-input maxlength="4000"
-                        placeholder="Example: Mujhe bakery ke liye website chahiye..."
-                        style="width:100%;min-height:82px;box-sizing:border-box;padding:12px;border:1px solid #d8deea;border-radius:10px;font:inherit;resize:vertical;"></textarea>
-                    <button type="button" data-wb-plan-send
-                        style="margin-top:9px;padding:11px 16px;border:0;border-radius:9px;background:#5268d8;color:#fff;font-weight:650;cursor:pointer;">
-                        Send Message
-                    </button>
-                    <div data-wb-plan-status role="status" style="margin-top:10px;color:#69758a;font-size:13px;"></div>
-                </section>
-
-                <form class="wb-form" data-wb-form>
-                    <label class="wb-label" for="wbPrompt">
-                        Describe your website
-                    </label>
-                    <textarea
-                        id="wbPrompt"
-                        class="wb-prompt"
-                        maxlength="4000"
-                        required
-                        placeholder="Example: Create a modern coaching institute website with Home, About, Courses and Contact sections."
-                    ></textarea>
-                    <div class="wb-hint">
-                        Be specific about your website type, sections, design and features. Maximum 4000 characters.
-                    </div>
-                    <button type="submit" class="wb-generate">
-                        Generate Website
-                    </button>
-                    <div class="wb-message" data-wb-message role="status" aria-live="polite"></div>
-                </form>
             </main>
         `;
 
         document.body.appendChild(workspace);
+        
 
         workspace.querySelector("[data-wb-back]")
             .addEventListener("click", closeWebsiteBuilder);
         workspace.querySelector("[data-wb-mywebsites]")
             .addEventListener("click", loadMyWebsites);
-        workspace.querySelector("[data-wb-open-planner]")
-            .addEventListener("click", function () {
-                workspace.querySelector("[data-wb-planner]").hidden = false;
-                workspace.querySelector("[data-wb-plan-input]").focus();
-                restoreWebsitePlanningSession();
-            });
-        workspace.querySelector("[data-wb-direct-mode]")
-            .addEventListener("click", function () {
-                workspace.querySelector("[data-wb-form]").scrollIntoView({ behavior: "smooth", block: "center" });
-                workspace.querySelector("#wbPrompt").focus();
-            });
-        workspace.querySelector("[data-wb-plan-send]")
-            .addEventListener("click", sendWebsitePlanMessage);
-        workspace.querySelector("[data-wb-plan-input]")
-            .addEventListener("keydown", function (event) {
-                if (event.key === "Enter" && !event.shiftKey) {
-                    event.preventDefault();
-                    sendWebsitePlanMessage();
-                }
-            });
-
-        workspace.querySelector("[data-wb-form]")
-            .addEventListener("submit", async function (event) {
-                event.preventDefault();
-
-                const prompt = workspace.querySelector("#wbPrompt").value.trim();
-                const message = workspace.querySelector("[data-wb-message]");
-                const button = workspace.querySelector(".wb-generate");
-
-                if (!prompt) {
-                    message.textContent = "Please describe the website you want to create.";
-                    return;
-                }
-
-                button.disabled = true;
-                button.textContent = "Generating Website...";
-                message.style.color = "#5268d8";
-                message.textContent = "Connecting to AI. Please wait...";
-
-                try {
-                    const [
-                        firebaseApp,
-                        firebaseAuth
-                    ] = await Promise.all([
-                        import("https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js"),
-                        import("https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js")
-                    ]);
-
-                    const firebaseConfig = {
-                        apiKey: "AIzaSyAF9-LEij0O7caT5I74f2UtfGDdc78JGqQ",
-                        authDomain: "ai-content-agent-a9820.firebaseapp.com",
-                        projectId: "ai-content-agent-a9820",
-                        storageBucket: "ai-content-agent-a9820.firebasestorage.app",
-                        messagingSenderId: "833284009437",
-                        appId: "1:833284009437:web:91859542fb1f87ccdb9a34"
-                    };
-
-                    const app = firebaseApp.getApps().length
-                        ? firebaseApp.getApp()
-                        : firebaseApp.initializeApp(firebaseConfig);
-
-                    const auth = firebaseAuth.getAuth(app);
-                    const user = auth.currentUser;
-
-                    if (!user) {
-                        throw new Error("Please log in before generating a website.");
-                    }
-
-                    const token = await user.getIdToken();
-
-                    message.textContent = "AI is generating your website...";
-
-                    const response = await fetch(
-                        getWebsiteBuilderApiBase() + "/api/websites/generate",
-                        {
-                            method: "POST",
-                            headers: {
-                                "Content-Type": "application/json",
-                                "Authorization": "Bearer " + token
-                            },
-                            body: JSON.stringify({ prompt })
-                        }
-                    );
-
-                    const data = await response.json().catch(() => ({}));
-
-                    if (!response.ok || !data.success) {
-                        throw new Error(
-                            data.message || "Website generation failed. Please try again."
-                        );
-                    }
-
-                    if (!data.project || !data.project.files) {
-                        throw new Error("Server response did not contain the generated website files.");
-                    }
-
-                    message.style.color = "#16834a";
-                    message.textContent =
-                        "Website generated and saved successfully: " +
-                        (data.project.title || "Untitled Website");
-
-                    const result = document.createElement("div");
-                    result.style.cssText =
-                        "margin-top:14px;padding:14px;background:#eaf7ef;border-radius:10px;color:#176b3a;font-size:14px;";
-                    result.textContent =
-                        "Project saved successfully. Project ID: " +
-                        data.project.projectId;
-
-                    const oldResult = workspace.querySelector("[data-wb-result]");
-                    if (oldResult) oldResult.remove();
-
-                    result.setAttribute("data-wb-result", "true");
-                    message.insertAdjacentElement("afterend", result);
-
-                    // Show the generated website immediately instead of making the user hunt for it.
-                    openWebsitePreview(data.project.title, data.project.files);
-
-                } catch (error) {
-                    console.error("Website Builder generation error:", error);
-                    message.style.color = "#b54747";
-                    message.textContent = error.message ||
-                        "Something went wrong. Please try again.";
-                } finally {
-                    if (workspace) {
-                        const currentButton = workspace.querySelector(".wb-generate");
-                        if (currentButton) {
-                            currentButton.disabled = false;
-                            currentButton.textContent = "Generate Website";
-                        }
-                    }
-                }
-            });
+        // Show the user's saved websites as soon as the builder opens.
+        loadMyWebsites();
 document.addEventListener("keydown", handleEscape);
-        restoreWebsitePlanningSession();
     }
 
     function addWebsitePlanChatMessage(role, text) {
@@ -458,7 +279,7 @@ document.addEventListener("keydown", handleEscape);
                     statusNode.textContent = "Website generated successfully. Project saved.";
                     window.AIWebsitePlanning.clearPlanId();
                     if (result.project && result.project.files) {
-                        openWebsitePreview(result.project.title, result.project.files);
+                        await openWebsitePreview(result.project.title, result.project.files, result.project.projectId);
                     }
                     await loadMyWebsites();
                 } catch (error) {
@@ -562,6 +383,11 @@ document.addEventListener("keydown", handleEscape);
 
         const auth = firebaseAuth.getAuth(app);
 
+        // Wait for Firebase to restore the saved login before deciding the user is signed out.
+        if (typeof auth.authStateReady === "function") {
+            await auth.authStateReady();
+        }
+
         if (!auth.currentUser) {
             throw new Error("Please log in to view your saved websites.");
         }
@@ -569,14 +395,109 @@ document.addEventListener("keydown", handleEscape);
         return await auth.currentUser.getIdToken();
     }
 
-    function openWebsitePreview(title, files) {
+    async function loadWebsiteAssetUrls(projectId) {
+        if (typeof projectId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(projectId)) {
+            throw new Error("Invalid website project ID.");
+        }
+
+        const token = await getWebsiteBuilderToken();
+        const base = getWebsiteBuilderApiBase();
+
+        const listResponse = await fetch(
+            base + "/api/websites/" + encodeURIComponent(projectId) + "/assets",
+            {
+                headers: { "Authorization": "Bearer " + token },
+                cache: "no-store"
+            }
+        );
+
+        const listData = await listResponse.json().catch(() => ({}));
+
+        if (!listResponse.ok || !listData.success || !Array.isArray(listData.assets)) {
+            throw new Error(listData.message || "Could not load website assets.");
+        }
+
+        const urls = {};
+        const objectUrls = [];
+
+        try {
+            for (const asset of listData.assets) {
+                if (
+                    !asset ||
+                    typeof asset.filename !== "string" ||
+                    !/^[a-f0-9-]{36}\.(jpg|jpeg|png|webp|gif|mp4|webm|mov)$/i.test(asset.filename) ||
+                    asset.url !== "/api/websites/" + encodeURIComponent(projectId) +
+                        "/assets/" + encodeURIComponent(asset.filename)
+                ) {
+                    continue;
+                }
+
+                const response = await fetch(base + asset.url, {
+                    headers: { "Authorization": "Bearer " + token },
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Could not load asset: " + asset.filename);
+                }
+
+                const blob = await response.blob();
+                const objectUrl = URL.createObjectURL(blob);
+
+                urls["assets/" + asset.filename] = objectUrl;
+                objectUrls.push(objectUrl);
+            }
+
+            return {
+                urls: urls,
+                revoke: function () {
+                    objectUrls.forEach(function (url) {
+                        URL.revokeObjectURL(url);
+                    });
+                    objectUrls.length = 0;
+                }
+            };
+        } catch (error) {
+            objectUrls.forEach(function (url) {
+                URL.revokeObjectURL(url);
+            });
+            throw error;
+        }
+    }
+
+    function rewriteWebsiteAssetReferences(content, assetUrls) {
+        let result = String(content || "");
+
+        Object.keys(assetUrls).forEach(function (relativePath) {
+            const escapedPath = relativePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            result = result.replace(
+                new RegExp("(?<![a-zA-Z0-9_./-])" + escapedPath, "g"),
+                assetUrls[relativePath]
+            );
+        });
+
+        return result;
+    }
+
+    async function openWebsitePreview(title, files, projectId) {
         if (!workspace) return;
 
         const oldPreview = workspace.querySelector("[data-wb-preview]");
-        if (oldPreview) oldPreview.remove();
+        if (oldPreview) {
+            if (oldPreview._revokeAssets) oldPreview._revokeAssets();
+            oldPreview.remove();
+        }
+
+        const loadedAssets = await loadWebsiteAssetUrls(projectId);
+
+        if (!workspace) {
+            loadedAssets.revoke();
+            return;
+        }
 
         const overlay = document.createElement("section");
         overlay.setAttribute("data-wb-preview", "true");
+        overlay._revokeAssets = loadedAssets.revoke;
         overlay.style.cssText =
             "position:fixed;inset:0;z-index:100001;background:#fff;display:flex;flex-direction:column;";
 
@@ -592,7 +513,9 @@ document.addEventListener("keydown", handleEscape);
         closeButton.textContent = "Close Preview";
         closeButton.style.cssText =
             "padding:9px 14px;border:0;border-radius:8px;background:#fff;color:#172033;font-weight:600;cursor:pointer;";
+
         closeButton.addEventListener("click", function () {
+            loadedAssets.revoke();
             overlay.remove();
         });
 
@@ -603,9 +526,16 @@ document.addEventListener("keydown", handleEscape);
         frame.setAttribute("sandbox", "allow-scripts");
         frame.style.cssText = "width:100%;height:100%;border:0;background:#fff;";
 
-        let html = files.html || "<!DOCTYPE html><html><head></head><body></body></html>";
-        const css = String(files.css || "").replace(/<\/style/gi, "<\\/style");
-        const js = String(files.js || "").replace(/<\/script/gi, "<\\/script");
+        let html = rewriteWebsiteAssetReferences(
+            files.html || "<!DOCTYPE html><html><head></head><body></body></html>",
+            loadedAssets.urls
+        );
+
+        const css = rewriteWebsiteAssetReferences(files.css || "", loadedAssets.urls)
+            .replace(/<\/style/gi, "<\\/style");
+
+        const js = rewriteWebsiteAssetReferences(files.js || "", loadedAssets.urls)
+            .replace(/<\/script/gi, "<\\/script");
 
         if (css) {
             const styleTag = "<style>" + css + "</style>";
@@ -628,8 +558,7 @@ document.addEventListener("keydown", handleEscape);
         frame.srcdoc = html;
         overlay.append(topbar, frame);
         workspace.appendChild(overlay);
-    }
-    async function openWebsiteEditor(projectId) {
+    }    async function openWebsiteEditor(projectId) {
         if (!workspace) return;
 
         const oldEditor = workspace.querySelector("[data-wb-editor]");
@@ -649,8 +578,21 @@ document.addEventListener("keydown", handleEscape);
                 <div style="min-height:0;overflow:auto;padding:15px;background:#f1f4f9;">
                     <div style="background:white;border:1px solid #e0e5ed;border-radius:12px;padding:14px;margin-bottom:12px;">
                         <h3 style="margin:0 0 10px;font-size:16px;">AI Edit</h3>
-                        <textarea data-ai-prompt placeholder="Example: Header red karo, button rounded karo..." style="width:100%;height:75px;box-sizing:border-box;padding:11px;border:1px solid #ccd3e0;border-radius:8px;resize:vertical;"></textarea>
-                        <button type="button" data-ai-edit style="margin-top:9px;padding:11px 15px;background:#5268d8;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Generate AI Changes</button>
+                        <div style="border:1px solid #ccd3e0;border-radius:10px;padding:8px;background:white;">
+                        <textarea data-ai-prompt placeholder="Example: Header red karo, button rounded karo..." style="width:100%;height:75px;box-sizing:border-box;padding:11px;border:0;outline:none;resize:vertical;"></textarea>
+                        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:5px;">
+                            <input type="file" data-ai-attachments multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+                            <button type="button" data-ai-attach title="Attach images or videos" style="padding:9px 12px;background:#f1f4fa;border:1px solid #d5dce8;border-radius:8px;cursor:pointer;">＋</button>
+                            <button type="button" data-ai-clear-attachments hidden title="Remove attachments" style="width:27px;height:27px;padding:0;background:#fff1f1;color:#d93025;border:1px solid #f0caca;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;">×</button>
+                            <span data-ai-attachment-status style="font-size:12px;color:#69758a;">Attach images/videos (max 10 files, 25 MB each)</span>
+                            <button type="button" data-ai-edit style="margin-left:auto;padding:11px 15px;background:#5268d8;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Generate AI Changes</button>
+                        </div>
+                        <div data-ai-attachment-list style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;"></div>
+                        <div data-ai-result hidden style="margin-top:12px;padding:12px;background:#f5f7ff;border:1px solid #d6dcf5;border-radius:8px;font-size:13px;color:#172033;"></div>
+                        <div data-ai-actions hidden style="display:flex;gap:8px;margin-top:10px;">
+                            <button type="button" data-ai-accept style="padding:10px 14px;background:#16834b;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Accept Changes</button>
+                            <button type="button" data-ai-discard style="padding:10px 14px;background:#e8ecf4;color:#172033;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Discard Changes</button>
+                        </div>
                     </div>
 
                     <div style="background:white;border:1px solid #e0e5ed;border-radius:12px;padding:14px;">
@@ -666,7 +608,8 @@ document.addEventListener("keydown", handleEscape);
                     </div>
 
                     <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;">
-                        <button type="button" data-apply-save style="padding:12px 17px;background:#16834b;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Apply & Save</button>
+                        <button type="button" data-apply-save style="padding:12px 17px;background:#16834b;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Apply & Save</button><button type="button" data-version-history style="padding:12px 17px;margin-left:8px;border:1px solid #888;border-radius:8px;cursor:pointer;">Version History</button>
+<div data-version-list hidden style="margin-top:12px;padding:12px;border:1px solid #888;border-radius:8px;"></div>
                     </div>
                     <div data-editor-status role="status" style="padding:12px 2px;color:#526078;font-size:13px;">Loading website...</div>
                 </div>
@@ -674,7 +617,7 @@ document.addEventListener("keydown", handleEscape);
                 <div style="min-width:0;min-height:0;background:#fff;display:flex;flex-direction:column;border-left:1px solid #dce2eb;">
                     <div style="height:48px;flex-shrink:0;background:white;border-bottom:1px solid #e1e6ef;display:flex;align-items:center;justify-content:space-between;padding:0 14px;">
                         <strong style="font-size:14px;color:#172033;">Live Website Preview</strong>
-                        <span style="font-size:12px;color:#16834b;">● Live</span>
+                        <span style="font-size:12px;color:#16834b;">Ã¢â€”Â Live</span>
                     </div>
                     <iframe data-live-frame title="Live website preview" sandbox="allow-scripts" style="width:100%;height:100%;flex:1;border:0;background:white;"></iframe>
                 </div>
@@ -685,18 +628,182 @@ document.addEventListener("keydown", handleEscape);
 
         const status = editor.querySelector("[data-editor-status]");
         const aiButton = editor.querySelector("[data-ai-edit]");
+        const aiResultBox = editor.querySelector("[data-ai-result]");
+        const aiActions = editor.querySelector("[data-ai-actions]");
+        const acceptAiButton = editor.querySelector("[data-ai-accept]");
+        const discardAiButton = editor.querySelector("[data-ai-discard]");
         const saveButton = editor.querySelector("[data-apply-save]");
         const htmlInput = editor.querySelector("[data-html-code]");
         const cssInput = editor.querySelector("[data-css-code]");
         const jsInput = editor.querySelector("[data-js-code]");
         const promptInput = editor.querySelector("[data-ai-prompt]");
         const liveFrame = editor.querySelector("[data-live-frame]");
+        let editorAssetState = {
+            urls: {},
+            revoke: function () {}
+        };
+
+        async function refreshEditorAssetUrls() {
+            const nextAssets = await loadWebsiteAssetUrls(projectId);
+            editorAssetState.revoke();
+            editorAssetState = nextAssets;
+        }
+
+        editor.addEventListener("remove", function () {
+            editorAssetState.revoke();
+        });
+
+        
+
+        const aiAttachmentInput = editor.querySelector("[data-ai-attachments]");
+        const aiAttachButton = editor.querySelector("[data-ai-attach]");
+        const aiClearAttachmentsButton = editor.querySelector("[data-ai-clear-attachments]");
+        const aiAttachmentStatus = editor.querySelector("[data-ai-attachment-status]");
+        const aiAttachmentList = editor.querySelector("[data-ai-attachment-list]");
+        let aiAttachmentIds = [];
+        let aiAttachmentFiles = [];
+        let aiAttachmentItems = [];
+
+        function renderAiAttachmentItems() {
+            aiAttachmentList.innerHTML = "";
+
+            aiAttachmentItems.forEach((attachment, index) => {
+                const card = document.createElement("div");
+                card.style.cssText = "position:relative;display:flex;align-items:center;gap:7px;width:190px;min-width:0;padding:6px 27px 6px 6px;border:1px solid #dce2ec;border-radius:9px;background:#f8faff;box-sizing:border-box;";
+
+                if (attachment.previewUrl && attachment.type.startsWith("image/")) {
+                    const image = document.createElement("img");
+                    image.src = attachment.previewUrl;
+                    image.alt = attachment.name;
+                    image.style.cssText = "width:48px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0;";
+                    card.appendChild(image);
+                } else {
+                    const videoIcon = document.createElement("div");
+                    videoIcon.textContent = "▶";
+                    videoIcon.style.cssText = "width:48px;height:42px;display:flex;align-items:center;justify-content:center;background:#e8edf8;border-radius:6px;color:#5268d8;font-size:18px;flex-shrink:0;";
+                    card.appendChild(videoIcon);
+                }
+
+                const name = document.createElement("span");
+                name.textContent = attachment.name;
+                name.title = attachment.name;
+                name.style.cssText = "min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#344054;";
+                card.appendChild(name);
+
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.textContent = "×";
+                remove.title = "Remove this attachment";
+                remove.style.cssText = "position:absolute;top:3px;right:3px;width:21px;height:21px;padding:0;border:0;border-radius:50%;background:#fee4e2;color:#b42318;font-size:17px;line-height:20px;cursor:pointer;";
+                remove.addEventListener("click", function () {
+                    const removed = aiAttachmentItems.splice(index, 1)[0];
+                    if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+
+                    aiAttachmentIds = aiAttachmentItems.map(item => item.id);
+                    aiAttachmentFiles = aiAttachmentItems.map(item => item.name);
+                    renderAiAttachmentItems();
+                });
+                card.appendChild(remove);
+                aiAttachmentList.appendChild(card);
+            });
+
+            aiAttachmentStatus.textContent = aiAttachmentItems.length
+                ? aiAttachmentItems.length + " file(s) attached"
+                : "Attach images/videos (max 10 files, 25 MB each)";
+
+            aiClearAttachmentsButton.hidden = aiAttachmentItems.length === 0;
+        }
+
+        aiAttachButton.addEventListener("click", () => aiAttachmentInput.click());
+
+        aiClearAttachmentsButton.addEventListener("click", function () {
+            aiAttachmentItems.forEach(item => {
+                if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+            });
+
+            aiAttachmentItems = [];
+            aiAttachmentIds = [];
+            aiAttachmentFiles = [];
+            aiAttachmentInput.value = "";
+            renderAiAttachmentItems();
+        });
+
+        aiAttachmentInput.addEventListener("change", async function () {
+            const files = Array.from(aiAttachmentInput.files || []);
+            if (!files.length) return;
+
+            const allowed = [
+                "image/jpeg", "image/png", "image/webp", "image/gif",
+                "video/mp4", "video/webm", "video/quicktime"
+            ];
+
+            if (aiAttachmentFiles.length + files.length > 10) {
+                status.textContent = "Maximum 10 attachments are allowed.";
+                aiAttachmentInput.value = "";
+                return;
+            }
+
+            for (const file of files) {
+                if (file.size > 25 * 1024 * 1024 || !allowed.includes(file.type)) {
+                    status.textContent = "Use supported image/video files up to 25 MB each.";
+                    aiAttachmentInput.value = "";
+                    return;
+                }
+            }
+
+            aiAttachButton.disabled = true;
+            aiAttachmentStatus.textContent = "Uploading attachments...";
+            try {
+                const token = await getWebsiteBuilderToken();
+                const formData = new FormData();
+                files.forEach(file => formData.append("files", file, file.name));
+
+                const response = await fetch(
+                    getWebsiteBuilderApiBase() + "/api/chat-attachments/upload",
+                    {
+                        method: "POST",
+                        headers: { "Authorization": "Bearer " + token },
+                        body: formData
+                    }
+                );
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok || !data.success || !Array.isArray(data.files) ||
+                    data.files.length !== files.length ||
+                    data.files.some(item => typeof item.attachmentId !== "string")) {
+                    throw new Error(data.message || "Attachment upload failed.");
+                }
+
+                data.files.forEach((item, index) => {
+                    const file = files[index];
+                    aiAttachmentItems.push({
+                        id: item.attachmentId,
+                        name: item.name || item.originalName || file.name || "Attachment",
+                        type: file.type || "",
+                        previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : ""
+                    });
+                });
+
+                aiAttachmentIds = aiAttachmentItems.map(item => item.id);
+                aiAttachmentFiles = aiAttachmentItems.map(item => item.name);
+                renderAiAttachmentItems();
+            } catch (error) {
+                status.textContent = error.message || "Attachment upload failed.";
+                aiAttachmentStatus.textContent = "Attachment upload failed.";
+            } finally {
+                aiAttachButton.disabled = false;
+                aiAttachmentInput.value = "";
+            }
+        });
 
         let currentTitle = "Website";
         let currentFiles = null;
+        let pendingAiDraft = null;
         let liveTimer = null;
 
         editor.querySelector("[data-editor-close]").addEventListener("click", function () {
+            clearTimeout(liveTimer);
+            editorAssetState.revoke();
             editor.remove();
         });
 
@@ -708,16 +815,17 @@ document.addEventListener("keydown", handleEscape);
             };
         }
 
-        function updateLivePreview() {
-            const files = readDraft();
+        function updateLivePreview(filesOverride) {
+            const files = filesOverride || readDraft();
 
             if (!files.html.trim()) {
                 status.textContent = "HTML cannot be empty.";
                 return;
             }
 
-            let html = files.html;
-            const css = String(files.css || "").replace(/<\/style/gi, "<\\/style");
+            let html = rewriteWebsiteAssetReferences(files.html, editorAssetState.urls);
+            const css = rewriteWebsiteAssetReferences(files.css || "", editorAssetState.urls)
+                .replace(/<\/style/gi, "<\\/style");
             const js = String(files.js || "").replace(/<\/script/gi, "<\\/script");
 
             if (css) {
@@ -787,6 +895,7 @@ document.addEventListener("keydown", handleEscape);
             cssInput.value = currentFiles.css || "";
             jsInput.value = currentFiles.js || "";
 
+            await refreshEditorAssetUrls();
             updateLivePreview();
             status.textContent = "Website loaded. Edit code or ask AI. Preview updates live.";
         } catch (error) {
@@ -794,6 +903,83 @@ document.addEventListener("keydown", handleEscape);
             aiButton.disabled = true;
             saveButton.disabled = true;
             return;
+        }
+
+        function clearAiResult() {
+            aiResultBox.hidden = true;
+            aiResultBox.textContent = "";
+            aiActions.hidden = true;
+            pendingAiDraft = null;
+            saveButton.disabled = false;
+        }
+
+        function normalizeChangedFiles(changedFiles) {
+            const result = { html: false, css: false, js: false };
+            const mark = function (name) {
+                const key = String(name || "").toLowerCase().replace(/^.*[\\/.]/, "");
+                if (key === "html" || key === "htm") result.html = true;
+                else if (key === "css") result.css = true;
+                else if (key === "js" || key === "javascript") result.js = true;
+            };
+
+            if (Array.isArray(changedFiles)) {
+                changedFiles.forEach(function (item) {
+                    mark(item && typeof item === "object" ? (item.type || item.name || item.file || item.path) : item);
+                });
+            } else if (changedFiles && typeof changedFiles === "object") {
+                Object.keys(changedFiles).forEach(function (key) {
+                    if (changedFiles[key]) mark(key);
+                });
+            } else if (typeof changedFiles === "string") {
+                changedFiles.split(/[\s,]+/).forEach(mark);
+            }
+
+            return result;
+        }
+
+        function renderAiResult(data) {
+            aiResultBox.hidden = true;
+            aiResultBox.textContent = "";
+
+            const summary = typeof data.summary === "string" ? data.summary.trim() : "";
+            const hasChangedFiles = data.changedFiles !== undefined && data.changedFiles !== null;
+
+            if (!summary && !hasChangedFiles) return;
+
+            if (summary) {
+                const summaryTitle = document.createElement("strong");
+                summaryTitle.textContent = "AI Summary";
+                summaryTitle.style.cssText = "display:block;margin-bottom:5px;";
+                const summaryText = document.createElement("div");
+                summaryText.textContent = summary;
+                summaryText.style.cssText = "line-height:1.5;white-space:pre-wrap;";
+                aiResultBox.appendChild(summaryTitle);
+                aiResultBox.appendChild(summaryText);
+            }
+
+            if (hasChangedFiles) {
+                const changed = normalizeChangedFiles(data.changedFiles);
+                const filesTitle = document.createElement("strong");
+                filesTitle.textContent = "Files changed";
+                filesTitle.style.cssText = "display:block;margin:" + (summary ? "11px" : "0") + " 0 6px;";
+                const chips = document.createElement("div");
+                chips.style.cssText = "display:flex;gap:7px;flex-wrap:wrap;";
+
+                [["html", "HTML"], ["css", "CSS"], ["js", "JavaScript"]].forEach(function (entry) {
+                    const isChanged = changed[entry[0]];
+                    const chip = document.createElement("span");
+                    chip.textContent = entry[1] + (isChanged ? " \u2013 changed" : " \u2013 unchanged");
+                    chip.style.cssText = isChanged
+                        ? "padding:4px 9px;border-radius:999px;background:#16834b;color:white;font-weight:600;"
+                        : "padding:4px 9px;border-radius:999px;background:#e8ecf4;color:#69758a;";
+                    chips.appendChild(chip);
+                });
+
+                aiResultBox.appendChild(filesTitle);
+                aiResultBox.appendChild(chips);
+            }
+
+            aiResultBox.hidden = false;
         }
 
         aiButton.addEventListener("click", async function () {
@@ -806,6 +992,7 @@ document.addEventListener("keydown", handleEscape);
 
             aiButton.disabled = true;
             aiButton.textContent = "Generating...";
+            clearAiResult();
             status.textContent = "AI is editing your website. Please wait...";
 
             try {
@@ -828,15 +1015,20 @@ document.addEventListener("keydown", handleEscape);
                     throw new Error(data.message || "AI editing failed.");
                 }
 
-                currentTitle = data.project.title || currentTitle;
-                currentFiles = data.project.files;
+                pendingAiDraft = {
+                    title: data.project.title || currentTitle,
+                    files: {
+                        html: data.project.files.html || "",
+                        css: data.project.files.css || "",
+                        js: data.project.files.js || ""
+                    }
+                };
 
-                htmlInput.value = currentFiles.html || "";
-                cssInput.value = currentFiles.css || "";
-                jsInput.value = currentFiles.js || "";
-
-                updateLivePreview();
-                status.textContent = "AI changes ready. Check the live preview before saving.";
+                updateLivePreview(pendingAiDraft.files);
+                renderAiResult(data);
+                aiActions.hidden = false;
+                saveButton.disabled = true;
+                status.textContent = "AI draft ready. Review the preview, then Accept or Discard changes.";
             } catch (error) {
                 status.textContent = error.message || "AI editing failed.";
             } finally {
@@ -845,6 +1037,122 @@ document.addEventListener("keydown", handleEscape);
             }
         });
 
+        acceptAiButton.addEventListener("click", function () {
+            if (!pendingAiDraft) return;
+
+            currentTitle = pendingAiDraft.title;
+            currentFiles = pendingAiDraft.files;
+
+            htmlInput.value = currentFiles.html;
+            cssInput.value = currentFiles.css;
+            jsInput.value = currentFiles.js;
+
+            pendingAiDraft = null;
+            aiActions.hidden = true;
+            saveButton.disabled = false;
+            updateLivePreview();
+
+            status.textContent = "AI changes accepted. Click Apply & Save to save your website.";
+        });
+
+        discardAiButton.addEventListener("click", function () {
+            if (!pendingAiDraft) return;
+
+            pendingAiDraft = null;
+            aiActions.hidden = true;
+            saveButton.disabled = false;
+            updateLivePreview();
+
+            status.textContent = "AI changes discarded. Your previous editor code is unchanged.";
+        });
+
+        const versionButton = editor.querySelector("[data-version-history]");
+        const versionList = editor.querySelector("[data-version-list]");
+
+        versionButton.addEventListener("click", async function () {
+            versionButton.disabled = true;
+            versionList.hidden = false;
+            versionList.textContent = "Loading saved versions...";
+
+            try {
+                const token = await getWebsiteBuilderToken();
+                const response = await fetch(
+                    getWebsiteBuilderApiBase() + "/api/websites/" +
+                    encodeURIComponent(projectId) + "/versions",
+                    { headers: { "Authorization": "Bearer " + token } }
+                );
+
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not load versions.");
+                }
+
+                versionList.replaceChildren();
+
+                if (!data.versions.length) {
+                    versionList.textContent = "No previous saved versions yet.";
+                    return;
+                }
+
+                data.versions.forEach(function (version) {
+                    const row = document.createElement("div");
+                    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;";
+
+                    const label = document.createElement("span");
+                    const seconds = version.createdAt?._seconds;
+                    label.textContent = seconds
+                        ? new Date(seconds * 1000).toLocaleString()
+                        : "Saved version";
+
+                    const restore = document.createElement("button");
+                    restore.type = "button";
+                    restore.textContent = "Restore";
+                    restore.addEventListener("click", async function () {
+                        if (!window.confirm("Restore this version? Your current version will also be preserved.")) return;
+
+                        restore.disabled = true;
+                        try {
+                            const restoreToken = await getWebsiteBuilderToken();
+                            const result = await fetch(
+                                getWebsiteBuilderApiBase() + "/api/websites/" +
+                                encodeURIComponent(projectId) + "/restore",
+                                {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        "Authorization": "Bearer " + restoreToken
+                                    },
+                                    body: JSON.stringify({ versionId: version.versionId })
+                                }
+                            );
+
+                            const restored = await result.json();
+                            if (!result.ok || !restored.success) {
+                                throw new Error(restored.message || "Restore failed.");
+                            }
+
+                            currentFiles = restored.project.files;
+                            htmlInput.value = currentFiles.html || "";
+                            cssInput.value = currentFiles.css || "";
+                            jsInput.value = currentFiles.js || "";
+                            updateLivePreview();
+                            status.textContent = "Previous website version restored successfully.";
+                            versionButton.click();
+                        } catch (error) {
+                            status.textContent = error.message;
+                            restore.disabled = false;
+                        }
+                    });
+
+                    row.append(label, restore);
+                    versionList.appendChild(row);
+                });
+            } catch (error) {
+                versionList.textContent = error.message;
+            } finally {
+                versionButton.disabled = false;
+            }
+        });
         saveButton.addEventListener("click", async function () {
             const files = readDraft();
 
@@ -962,7 +1270,7 @@ document.addEventListener("keydown", handleEscape);
                             throw new Error(projectData.message || "Could not open this website.");
                         }
 
-                        openWebsitePreview(projectData.project.title, projectData.project.files);
+                        await openWebsitePreview(projectData.project.title, projectData.project.files, projectData.project.projectId);
                     } catch (error) {
                         status.textContent = error.message || "Preview could not be opened.";
                     } finally {
@@ -984,6 +1292,31 @@ document.addEventListener("keydown", handleEscape);
                 });
 
                 card.appendChild(editButton);
+
+                const zipButton = document.createElement("button");
+                zipButton.type = "button";
+                zipButton.textContent = "Download ZIP";
+                zipButton.style.cssText =
+                    "margin:12px 0 0 8px;padding:10px 16px;border:0;border-radius:9px;background:#27364f;color:#fff;font-weight:600;cursor:pointer;";
+
+                zipButton.addEventListener("click", async function () {
+                    zipButton.disabled = true;
+                    zipButton.textContent = "Preparing ZIP...";
+                    try {
+                        await window.AIWebsitePlanning.downloadProjectZip(
+                            project.projectId,
+                            project.title || "website"
+                        );
+                        status.textContent = "ZIP download started.";
+                    } catch (error) {
+                        status.textContent = error.message || "ZIP download failed.";
+                    } finally {
+                        zipButton.disabled = false;
+                        zipButton.textContent = "Download ZIP";
+                    }
+                });
+
+                card.appendChild(zipButton);
                 list.appendChild(card);
             });
         } catch (error) {
@@ -1008,4 +1341,38 @@ document.addEventListener("keydown", handleEscape);
     }
 
     document.addEventListener("ai:open-website-builder", openWebsiteBuilder);
+
+    // A website was saved from Universal Chat (or elsewhere): refresh the list if the builder is open.
+    document.addEventListener("ai:website-saved", function () {
+        if (workspace) loadMyWebsites();
+    });
+
+    document.addEventListener("ai:open-website-preview", async function (event) {
+        const projectId = event.detail && event.detail.projectId;
+        if (typeof projectId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(projectId)) return;
+
+        try {
+            const token = await getWebsiteBuilderToken();
+            const response = await fetch(
+                getWebsiteBuilderApiBase() + "/api/websites/" + encodeURIComponent(projectId),
+                { headers: { "Authorization": "Bearer " + token } }
+            );
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || !data.success || !data.project || !data.project.files) {
+                throw new Error(data.message || "Could not load website preview.");
+            }
+
+            if (!workspace) openWebsiteBuilder();
+            await openWebsitePreview(data.project.title, data.project.files, data.project.projectId);
+        } catch (error) {
+            alert(error.message || "Website preview could not be opened.");
+        }
+    });
 })();
+
+
+
+
+
+

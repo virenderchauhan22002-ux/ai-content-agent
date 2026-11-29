@@ -300,6 +300,101 @@ async function initializeAIChat() {
             cursor: not-allowed;
         }
 
+        #aiChatAttach {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            border: 1px solid #dfe1ec;
+            border-radius: 13px;
+            background: #fafbfe;
+            color: #5556df;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        #aiChatAttach:hover {
+            background: #eef0ff;
+        }
+
+        .ai-chat-attachment-tools {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 5px;
+        }
+        .ai-chat-input-shell {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #dfe1ec;
+            border-radius: 13px;
+            padding: 6px 8px;
+            background: #fafbfe;
+            box-sizing: border-box;
+        }
+
+        .ai-chat-input-shell:focus-within {
+            border-color: #5b5cf0;
+            background: white;
+        }
+
+        .ai-chat-input-shell #aiChatInput {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            flex: none;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 7px 4px;
+        }
+
+        .ai-chat-input-shell #aiChatInput:focus {
+            border: none;
+            background: transparent;
+        }
+
+        .ai-chat-attachment-tools {
+            margin-top: 2px;
+        }
+
+        #aiChatAttach {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #5556df;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #aiChatAttach:hover {
+            background: #eef0ff;
+        }
+
+        #aiChatAttachmentPreview {
+            margin-top: 4px;
+        }
+        #aiChatAttachmentPreview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .ai-chat-attachment-chip {
+            max-width: 100%;
+            padding: 6px 9px;
+            border: 1px solid #dfe1ec;
+            border-radius: 8px;
+            background: #f4f5ff;
+            color: #30314b;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
         .ai-chat-hint {
             font-size: 10px;
             color: #9294a4;
@@ -419,7 +514,7 @@ async function initializeAIChat() {
         "button";
 
     launcher.innerHTML =
-        "ðŸ’¬ AI Chat";
+        "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â¬ AI Chat";
 
     launcher.style.display =
         "none";
@@ -469,7 +564,7 @@ async function initializeAIChat() {
                     id="aiChatSidebarNew"
                     title="New Chat">
 
-                    â†»
+                    ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Ãƒâ€šÃ‚Â»
 
                 </button>
 
@@ -479,7 +574,7 @@ async function initializeAIChat() {
                     id="aiChatCloseBtn_DISABLED"
                     title="Close">
 
-                    âœ•
+                    ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢
 
                 </button>
 
@@ -514,13 +609,31 @@ async function initializeAIChat() {
         <div class="ai-chat-input-area">
 
             <div class="ai-chat-input-row">
-
-                <textarea
+    <div class="ai-chat-input-shell">
+        <textarea
                     id="aiChatInput"
                     placeholder="Message AI Assistant..."
                     rows="1"></textarea>
-
-                <button
+        <input
+                    type="file"
+                    id="aiChatAttachmentInput"
+                    accept="image/*,video/*,.zip,application/zip,application/x-zip-compressed"
+                    multiple
+                    hidden>
+        <div class="ai-chat-attachment-tools">
+            <button
+                    type="button"
+                    id="aiChatAttach"
+                    title="Attach photos, videos or ZIP files"
+                    aria-label="Attach files">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/>
+                    </svg>
+                </button>
+        </div>
+        <div id="aiChatAttachmentPreview" aria-live="polite"></div>
+    </div>
+    <button
                     type="button"
                     id="aiChatSend"
                     title="Send">
@@ -528,11 +641,10 @@ async function initializeAIChat() {
                     <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
 
                 </button>
-
-            </div>
+</div>
 
             <div class="ai-chat-hint">
-                Enter = Send â€¢ Shift + Enter = New line
+                Enter = Send ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ Shift + Enter = New line
             </div>
 
         </div>
@@ -951,6 +1063,80 @@ async function initializeAIChat() {
             "aiChatSend"
         );
 
+    const attachmentButton =
+        document.getElementById("aiChatAttach");
+
+    const attachmentInput =
+        document.getElementById("aiChatAttachmentInput");
+
+    const attachmentPreview =
+        document.getElementById("aiChatAttachmentPreview");
+
+    let selectedChatFiles = [];
+
+    function renderChatAttachmentPreview() {
+        if (!attachmentPreview) return;
+
+        attachmentPreview.replaceChildren();
+
+        selectedChatFiles.forEach((file, index) => {
+            const chip = document.createElement("span");
+            chip.className = "ai-chat-attachment-chip";
+            chip.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:5px 9px;";
+
+            const name = document.createElement("span");
+            name.textContent = file.name + " (" +
+                (file.size / (1024 * 1024)).toFixed(2) + " MB)";
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.textContent = "×";
+            remove.title = "Remove " + file.name;
+            remove.setAttribute("aria-label", "Remove " + file.name);
+            remove.style.cssText = "border:0;background:transparent;cursor:pointer;font-size:18px;font-weight:bold;padding:0 3px;";
+            remove.addEventListener("click", () => {
+                selectedChatFiles.splice(index, 1);
+                renderChatAttachmentPreview();
+            });
+
+            chip.append(name, remove);
+            attachmentPreview.appendChild(chip);
+        });
+    }
+
+    if (attachmentButton && attachmentInput) {
+        attachmentButton.addEventListener("click", () => {
+            attachmentInput.click();
+        });
+
+        attachmentInput.addEventListener("change", () => {
+            const incomingFiles = Array.from(attachmentInput.files || []);
+            const allowedFiles = [];
+
+            for (const file of incomingFiles) {
+                const isImage = file.type.startsWith("image/");
+                const isVideo = file.type.startsWith("video/");
+                const isZip = /\.zip$/i.test(file.name);
+
+                if (!isImage && !isVideo && !isZip) {
+                    alert("Only image, video and ZIP files are supported.");
+                    continue;
+                }
+
+                if (file.size > 25 * 1024 * 1024) {
+                    alert(file.name + " is larger than 25 MB.");
+                    continue;
+                }
+
+                allowedFiles.push(file);
+            }
+
+            selectedChatFiles = [...selectedChatFiles, ...allowedFiles].slice(0, 10);
+            renderChatAttachmentPreview();
+            attachmentInput.value = "";
+        });
+    }
+
     const closeButton =
         document.getElementById(
             "aiChatCloseBtn_DISABLED"
@@ -965,6 +1151,8 @@ async function initializeAIChat() {
     // ==========================================
     // FIREBASE AUTH
     // ==========================================
+
+    let chatFirebaseAuth = null;
 
     try {
 
@@ -986,7 +1174,7 @@ async function initializeAIChat() {
 
         const firebaseConfig = {
             apiKey:
-                "AIzaSyAF9-LEijO0bI7OcaT5I74f2UtfGDdc78JGqQ",
+                "AIzaSyAF9-LEij0O7caT5I74f2UtfGDdc78JGqQ",
 
             authDomain:
                 "ai-content-agent-a9820.firebaseapp.com",
@@ -1011,12 +1199,12 @@ async function initializeAIChat() {
                 : initializeApp(firebaseConfig);
 
 
-        const auth =
+        chatFirebaseAuth =
             getAuth(firebaseApp);
 
 
         onAuthStateChanged(
-            auth,
+            chatFirebaseAuth,
             (user) => {
 
                 if (user) {
@@ -1133,7 +1321,7 @@ async function initializeAIChat() {
                 <div class="ai-chat-welcome">
 
                     <div class="ai-chat-welcome-icon">
-                        âœ¨
+                        ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¨
                     </div>
 
                     <div class="ai-chat-welcome-title">
@@ -1202,7 +1390,7 @@ async function initializeAIChat() {
             /`([^`\n]+)`/g,
             (m, c) => {
                 codes.push("<code>" + c + "</code>");
-                return "" + (codes.length - 1) + "";
+                return "ÃƒÂ®Ã¢â€šÂ¬Ã¢â‚¬Å¡" + (codes.length - 1) + "ÃƒÂ®Ã¢â€šÂ¬Ã†â€™";
             }
         );
 
@@ -1221,7 +1409,7 @@ async function initializeAIChat() {
         t = t.replace(/(^|[^_\w])_([^_\s][^_\n]*?)_(?![_\w])/g, "$1<em>$2</em>");
 
         return t.replace(
-            /(\d+)/g,
+            /ÃƒÂ®Ã¢â€šÂ¬Ã¢â‚¬Å¡(\d+)ÃƒÂ®Ã¢â€šÂ¬Ã†â€™/g,
             (m, i) => codes[Number(i)]
         );
     }
@@ -1245,7 +1433,7 @@ async function initializeAIChat() {
                     escapeHTML(code.replace(/\n$/, "")) +
                     "</code></pre>"
                 );
-                return "\n" + (codeBlocks.length - 1) + "\n";
+                return "\nÃƒÂ®Ã¢â€šÂ¬Ã¢â€šÂ¬" + (codeBlocks.length - 1) + "ÃƒÂ®Ã¢â€šÂ¬Ã‚Â\n";
             }
         );
 
@@ -1300,7 +1488,7 @@ async function initializeAIChat() {
             let m;
 
             // code block placeholder
-            m = trimmed.match(/^(\d+)$/);
+            m = trimmed.match(/^ÃƒÂ®Ã¢â€šÂ¬Ã¢â€šÂ¬(\d+)ÃƒÂ®Ã¢â€šÂ¬Ã‚Â$/);
             if (m) {
                 flushAll();
                 html += codeBlocks[Number(m[1])];
@@ -1399,9 +1587,82 @@ async function initializeAIChat() {
     // ADD MESSAGE
     // ==========================================
 
+    function renderChatMessageAttachments(messageElement, attachments) {
+        if (!messageElement || !Array.isArray(attachments)) return;
+
+        const bubble = messageElement.querySelector(".ai-chat-bubble");
+        if (!bubble) return;
+
+        const list = document.createElement("div");
+        list.className = "ai-chat-attachment-downloads";
+
+        attachments.slice(0, 10).forEach(item => {
+            if (!item || typeof item.attachmentId !== "string") return;
+            if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.attachmentId)) return;
+
+            const row = document.createElement("div");
+            row.className = "ai-chat-attachment-download";
+
+            const name = document.createElement("span");
+            name.textContent = String(item.name || "Attachment");
+            row.appendChild(name);
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "Download";
+
+            button.addEventListener("click", async () => {
+                button.disabled = true;
+                button.textContent = "Downloading...";
+
+                try {
+                    if (!chatFirebaseAuth || !chatFirebaseAuth.currentUser) {
+                        throw new Error("Please login again to download this file.");
+                    }
+
+                    const token = await chatFirebaseAuth.currentUser.getIdToken();
+                    const response = await fetch(
+                        AI_CHAT_API_BASE_URL + "/api/chat-attachments/" + encodeURIComponent(item.attachmentId),
+                        { headers: { Authorization: "Bearer " + token } }
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Download failed (" + response.status + ").");
+                    }
+
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+
+                    link.href = url;
+                    link.download = String(item.name || "attachment")
+                        .split(/[\\/]/).pop()
+                        .replace(/[<>:"|?*\u0000-\u001f\u007f]/g, "_")
+                        .slice(0, 180) || "attachment";
+
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 2000);
+                } catch (error) {
+                    alert(error.message || "Attachment download failed.");
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Download";
+                }
+            });
+
+            row.appendChild(button);
+            list.appendChild(row);
+        });
+
+        if (list.childElementCount) bubble.appendChild(list);
+    }
+
     function addMessage(
         role,
-        content
+        content,
+        attachments = []
     ) {
 
         const message =
@@ -1425,6 +1686,10 @@ async function initializeAIChat() {
 
         message.appendChild(bubble);
 
+        if (Array.isArray(attachments) && attachments.length) {
+            renderChatMessageAttachments(message, attachments);
+        }
+
         messagesBox.appendChild(message);
 
         messagesBox.scrollTop =
@@ -1436,22 +1701,78 @@ async function initializeAIChat() {
 
 
 
+// WEBSITE GENERATION RESULT CARD
+function addWebsiteGeneratedMessage(project) {
+    if (!project || !project.projectId) {
+        addMessage("assistant", "Website generate ho gayi, lekin project details nahi milin. My Websites mein check karein.");
+        return;
+    }
+
+    const message = document.createElement("div");
+    message.className = "ai-chat-message assistant";
+
+    const bubble = document.createElement("div");
+    bubble.className = "ai-chat-bubble";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Website ready: " + (project.title || "My Website");
+
+    const description = document.createElement("p");
+    description.textContent = "Your website has been saved. Preview it or download the complete project ZIP.";
+    description.style.margin = "8px 0 12px";
+
+    const previewButton = document.createElement("button");
+    previewButton.type = "button";
+    previewButton.textContent = "Open Website Preview";
+    previewButton.style.cssText = "padding:10px 14px;border:0;border-radius:8px;background:#5268d8;color:#fff;font-weight:600;cursor:pointer;";
+    previewButton.addEventListener("click", function () {
+        document.dispatchEvent(new CustomEvent("ai:open-website-preview", {
+            detail: { projectId: project.projectId }
+        }));
+    });
+
+    const zipButton = document.createElement("button");
+    zipButton.type = "button";
+    zipButton.textContent = "Download Website ZIP";
+    zipButton.style.cssText = "margin:8px 0 0 8px;padding:10px 14px;border:0;border-radius:8px;background:#27364f;color:#fff;font-weight:600;cursor:pointer;";
+    zipButton.addEventListener("click", async function () {
+        zipButton.disabled = true;
+        zipButton.textContent = "Preparing ZIP...";
+        try {
+            await window.AIWebsitePlanning.downloadProjectZip(
+                project.projectId,
+                project.title || "website"
+            );
+            zipButton.textContent = "ZIP Download Started";
+        } catch (error) {
+            zipButton.textContent = "Download ZIP";
+            addMessage("assistant", error.message || "ZIP download failed.");
+        } finally {
+            zipButton.disabled = false;
+        }
+    });
+
+    bubble.append(heading, description, previewButton, zipButton);
+    message.appendChild(bubble);
+    messagesBox.appendChild(message);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+}
 // IMAGE REQUEST HELPERS
 function getImagePromptFromMessage(text) {
     const value = String(text || "").trim();
 
     const patterns = [
         /^(?:please\s*)?(?:generate|create|make|draw)\s+(?:an?\s+)?(?:image|picture|photo)\b/i,
-        /^(?:image|picture|photo|tasveer|तस्वीर)\s*(?:banao|bana\s*do|बनाओ|बना\s*दो)/i,
-        /^(?:please\s*)?(?:banao|bana\s*do|बनाओ|बना\s*दो)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|तस्वीर)/i
+        /^(?:image|picture|photo|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)/i,
+        /^(?:please\s*)?(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)/i
     ];
 
     if (!patterns.some(pattern => pattern.test(value))) return null;
 
     return value
         .replace(/^(?:please\s*)?(?:generate|create|make|draw)\s+(?:an?\s+)?(?:image|picture|photo)\s*(?:of\s*)?[:,-]?\s*/i, "")
-        .replace(/^(?:image|picture|photo|tasveer|तस्वीर)\s*(?:banao|bana\s*do|बनाओ|बना\s*दो)\s*[:,-]?\s*/i, "")
-        .replace(/^(?:please\s*)?(?:banao|bana\s*do|बनाओ|बना\s*दो)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|तस्वीर)\s*(?:of\s*)?[:,-]?\s*/i, "")
+        .replace(/^(?:image|picture|photo|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s*[:,-]?\s*/i, "")
+        .replace(/^(?:please\s*)?(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:of\s*)?[:,-]?\s*/i, "")
         .trim() || value;
 }
 
@@ -1598,7 +1919,26 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
 
         const restored = detail.messages
             .filter(m => m && (m.role === "user" || m.role === "assistant"))
-            .map(m => ({ role: m.role, content: String(m.content ?? "") }));
+            .map(m => {
+                const restoredMessage = {
+                    role: m.role,
+                    content: String(m.content ?? "")
+                };
+
+                if (Array.isArray(m.attachments)) {
+                    restoredMessage.attachments = m.attachments.slice(0, 10)
+                        .filter(a => a && typeof a.attachmentId === "string")
+                        .map(a => ({
+                            attachmentId: a.attachmentId,
+                            name: String(a.name || "attachment").slice(0, 180),
+                            mimeType: String(a.mimeType || "application/octet-stream").slice(0, 100),
+                            type: ["image", "video", "zip"].includes(a.type) ? a.type : "file",
+                            size: Number.isSafeInteger(a.size) && a.size >= 0 ? a.size : 0
+                        }));
+                }
+
+                return restoredMessage;
+            });
 
         if (!restored.length) return;
 
@@ -1607,7 +1947,7 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         activeChatTitle = String(detail.title || restored.find(m => m.role === "user")?.content || "AI Chat");
         messagesBox.replaceChildren();
 
-        messages.forEach(m => addMessage(m.role, m.content));
+        messages.forEach(m => addMessage(m.role, m.content, m.attachments || []));
 
         panel.classList.remove("ai-sidebar-open");
         panel.classList.add("open");
@@ -1738,7 +2078,7 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
                 generateButton.textContent = "Generating Website...";
                 try {
                     const result = await window.AIWebsitePlanning.generate(activeWebsitePlanId);
-                    addMessage("assistant", "Website generated and saved successfully: **" + (result.project?.title || "Website") + "**. Open Website Builder → My Websites to preview and edit it.");
+                    addWebsiteGeneratedMessage(result.project);
                     window.AIWebsitePlanning.clearPlanId();
                     activeWebsitePlanId = "";
                 } catch (error) {
@@ -1811,6 +2151,230 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
     // SEND MESSAGE
     // ==========================================
 
+
+    async function importWebsiteZipFromChat(file, messageElement) {
+        if (!chatFirebaseAuth || !chatFirebaseAuth.currentUser) {
+            throw new Error("Please login before importing a website ZIP.");
+        }
+
+        const idToken = await chatFirebaseAuth.currentUser.getIdToken();
+        const formData = new FormData();
+        formData.append("file", file, file.name);
+
+        const response = await fetch(
+            `${AI_CHAT_API_BASE_URL}/api/websites/import-zip`,
+            {
+                method: "POST",
+                headers: { Authorization: "Bearer " + idToken },
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+        if (!response.ok || !data.success || !data.draft) {
+            throw new Error(data.message || "ZIP import preview failed.");
+        }
+
+        const draft = data.draft;
+        const card = document.createElement("section");
+        card.style.cssText = "margin:12px 0;padding:14px;border:1px solid var(--border-color,#8885);border-radius:12px;max-width:100%;";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Website ZIP Preview: " + draft.title;
+        card.appendChild(heading);
+
+        const details = document.createElement("p");
+        details.textContent = "HTML, CSS and JavaScript validated. Media files imported: " + (data.importedAssets || 0);
+        card.appendChild(details);
+
+        const frame = document.createElement("iframe");
+        frame.title = "Imported website static preview";
+        frame.setAttribute("sandbox", "");
+        frame.style.cssText = "width:100%;height:320px;background:white;border:1px solid #aaa;border-radius:8px;";
+        let previewHtml = String(draft.files.html || "");
+        previewHtml = previewHtml.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "");
+        const previewCss = String(draft.files.css || "").replace(/<\/style/gi, "<\\/style");
+        if (/<\/head\s*>/i.test(previewHtml)) {
+            previewHtml = previewHtml.replace(/<\/head\s*>/i, "<style>" + previewCss + "</style></head>");
+        } else {
+            previewHtml = "<style>" + previewCss + "</style>" + previewHtml;
+        }
+        frame.srcdoc = previewHtml;
+        card.appendChild(frame);
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;";
+
+        const confirmButton = document.createElement("button");
+        confirmButton.type = "button";
+        confirmButton.textContent = "Confirm Import";
+        confirmButton.style.cssText = "padding:9px 14px;border-radius:8px;cursor:pointer;";
+
+        const discardButton = document.createElement("button");
+        discardButton.type = "button";
+        discardButton.textContent = "Discard";
+        discardButton.style.cssText = "padding:9px 14px;border-radius:8px;cursor:pointer;";
+
+        const status = document.createElement("p");
+        status.style.margin = "10px 0 0";
+        status.setAttribute("role", "status");
+
+        confirmButton.addEventListener("click", async () => {
+            confirmButton.disabled = true;
+            discardButton.disabled = true;
+            status.textContent = "Saving website...";
+            try {
+                const result = await fetch(
+                    `${AI_CHAT_API_BASE_URL}/api/websites/import-zip/${encodeURIComponent(draft.draftId)}/confirm`,
+                    {
+                        method: "POST",
+                        headers: { Authorization: "Bearer " + idToken }
+                    }
+                );
+                const saved = await result.json();
+                if (!result.ok || !saved.success) {
+                    throw new Error(saved.message || "Could not save website.");
+                }
+                status.textContent = "Website saved successfully in My Websites.";
+                frame.remove();
+                confirmButton.remove();
+                discardButton.remove();
+            } catch (error) {
+                status.textContent = error.message;
+                confirmButton.disabled = false;
+                discardButton.disabled = false;
+            }
+        });
+
+        discardButton.addEventListener("click", async () => {
+            confirmButton.disabled = true;
+            discardButton.disabled = true;
+            status.textContent = "Discarding preview...";
+            try {
+                const result = await fetch(
+                    `${AI_CHAT_API_BASE_URL}/api/websites/import-zip/${encodeURIComponent(draft.draftId)}`,
+                    {
+                        method: "DELETE",
+                        headers: { Authorization: "Bearer " + idToken }
+                    }
+                );
+                const discarded = await result.json();
+                if (!result.ok || !discarded.success) {
+                    throw new Error(discarded.message || "Could not discard preview.");
+                }
+                status.textContent = "ZIP preview discarded.";
+                frame.remove();
+                confirmButton.remove();
+                discardButton.remove();
+            } catch (error) {
+                status.textContent = error.message;
+                confirmButton.disabled = false;
+                discardButton.disabled = false;
+            }
+        });
+
+        actions.append(confirmButton, discardButton);
+        card.append(actions, status);
+        messageElement.appendChild(card);
+        return data;
+    }
+    async function uploadSelectedChatFiles(files) {
+        if (!files.length) return { attachmentIds: [], idToken: "", files: [] };
+
+        if (!chatFirebaseAuth || !chatFirebaseAuth.currentUser) {
+            throw new Error("Please login before sending attachments.");
+        }
+
+        const idToken = await chatFirebaseAuth.currentUser.getIdToken();
+        const formData = new FormData();
+
+        files.forEach(file => formData.append("files", file, file.name));
+
+        const response = await fetch(
+            `${AI_CHAT_API_BASE_URL}/api/chat-attachments/upload`,
+            {
+                method: "POST",
+                headers: { Authorization: "Bearer " + idToken },
+                body: formData
+            }
+        );
+
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("Invalid attachment upload response.");
+        }
+
+        if (!response.ok || !data.success || !Array.isArray(data.files)) {
+            throw new Error(data.message || "Attachment upload failed.");
+        }
+
+        const attachmentIds = data.files.map(item => item.attachmentId);
+
+        if (
+            attachmentIds.length !== files.length ||
+            attachmentIds.some(id => typeof id !== "string" || !id)
+        ) {
+            throw new Error("Server returned an invalid attachment list.");
+        }
+
+        return {
+            attachmentIds,
+            idToken,
+            files: data.files.map(item => ({
+                attachmentId: item.attachmentId,
+                name: item.name,
+                mimeType: item.mimeType,
+                type: item.type,
+                size: item.size
+            }))
+        };
+    }
+
+    async function requestChatReply(chatMessages, attachmentIds, idToken) {
+        if (!chatFirebaseAuth || !chatFirebaseAuth.currentUser) {
+            throw new Error("Please login before sending a chat message.");
+        }
+
+        const token = idToken || await chatFirebaseAuth.currentUser.getIdToken();
+
+        if (!token) {
+            throw new Error("Authentication token is missing. Please login again.");
+        }
+
+        const headers = {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        };
+
+        const response = await fetch(`${AI_CHAT_API_BASE_URL}/chat`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+                messages: chatMessages,
+                language: "Hindi",
+                ...(attachmentIds.length ? { attachmentIds } : {})
+            })
+        });
+
+        let data;
+        try {
+            data = await response.json();
+        } catch {
+            throw new Error("Invalid response received from server.");
+        }
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || data.error || "AI chat failed.");
+        }
+
+        const reply = data.reply || "";
+        if (!reply.trim()) throw new Error("AI returned an empty response.");
+
+        return reply;
+    }
+
     async function sendMessage() {
 
         if (isSending) {
@@ -1821,11 +2385,11 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         const text =
             input.value.trim();
 
+        const filesToSend = [...selectedChatFiles];
 
-        if (!text) {
 
+        if (!text && filesToSend.length === 0) {
             input.focus();
-
             return;
         }
 
@@ -1850,16 +2414,19 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         }
 
 
-        addMessage(
+        const userMessageText = text || "Please analyze the attached file(s).";
+
+        const userMessageElement = addMessage(
             "user",
-            text
+            userMessageText
         );
 
-
-        messages.push({
+        const userMessage = {
             role: "user",
-            content: text
-        });
+            content: userMessageText
+        };
+
+        messages.push(userMessage);
 
 
         input.value = "";
@@ -1871,8 +2438,58 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         addTypingIndicator();
 
         try {
+            const imagePromptForAttachmentCheck = getImagePromptFromMessage(text);
+
+            if (filesToSend.length && imagePromptForAttachmentCheck !== null) {
+                throw new Error(
+                    "Reference-file-based image generation is not supported yet. You can send the attached file for AI analysis instead."
+                );
+            }
+
+            const zipFiles = filesToSend.filter(file =>
+                /\.zip$/i.test(file.name) || file.type === "application/zip"
+            );
+            if (zipFiles.length > 1) {
+                throw new Error("Please import one website ZIP at a time.");
+            }
+
+            if (zipFiles.length) {
+                await importWebsiteZipFromChat(zipFiles[0], userMessageElement);
+            }
+
+            const regularFiles = filesToSend.filter(file => !zipFiles.includes(file));
+            const uploadedAttachments = await uploadSelectedChatFiles(regularFiles);
+            const attachmentIds = uploadedAttachments.attachmentIds;
+            const attachmentToken = uploadedAttachments.idToken;
+
+            if (uploadedAttachments.files.length) {
+                userMessage.attachments = uploadedAttachments.files;
+                renderChatMessageAttachments(userMessageElement, uploadedAttachments.files);
+            }
             if ((activeWebsitePlanId && !websitePlanLocked) || isWebsiteCreationRequest(text)) {
-                if ((await sendWebsitePlanningMessage(text)) !== false) {
+                let planningText = text;
+
+                if (attachmentIds.length) {
+                    const attachmentAnalysis = await requestChatReply(
+                        [
+                            ...messages,
+                            {
+                                role: "user",
+                                content: "Please inspect the attached files and provide useful details for the website requirements and design discussion."
+                            }
+                        ],
+                        attachmentIds,
+                        attachmentToken
+                    );
+
+                    planningText +=
+                        "\n\nAttached file analysis for website planning:\n" +
+                        attachmentAnalysis;
+                }
+
+                if ((await sendWebsitePlanningMessage(planningText)) !== false) {
+                    selectedChatFiles = [];
+                    renderChatAttachmentPreview();
                     removeTypingIndicator();
                     return;
                 }
@@ -1898,59 +2515,11 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
             }
 
 
-            const response =
-                await fetch(
-                    `${AI_CHAT_API_BASE_URL}/chat`,
-                    {
-                        method: "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body:
-                            JSON.stringify({
-                                messages:
-                                    messages,
-
-                                language:
-                                    "Hindi"
-                            })
-                    }
-                );
-
-
-            let data;
-
-
-            try {
-
-                data =
-                    await response.json();
-
-            } catch {
-
-                throw new Error(
-                    "Invalid response received from server."
-                );
-            }
-
-
-            if (
-                !response.ok ||
-                !data.success
-            ) {
-
-                throw new Error(
-                    data.error ||
-                    "AI chat failed."
-                );
-            }
-
-
-            const reply =
-                data.reply || "";
+            const reply = await requestChatReply(
+                messages,
+                attachmentIds,
+                attachmentToken
+            );
 
 
             if (!reply.trim()) {
@@ -1963,6 +2532,8 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
 
             removeTypingIndicator();
 
+            selectedChatFiles = [];
+            renderChatAttachmentPreview();
 
             addMessage(
                 "assistant",
@@ -2075,3 +2646,7 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         "AI Chat loaded successfully."
     );
 }
+
+
+
+
