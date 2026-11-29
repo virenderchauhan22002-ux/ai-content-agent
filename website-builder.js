@@ -12,7 +12,8 @@ const {
     deleteProjectAssets,
     putAsset,
     getAsset,
-    listAssets
+    listAssets,
+    checkR2Connection
 } = require("./website-builder-storage");
 const { getAuth } = require("firebase-admin/auth");
 const { getApp } = require("firebase-admin/app");
@@ -1574,8 +1575,11 @@ router.get("/diagnostics", async (req, res) => {
             adminProjectId = null;
         }
 
+        const r2Status = await checkR2Connection();
+
         return res.json({
             success: true,
+            r2: r2Status,
             uid: req.user.uid,
             signInProvider: req.user.firebase ? req.user.firebase.sign_in_provider : null,
             tokenFirebaseProject: req.user.aud || null,

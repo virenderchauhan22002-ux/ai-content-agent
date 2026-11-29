@@ -378,6 +378,44 @@ async function deleteProjectAssets(uid, projectId) {
     await fsp.rm(directory, { recursive: true, force: true });
 }
 
+async function checkR2Connection() {
+    const missingVariables = R2_VARIABLES.filter(
+        name => !process.env[name]
+    );
+
+    if (missingVariables.length > 0) {
+        return {
+            configured: false,
+            reachable: false,
+            missingVariables
+        };
+    }
+
+    try {
+        const client = getR2Client();
+
+        const result = await client.send(
+            new ListObjectsV2Command({
+                Bucket: process.env.R2_BUCKET_NAME,
+                MaxKeys: 1
+            })
+        );
+
+        return {
+            configured: true,
+            reachable: true,
+            bucketName: process.env.R2_BUCKET_NAME,
+            sampleObjectCount: (result.Contents || []).length
+        };
+    } catch (error) {
+        return {
+            configured: true,
+            reachable: false,
+            bucketName: process.env.R2_BUCKET_NAME,
+            errorCode: String(error.name || error.Code || "R2_CHECK_FAILED").slice(0, 80)
+        };
+    }
+}
 module.exports = {
     STORAGE_ROOT,
     MAX_FILE_SIZE,
@@ -389,8 +427,10 @@ module.exports = {
     getAsset,
     listAssets,
     getAssetMime,
-    isR2Configured
+    isR2Configured,
+    checkR2Connection
 };
+
 
 
 
