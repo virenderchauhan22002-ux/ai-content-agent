@@ -412,7 +412,8 @@ async function checkR2Connection() {
             configured: true,
             reachable: false,
             bucketName: process.env.R2_BUCKET_NAME,
-            errorCode: String(error.name || error.Code || "R2_CHECK_FAILED").slice(0, 80)
+            errorCode: String(error.name || error.Code || "R2_CHECK_FAILED").slice(0, 80),
+            errorMessage: String(error.message || "Unknown R2 error").replace(/https?:\/\/[^\s"'`]+/gi, "[endpoint]").slice(0, 200)
         };
     }
 }
@@ -429,8 +430,6 @@ module.exports = {
     getAssetMime,
     isR2Configured,
     checkR2Connection
+
+
 };
-
-
-
-
