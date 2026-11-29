@@ -1,4 +1,4 @@
-﻿"use strict";
+"use strict";
 
 const multer = require("multer");
 const crypto = require("crypto");
@@ -60,13 +60,14 @@ function getR2Client() {
     }
 
     if (!r2Client) {
+        const cleanR2Credential = (value) => String(value || "").replace(/\s+/g, "");
         r2Client = new S3Client({
             region: "auto",
-            endpoint: process.env.R2_ENDPOINT ||
-                `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+            endpoint: (process.env.R2_ENDPOINT ||
+                `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`).trim(),
             credentials: {
-                accessKeyId: process.env.R2_ACCESS_KEY_ID,
-                secretAccessKey: process.env.R2_SECRET_ACCESS_KEY
+                accessKeyId: cleanR2Credential(process.env.R2_ACCESS_KEY_ID),
+                secretAccessKey: cleanR2Credential(process.env.R2_SECRET_ACCESS_KEY)
             }
         });
     }
