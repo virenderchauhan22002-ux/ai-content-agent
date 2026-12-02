@@ -1,4 +1,4 @@
-﻿// ==========================================
+// ==========================================
 // AI CHAT
 // AI CONTENT AGENT
 // ==========================================
@@ -514,7 +514,7 @@ async function initializeAIChat() {
         "button";
 
     launcher.innerHTML =
-        "ÃƒÆ’Ã‚Â°Ãƒâ€¦Ã‚Â¸ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢Ãƒâ€šÃ‚Â¬ AI Chat";
+        "ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â°ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ AI Chat";
 
     launcher.style.display =
         "none";
@@ -564,7 +564,7 @@ async function initializeAIChat() {
                     id="aiChatSidebarNew"
                     title="New Chat">
 
-                    ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Ãƒâ€šÃ‚Â»
+                    ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â»
 
                 </button>
 
@@ -574,7 +574,7 @@ async function initializeAIChat() {
                     id="aiChatCloseBtn_DISABLED"
                     title="Close">
 
-                    ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢
+                    ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢
 
                 </button>
 
@@ -610,42 +610,39 @@ async function initializeAIChat() {
 
             <div class="ai-chat-input-row">
     <div class="ai-chat-input-shell">
-        <textarea
-                    id="aiChatInput"
-                    placeholder="Message AI Assistant..."
-                    rows="1"></textarea>
-        <input
-                    type="file"
-                    id="aiChatAttachmentInput"
-                    accept="image/*,video/*,.zip,application/zip,application/x-zip-compressed"
-                    multiple
-                    hidden>
-        <div class="ai-chat-attachment-tools">
-            <button
-                    type="button"
-                    id="aiChatAttach"
-                    title="Attach photos, videos or ZIP files"
-                    aria-label="Attach files">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/>
-                    </svg>
-                </button>
+        <div class="ai-chat-composer-main">
+            <button type="button" id="aiChatAttach"
+                title="Attach photos, videos or ZIP files"
+                aria-label="Attach files">
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.2-9.19a4 4 0 0 1 5.65 5.66l-9.2 9.19a2 2 0 0 1-2.82-2.83l8.49-8.48"/>
+                </svg>
+            </button>
+
+            <textarea id="aiChatInput"
+                placeholder="Message AI Content Agent..."
+                rows="1"></textarea>
+
+            <button type="button" id="aiChatSend" title="Send" aria-label="Send message">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5"/>
+                    <path d="m5 12 7-7 7 7"/>
+                </svg>
+            </button>
         </div>
+
+        <input type="file" id="aiChatAttachmentInput"
+            accept="image/*,video/*,.zip,application/zip,application/x-zip-compressed,.txt,.md,.html,.htm,.css,.js,.json,.xml,.csv,.ts,.tsx,.jsx,.py,.java,.cs,.go,.rs,.php,.sql,.yaml,.yml,.toml,.sh,.ps1"
+            multiple hidden>
+
         <div id="aiChatAttachmentPreview" aria-live="polite"></div>
     </div>
-    <button
-                    type="button"
-                    id="aiChatSend"
-                    title="Send">
-
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
-
-                </button>
 </div>
-
-            <div class="ai-chat-hint">
-                Enter = Send ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ Shift + Enter = New line
-            </div>
+<div class="ai-chat-hint"></div>
 
         </div>
     `;
@@ -668,16 +665,25 @@ async function initializeAIChat() {
         <button type="button" id="aiChatSidebarNew" class="ai-sidebar-new">
             + New Chat
         </button>
-        <div class="ai-sidebar-heading">Tools</div>
-        <button type="button" class="ai-tool-option" data-ai-tool="chat">General Chat</button>
-        <button type="button" class="ai-tool-option" data-ai-tool="ideas">Content Ideas</button>
-        <button type="button" class="ai-tool-option" data-ai-tool="image">Image Generation</button>
-        <button type="button" class="ai-tool-option" data-ai-tool="script">Script & Caption</button>
+        <div class="ai-sidebar-heading ai-sidebar-tools-heading">Tools</div>
+        <button type="button" class="ai-tool-option ai-sidebar-hidden-tool" data-ai-tool="chat">General Chat</button>
+        <button type="button" class="ai-tool-option ai-sidebar-hidden-tool" data-ai-tool="ideas">Content Ideas</button>
+        <button type="button" class="ai-tool-option ai-sidebar-hidden-tool" data-ai-tool="image">Image Generation</button>
+        <button type="button" class="ai-tool-option ai-sidebar-hidden-tool" data-ai-tool="script">Script & Caption</button>
 
         <div class="ai-sidebar-heading">Chat History</div>
         <div id="aiChatHistoryList"></div>
     `;
 
+    // Hide permanent sidebar Tools; keep original buttons functional for popup selection.
+    const sidebarToolsHeading = sidebar.querySelector(".ai-sidebar-heading");
+    if (sidebarToolsHeading) {
+        sidebarToolsHeading.style.setProperty("display", "none", "important");
+    }
+
+    sidebar.querySelectorAll("[data-ai-tool]").forEach((button) => {
+        button.style.setProperty("display", "none", "important");
+    });
     // Move existing dashboard Profile control to sidebar bottom
     const profileControl = document.querySelector(".topbar .profile");
     if (profileControl) {
@@ -720,6 +726,9 @@ async function initializeAIChat() {
     chatMenu.style.cssText = "display:none;position:absolute;right:0;top:44px;min-width:165px;padding:6px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 8px 25px rgba(0,0,0,.12);";
 
     [
+        ["share", "Share Chat"],
+        ["copy-share", "Copy Share Link"],
+        ["revoke-share", "Disable Sharing"],
         ["new", "New Chat"],
         ["rename", "Rename Chat"],
         ["delete", "Delete Chat"]
@@ -1074,6 +1083,141 @@ async function initializeAIChat() {
 
     let selectedChatFiles = [];
 
+    function showCreateChatFileDialog(onSave) {
+        const overlay = document.createElement("div");
+        overlay.style.cssText = "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48);";
+        const dialog = document.createElement("div");
+        dialog.setAttribute("role", "dialog");
+        dialog.setAttribute("aria-modal", "true");
+        dialog.style.cssText = "width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.22);";
+        const heading = document.createElement("h3"); heading.textContent = "Create File"; heading.style.cssText = "margin:0 0 14px;font-size:18px;color:#172033;";
+        const filename = document.createElement("input"); filename.type = "text"; filename.value = "notes.txt"; filename.setAttribute("aria-label", "File name and extension"); filename.style.cssText = "width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;box-sizing:border-box;";
+        const content = document.createElement("textarea"); content.placeholder = "Write or paste your file content hereâ€¦"; content.style.cssText = "width:100%;height:260px;resize:vertical;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;";
+        const note = document.createElement("div"); note.textContent = "Supported text/code files Â· Maximum 200 KB per file"; note.style.cssText = "font-size:12px;color:#64748b;margin:8px 0 14px;";
+        const actions = document.createElement("div"); actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;";
+        const cancel = document.createElement("button"); cancel.type = "button"; cancel.textContent = "Cancel"; cancel.style.cssText = "padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;";
+        const save = document.createElement("button"); save.type = "button"; save.textContent = "Save & Attach"; save.style.cssText = "padding:10px 14px;border:0;border-radius:8px;background:#3157c8;color:#fff;font-weight:600;cursor:pointer;";
+        const close = () => overlay.remove(); cancel.addEventListener("click", close); overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+        save.addEventListener("click", () => {
+            const name = filename.value.trim();
+            if (!/^[^\\/:*?"<>|]+\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(name)) { alert("Enter a valid filename with a supported extension."); return; }
+            const file = new File([content.value], name, { type: "text/plain;charset=utf-8" });
+            if (file.size > 200 * 1024) { alert("File must be 200 KB or smaller."); return; }
+            onSave(file); close();
+        });
+        actions.append(cancel, save); dialog.append(heading, filename, content, note, actions); overlay.appendChild(dialog); document.body.appendChild(overlay); filename.focus();
+    }
+
+    const attachmentAnchor = document.createElement("div");
+    attachmentAnchor.style.cssText = "position:relative;flex:0 0 36px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;";
+    if (attachmentButton?.parentElement) {
+        attachmentButton.parentElement.style.position = "relative";
+    }
+
+    const attachmentMenu = document.createElement("div");
+    attachmentMenu.style.cssText = "display:none;position:absolute;bottom:calc(100% + 8px);left:8px;z-index:100000;min-width:190px;max-height:65vh;overflow-y:auto;padding:6px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);";
+
+    function createAttachmentMenuButton(label) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.style.cssText = "display:block;width:100%;padding:10px 12px;text-align:left;border:0;border-radius:7px;background:#fff;color:#263247;font-size:13px;cursor:pointer;";
+        button.addEventListener("mouseenter", () => button.style.background = "#f1f5f9");
+        button.addEventListener("mouseleave", () => button.style.background = "#fff");
+        return button;
+    }
+
+    // 1. Create File
+    const createFileOption = createAttachmentMenuButton("Create File");
+    createFileOption.addEventListener("click", () => {
+        attachmentMenu.style.display = "none";
+
+        showCreateChatFileDialog(file => {
+            if (selectedChatFiles.length >= 10) {
+                alert("Maximum 10 attachments are allowed.");
+                return;
+            }
+
+            const codeBytes = selectedChatFiles
+                .filter(item => /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(item.name))
+                .reduce((sum, item) => sum + item.size, 0);
+
+            if (codeBytes + file.size > 500 * 1024) {
+                alert("Combined code/text attachments must not exceed 500 KB.");
+                return;
+            }
+
+            selectedChatFiles.push(file);
+            renderChatAttachmentPreview();
+        });
+    });
+    attachmentMenu.appendChild(createFileOption);
+
+    // 2. Upload File
+    const uploadFileOption = createAttachmentMenuButton("Upload File");
+    uploadFileOption.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        attachmentMenu.style.display = "none";
+
+        if (!attachmentInput) {
+            alert("File upload is currently unavailable. Please refresh and try again.");
+            return;
+        }
+
+        try {
+            attachmentInput.click();
+        } catch (error) {
+            try {
+                if (typeof attachmentInput.showPicker === "function") {
+                    attachmentInput.showPicker();
+                } else {
+                    throw error;
+                }
+            } catch (pickerError) {
+                console.error("Unable to open file picker:", pickerError);
+                alert("Unable to open file picker. Please try again.");
+            }
+        }
+    });
+    attachmentMenu.appendChild(uploadFileOption);
+
+    // 3. Tools - reuse existing sidebar AI tool handlers
+    const toolsOption = createAttachmentMenuButton("Tools  ›");
+    const toolsSubmenu = document.createElement("div");
+    toolsSubmenu.style.cssText = "display:none;margin:4px 0 2px 8px;padding-left:6px;border-left:2px solid #e2e8f0;";
+
+    toolsOption.setAttribute("aria-expanded", "false");
+    toolsOption.addEventListener("click", () => {
+        const isOpen = toolsSubmenu.style.display === "block";
+        toolsSubmenu.style.display = isOpen ? "none" : "block";
+        toolsOption.setAttribute("aria-expanded", String(!isOpen));
+        toolsOption.textContent = isOpen ? "Tools  ›" : "Tools  ⌄";
+    });
+
+    sidebar.querySelectorAll("[data-ai-tool]").forEach(originalToolButton => {
+        const toolOption = createAttachmentMenuButton(originalToolButton.textContent.trim());
+
+        toolOption.addEventListener("click", () => {
+            attachmentMenu.style.display = "none";
+            toolsSubmenu.style.display = "none";
+            toolsOption.textContent = "Tools  ›";
+            toolsOption.setAttribute("aria-expanded", "false");
+
+            // Invoke the existing sidebar tool selection logic.
+            originalToolButton.click();
+        });
+
+        toolsSubmenu.appendChild(toolOption);
+    });
+
+    attachmentMenu.append(toolsOption, toolsSubmenu);
+    const attachmentShell = attachmentButton?.closest(".ai-chat-input-shell");
+    if (attachmentShell) {
+        attachmentShell.style.position = "relative";
+        attachmentShell.style.overflow = "visible";
+        attachmentShell.appendChild(attachmentMenu);
+    }
     function renderChatAttachmentPreview() {
         if (!attachmentPreview) return;
 
@@ -1090,7 +1234,7 @@ async function initializeAIChat() {
 
             const remove = document.createElement("button");
             remove.type = "button";
-            remove.textContent = "×";
+            remove.textContent = "Ã—";
             remove.title = "Remove " + file.name;
             remove.setAttribute("aria-label", "Remove " + file.name);
             remove.style.cssText = "border:0;background:transparent;cursor:pointer;font-size:18px;font-weight:bold;padding:0 3px;";
@@ -1105,8 +1249,12 @@ async function initializeAIChat() {
     }
 
     if (attachmentButton && attachmentInput) {
-        attachmentButton.addEventListener("click", () => {
-            attachmentInput.click();
+        attachmentButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            attachmentMenu.style.display = attachmentMenu.style.display === "block" ? "none" : "block";
+        });
+        document.addEventListener("click", event => {
+            if (!attachmentMenu.contains(event.target) && event.target !== attachmentButton) attachmentMenu.style.display = "none";
         });
 
         attachmentInput.addEventListener("change", () => {
@@ -1117,18 +1265,38 @@ async function initializeAIChat() {
                 const isImage = file.type.startsWith("image/");
                 const isVideo = file.type.startsWith("video/");
                 const isZip = /\.zip$/i.test(file.name);
+                const isCode = /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(file.name);
 
-                if (!isImage && !isVideo && !isZip) {
-                    alert("Only image, video and ZIP files are supported.");
+                if (!isImage && !isVideo && !isZip && !isCode) {
+                    alert("Choose an image, video, ZIP or supported code/text file.");
                     continue;
                 }
 
-                if (file.size > 25 * 1024 * 1024) {
+                if (isCode && file.size > 200 * 1024) {
+                    alert(file.name + " is larger than 200 KB.");
+                    continue;
+                }
+
+                if (!isCode && file.size > 25 * 1024 * 1024) {
                     alert(file.name + " is larger than 25 MB.");
                     continue;
                 }
 
                 allowedFiles.push(file);
+            }
+
+            const existingCodeBytes = selectedChatFiles
+                .filter(file => /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(file.name))
+                .reduce((total, file) => total + file.size, 0);
+
+            const incomingCodeBytes = allowedFiles
+                .filter(file => /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(file.name))
+                .reduce((total, file) => total + file.size, 0);
+
+            if (existingCodeBytes + incomingCodeBytes > 500 * 1024) {
+                alert("Combined code/text attachments must not exceed 500 KB.");
+                attachmentInput.value = "";
+                return;
             }
 
             selectedChatFiles = [...selectedChatFiles, ...allowedFiles].slice(0, 10);
@@ -1321,7 +1489,7 @@ async function initializeAIChat() {
                 <div class="ai-chat-welcome">
 
                     <div class="ai-chat-welcome-icon">
-                        ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã¢â‚¬Å“Ãƒâ€šÃ‚Â¨
+                        ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¨
                     </div>
 
                     <div class="ai-chat-welcome-title">
@@ -1390,7 +1558,7 @@ async function initializeAIChat() {
             /`([^`\n]+)`/g,
             (m, c) => {
                 codes.push("<code>" + c + "</code>");
-                return "ÃƒÂ®Ã¢â€šÂ¬Ã¢â‚¬Å¡" + (codes.length - 1) + "ÃƒÂ®Ã¢â€šÂ¬Ã†â€™";
+                return "ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡" + (codes.length - 1) + "ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€ Ã¢â‚¬â„¢";
             }
         );
 
@@ -1409,7 +1577,7 @@ async function initializeAIChat() {
         t = t.replace(/(^|[^_\w])_([^_\s][^_\n]*?)_(?![_\w])/g, "$1<em>$2</em>");
 
         return t.replace(
-            /ÃƒÂ®Ã¢â€šÂ¬Ã¢â‚¬Å¡(\d+)ÃƒÂ®Ã¢â€šÂ¬Ã†â€™/g,
+            /ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡(\d+)ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€ Ã¢â‚¬â„¢/g,
             (m, i) => codes[Number(i)]
         );
     }
@@ -1433,7 +1601,7 @@ async function initializeAIChat() {
                     escapeHTML(code.replace(/\n$/, "")) +
                     "</code></pre>"
                 );
-                return "\nÃƒÂ®Ã¢â€šÂ¬Ã¢â€šÂ¬" + (codeBlocks.length - 1) + "ÃƒÂ®Ã¢â€šÂ¬Ã‚Â\n";
+                return "\nÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬" + (codeBlocks.length - 1) + "ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â\n";
             }
         );
 
@@ -1488,7 +1656,7 @@ async function initializeAIChat() {
             let m;
 
             // code block placeholder
-            m = trimmed.match(/^ÃƒÂ®Ã¢â€šÂ¬Ã¢â€šÂ¬(\d+)ÃƒÂ®Ã¢â€šÂ¬Ã‚Â$/);
+            m = trimmed.match(/^ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬(\d+)ÃƒÆ’Ã‚Â®ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â$/);
             if (m) {
                 flushAll();
                 html += codeBlocks[Number(m[1])];
@@ -1763,16 +1931,16 @@ function getImagePromptFromMessage(text) {
 
     const patterns = [
         /^(?:please\s*)?(?:generate|create|make|draw)\s+(?:an?\s+)?(?:image|picture|photo)\b/i,
-        /^(?:image|picture|photo|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)/i,
-        /^(?:please\s*)?(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)/i
+        /^(?:image|picture|photo|tasveer|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â°)\s*(?:banao|bana\s*do|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾\s*ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹)/i,
+        /^(?:please\s*)?(?:banao|bana\s*do|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾\s*ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â°)/i
     ];
 
     if (!patterns.some(pattern => pattern.test(value))) return null;
 
     return value
         .replace(/^(?:please\s*)?(?:generate|create|make|draw)\s+(?:an?\s+)?(?:image|picture|photo)\s*(?:of\s*)?[:,-]?\s*/i, "")
-        .replace(/^(?:image|picture|photo|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s*[:,-]?\s*/i, "")
-        .replace(/^(?:please\s*)?(?:banao|bana\s*do|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾ÃƒÂ Ã‚Â¤Ã¢â‚¬Å“|ÃƒÂ Ã‚Â¤Ã‚Â¬ÃƒÂ Ã‚Â¤Ã‚Â¨ÃƒÂ Ã‚Â¤Ã‚Â¾\s*ÃƒÂ Ã‚Â¤Ã‚Â¦ÃƒÂ Ã‚Â¥Ã¢â‚¬Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÂ Ã‚Â¤Ã‚Â¤ÃƒÂ Ã‚Â¤Ã‚Â¸ÃƒÂ Ã‚Â¥Ã‚ÂÃƒÂ Ã‚Â¤Ã‚ÂµÃƒÂ Ã‚Â¥Ã¢â€šÂ¬ÃƒÂ Ã‚Â¤Ã‚Â°)\s*(?:of\s*)?[:,-]?\s*/i, "")
+        .replace(/^(?:image|picture|photo|tasveer|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â°)\s*(?:banao|bana\s*do|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾\s*ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹)\s*[:,-]?\s*/i, "")
+        .replace(/^(?:please\s*)?(?:banao|bana\s*do|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¨ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¾\s*ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¹)\s+(?:ek\s+)?(?:image|photo|picture|tasveer|ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¤ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â¸ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥Ãƒâ€šÃ‚ÂÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚ÂµÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¥ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â Ãƒâ€šÃ‚Â¤Ãƒâ€šÃ‚Â°)\s*(?:of\s*)?[:,-]?\s*/i, "")
         .trim() || value;
 }
 
@@ -1887,6 +2055,40 @@ async function generateImageInChat(prompt) {
             return;
         }
 
+        if (["share", "copy-share", "revoke-share"].includes(action)) {
+            if (!chatFirebaseAuth?.currentUser) { alert("Share karne ke liye login karein."); return; }
+            try {
+                const token = await chatFirebaseAuth.currentUser.getIdToken();
+                if (action === "revoke-share") {
+                    if (!window.confirm("Is chat ka public share link disable kar dein?")) return;
+                    const response = await fetch(`${AI_CHAT_API_BASE_URL}/api/chat-sharing/revoke/${encodeURIComponent(activeChatId)}`, { method: "POST", headers: { Authorization: "Bearer " + token } });
+                    const data = await response.json().catch(() => ({}));
+                    if (!response.ok || !data.success) throw new Error(data.message || "Sharing disable nahi hui.");
+                    alert("Chat sharing disabled. Purana link ab kaam nahi karega.");
+                    return;
+                }
+                if (action === "share") {
+                    if (!window.confirm("Share link banane par is conversation ke messages link wale kisi bhi person ko dikh sakte hain. Attachments aur private account data include nahi honge. Continue?")) return;
+                    if (typeof window.saveAIChatHistory === "function") {
+                        const savedId = await window.saveAIChatHistory(messages, activeChatId);
+                        if (!savedId) throw new Error("Current chat save nahi ho payi. Pehle chat history save karke dobara try karein.");
+                        activeChatId = savedId;
+                    }
+                }
+                const endpoint = action === "share" ? "/create" : "/status/" + encodeURIComponent(activeChatId);
+                const response = await fetch(`${AI_CHAT_API_BASE_URL}/api/chat-sharing${endpoint}`, {
+                    method: action === "share" ? "POST" : "GET",
+                    headers: { Authorization: "Bearer " + token, ...(action === "share" ? { "Content-Type": "application/json" } : {}) },
+                    ...(action === "share" ? { body: JSON.stringify({ chatId: activeChatId }) } : {})
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data.success || !data.shareUrl) throw new Error(data.message || "Share link available nahi hai.");
+                try { await navigator.clipboard.writeText(data.shareUrl); alert("Share link copied! Jiske paas link hoga woh chat messages dekh sakta hai. Attachments include nahi hain.\n\n" + data.shareUrl); }
+                catch { window.prompt("Copy this share link:", data.shareUrl); }
+            } catch (error) { alert(error.message || "Chat share nahi ho payi."); }
+            return;
+        }
+
         if (action === "rename") {
             const firstUser = messages.find(m => m.role === "user");
             const currentTitle = activeChatTitle || firstUser?.content || "AI Chat";
@@ -1932,7 +2134,7 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
                             attachmentId: a.attachmentId,
                             name: String(a.name || "attachment").slice(0, 180),
                             mimeType: String(a.mimeType || "application/octet-stream").slice(0, 100),
-                            type: ["image", "video", "zip"].includes(a.type) ? a.type : "file",
+                            type: ["image", "video", "zip", "code"].includes(a.type) ? a.type : "file",
                             size: Number.isSafeInteger(a.size) && a.size >= 0 ? a.size : 0
                         }));
                 }
@@ -2646,7 +2848,3 @@ const success = await window.renameAIChatHistory(activeChatId, newTitle);
         "AI Chat loaded successfully."
     );
 }
-
-
-
-

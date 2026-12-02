@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -389,7 +389,7 @@ body::before{
 }
 
 .hero::after{
-  content:"Ã¢Å“Â¦";
+  content:"";
   position:absolute;
   right:75px;
   top:52px;
@@ -1674,6 +1674,67 @@ body::before{
 .ai-chat-bubble th{background:#f6f7fb;font-weight:600}
 </style>
 
+
+<style id="clean-dashboard-center">
+  #appContent .dashboard > .hero,
+  #appContent .dashboard > .tools,
+  #appContent .dashboard > #contentIdeasSection,
+  #appContent .dashboard > #imageGeneratorSection,
+  #appContent .dashboard > #mainResultSection {
+    display: none !important;
+  }
+
+  #appContent .dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100vh - 80px);
+  }
+
+  #appContent .dashboard > #universalChatSection {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+</style>
+
+<style id="hide-welcome-suggestions">
+  #aiChatMessages .ai-chat-welcome .ai-sub,
+  #aiChatMessages .ai-chat-welcome .ai-cards {
+    display: none !important;
+  }
+</style>
+
+<style id="universal-chat-divider-fix">
+  #appContent #aiChatPanel #aiChatSidebar {
+    border-right: 0 !important;
+  }
+
+  #appContent #aiChatPanel #aiChatMain {
+    border-left: 0 !important;
+  }
+</style>
+
+<style id="chatgpt-style-composer">
+  #aiChatPanel #aiChatMain {
+    position: relative !important;
+  }
+
+  #aiChatPanel #aiChatInput {
+    min-height: 44px !important;
+    height: 44px !important;
+    max-height: 100px !important;
+    padding: 11px 15px !important;
+    border-radius: 22px !important;
+    box-sizing: border-box !important;
+    resize: none !important;
+  }
+
+  #aiChatPanel #aiChatInputRow,
+  #aiChatPanel .ai-chat-input-row {
+    padding: 10px 16px 14px !important;
+    margin-top: auto !important;
+    background: #fff !important;
+  }
+</style>
 </head>
 
 <body>
@@ -1767,7 +1828,7 @@ LOGIN / REGISTER SCREEN
         type="submit"
         id="authButton"
       >
-        Ã°Å¸â€Â Login
+        Login
       </button>
 
       <div id="authMessage"></div>
@@ -1811,7 +1872,7 @@ MAIN APP
         id="logoutBtn"
         type="button"
       >
-        Ã°Å¸Å¡Âª Logout
+        Logout
       </button>
 
       <div
@@ -1854,27 +1915,27 @@ MAIN APP
       <select id="contentType">
 
         <option value="Instagram Reel">
-          Ã°Å¸Å½Â¬ Instagram Reel
+          Instagram Reel
         </option>
 
         <option value="Instagram Post">
-          Ã°Å¸â€œÂ± Instagram Post
+          Instagram Post
         </option>
 
         <option value="YouTube Video">
-          Ã¢â€“Â¶Ã¯Â¸Â YouTube Video
+          YouTube Video
         </option>
 
         <option value="LinkedIn Post">
-          Ã°Å¸â€™Â¼ LinkedIn Post
+          LinkedIn Post
         </option>
 
         <option value="Caption">
-          Ã°Å¸â€œÂ Caption
+          Caption
         </option>
 
         <option value="Ad Copy">
-          Ã°Å¸Å½Â¯ Ad Copy
+          Ad Copy
         </option>
 
       </select>
@@ -1886,21 +1947,21 @@ MAIN APP
       <select id="language">
 
         <option value="Hindi">
-          Ã°Å¸â€¡Â®Ã°Å¸â€¡Â³ Hindi
+          Hindi
         </option>
 
         <option value="English">
-          Ã°Å¸â€¡Â¬Ã°Å¸â€¡Â§ English
+          English
         </option>
 
         <option value="Hinglish">
-          Ã°Å¸â€â€ž Hinglish
+          Hinglish
         </option>
 
       </select>
 
       <button id="generateBtn">
-        Ã¢Å“Â¨ Generate Content
+        Generate Content
       </button>
 
     </section>
@@ -1925,7 +1986,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸â€™Â¡
+
         </span>
 
         <h3>
@@ -1948,7 +2009,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸â€“Â¼Ã¯Â¸Â
+
         </span>
 
         <h3>
@@ -1971,7 +2032,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸Å½Â¬
+
         </span>
 
         <h3>
@@ -1994,7 +2055,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸ÂªÂ
+
         </span>
 
         <h3>
@@ -2017,7 +2078,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸â€œÂ
+
         </span>
 
         <h3>
@@ -2040,7 +2101,7 @@ MAIN APP
       >
 
         <span>
-          #Ã¯Â¸ÂÃ¢Æ’Â£
+
         </span>
 
         <h3>
@@ -2063,7 +2124,7 @@ MAIN APP
       >
 
         <span>
-          Ã°Å¸â€œÂ¢
+
         </span>
 
         <h3>
@@ -2110,7 +2171,7 @@ MAIN APP
         <div>
 
           <span class="ideas-icon">
-            Ã°Å¸â€™Â¡
+
           </span>
 
           <h2>
@@ -2138,15 +2199,15 @@ MAIN APP
         <select id="ideasLanguage">
 
           <option value="Hindi">
-            Ã°Å¸â€¡Â®Ã°Å¸â€¡Â³ Hindi
+            Hindi
           </option>
 
           <option value="English">
-            Ã°Å¸â€¡Â¬Ã°Å¸â€¡Â§ English
+            English
           </option>
 
           <option value="Hinglish">
-            Ã°Å¸â€â€ž Hinglish
+            Hinglish
           </option>
 
         </select>
@@ -2173,7 +2234,7 @@ MAIN APP
 
 
         <button id="generateIdeasBtn">
-          Ã°Å¸â€™Â¡ Generate Ideas
+          Generate Ideas
         </button>
 
       </div>
@@ -2198,7 +2259,7 @@ MAIN APP
       <div class="image-header">
 
         <span class="image-icon">
-          Ã°Å¸â€“Â¼Ã¯Â¸Â
+
         </span>
 
         <div>
@@ -2242,23 +2303,23 @@ MAIN APP
           <select id="imageType">
 
             <option value="Instagram Post">
-              Ã°Å¸â€œÂ± Instagram Post
+              Instagram Post
             </option>
 
             <option value="Instagram Story">
-              Ã°Å¸â€œÂ² Instagram Story
+              Instagram Story
             </option>
 
             <option value="YouTube Thumbnail">
-              Ã¢â€“Â¶Ã¯Â¸Â YouTube Thumbnail
+              YouTube Thumbnail
             </option>
 
             <option value="Poster">
-              Ã°Å¸â€“Â¼Ã¯Â¸Â Poster
+              Poster
             </option>
 
             <option value="Square Post">
-              Ã¢Â¬Å“ Square Post
+              Square Post
             </option>
 
           </select>
@@ -2275,27 +2336,27 @@ MAIN APP
           <select id="imageStyle">
 
             <option value="Modern Premium">
-              Ã¢Å“Â¨ Modern Premium
+              Modern Premium
             </option>
 
             <option value="Clean Minimal">
-              Ã°Å¸Â§Â¼ Clean Minimal
+              Clean Minimal
             </option>
 
             <option value="Professional">
-              Ã°Å¸â€™Â¼ Professional
+              Professional
             </option>
 
             <option value="Realistic">
-              Ã°Å¸â€œÂ¸ Realistic
+              Realistic
             </option>
 
             <option value="Cinematic">
-              Ã°Å¸Å½Â¬ Cinematic
+              Cinematic
             </option>
 
             <option value="Creative">
-              Ã°Å¸Å½Â¨ Creative
+              Creative
             </option>
 
           </select>
@@ -2328,7 +2389,7 @@ MAIN APP
           id="generateImageBtn"
           class="image-generate-btn"
         >
-          Ã°Å¸â€“Â¼Ã¯Â¸Â Generate Image
+          Generate Image
         </button>
 
       </div>
@@ -2342,7 +2403,7 @@ MAIN APP
         <div class="image-placeholder">
 
           <span>
-            Ã°Å¸â€“Â¼Ã¯Â¸Â
+
           </span>
 
           <p>
@@ -2374,8 +2435,8 @@ EXISTING AI JAVASCRIPT
 
 
 <!-- AI CHAT -->
-<script src="website-planning.js?v=20261125-2"></script>
-<script src="chat.js?v=20261125-2"></script>
+<script src="website-planning.js?v=20261128-3"></script>
+<script src="chat.js?v=20261201-1"></script>
 
 
 <!-- DASHBOARD / PROFILE / SETTINGS -->
@@ -2806,7 +2867,7 @@ clicking the original (now hidden) sidebar tool buttons from chat.js.
     clear.setAttribute("aria-label", "Clear selected tool");
     clear.title = "Clear tool";
     clear.hidden = true;
-    clear.textContent = "Ã—";
+    clear.textContent = "Clear";
 
     wrap.appendChild(btn);
     wrap.appendChild(clear);
@@ -2934,7 +2995,8 @@ clicking the original (now hidden) sidebar tool buttons from chat.js.
     if (!panel.getAttribute("data-ai-enhanced")) {
       panel.setAttribute("data-ai-enhanced", "1");
       enhanceSidebar(panel, sidebar);
-      enhanceComposer(main);
+      var composerInput = $("aiChatInput");
+      if (composerInput) composerInput.placeholder = DEFAULT_PLACEHOLDER;
       enhanceDrawer(panel, main);
     }
 
@@ -2992,7 +3054,7 @@ function titleOf(messages) {
     const first = (messages || []).find((m) => m && m.role === "user" && m.content);
     const text = first ? String(first.content).replace(/\s+/g, " ").trim() : "";
     if (!text) return "New conversation";
-    return text.length > 40 ? text.slice(0, 40).trimEnd() + "â€¦" : text;
+    return text.length > 40 ? text.slice(0, 40).trimEnd() + "..." : text;
 }
 
 function groupOf(iso) {
@@ -3144,6 +3206,368 @@ waitForList(watchMessages);
 </script>
 
 
-<script src="website-builder-client.js?v=20261125-2"></script>
-</body>
+<script src="website-builder-client.js?v=20261201-1"></script>
+
+<style id="compact-chatgpt-composer">
+  #appContent #aiChatPanel .ai-chat-input-area {
+    padding: 10px 16px 14px !important;
+    background: #fff !important;
+    border-top: 0 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-row {
+    width: 100% !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 10px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 62px !important;
+    padding: 10px 14px 8px !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    border: 1px solid #d9d9e3 !important;
+    border-radius: 26px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06) !important;
+    transition: border-color .2s, box-shadow .2s !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell:focus-within {
+    border-color: #b8b8c5 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,.09) !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell #aiChatInput {
+    display: block !important;
+    width: 100% !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 140px !important;
+    padding: 4px 2px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    resize: none !important;
+    font-size: 15px !important;
+    line-height: 21px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-attachment-tools {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 28px !important;
+    margin-top: 4px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-attachment-tools button {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+  }
+
+  #appContent #aiChatPanel #aiChatSend {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #171717 !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+
+  #appContent #aiChatPanel #aiChatSend:hover {
+    background: #333 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-hint {
+    max-width: 800px !important;
+    margin: 6px auto 0 !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    color: #888 !important;
+  }
+
+  @media (max-width: 600px) {
+    #appContent #aiChatPanel .ai-chat-input-area {
+      padding: 8px 10px 12px !important;
+    }
+
+    #appContent #aiChatPanel .ai-chat-input-row {
+      gap: 7px !important;
+    }
+
+    #appContent #aiChatPanel .ai-chat-input-shell {
+      min-height: 58px !important;
+      border-radius: 22px !important;
+    }
+  }
+</style>
+<style id="single-chatgpt-composer-box">
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    border: 1px solid #d9d9e3 !important;
+    background: #fff !important;
+    border-radius: 26px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06) !important;
+    overflow: hidden !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell #aiChatInput {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell:focus-within {
+    border-color: #b8b8c5 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06) !important;
+  }
+</style>
+<style id="true-chatgpt-single-composer">
+  #appContent #aiChatPanel .ai-chat-input-area {
+    background: #fff !important;
+    border-top: 0 !important;
+    padding: 10px 16px 14px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-row {
+    width: 100% !important;
+    max-width: 820px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 58px !important;
+    padding: 8px 10px !important;
+    border: 1px solid #d9d9e3 !important;
+    border-radius: 28px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07) !important;
+    box-sizing: border-box !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 9px !important;
+    width: 100% !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main #aiChatInput {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    max-height: 160px !important;
+    margin: 0 !important;
+    padding: 9px 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    resize: none !important;
+    font: inherit !important;
+    font-size: 15px !important;
+    line-height: 21px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main #aiChatAttach {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #555 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main #aiChatSend {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #171717 !important;
+    color: #fff !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell:focus-within {
+    border-color: #b8b8c5 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07) !important;
+  }
+
+  #appContent #aiChatPanel #aiChatAttachmentPreview {
+    margin: 6px 4px 2px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-attachment-tools {
+    display: none !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-hint {
+    max-width: 820px !important;
+    margin: 6px auto 0 !important;
+    text-align: center !important;
+    font-size: 11px !important;
+  }
+</style>
+
+<style id="final-chat-composer-tools-fix">
+  /* Hide only the permanent sidebar Tools options */
+  #aiChatSidebar .ai-sidebar-tools-heading,
+  #aiChatSidebar .ai-sidebar-hidden-tool {
+    display: none !important;
+  }
+
+  /* Keep the attachment popup, not the old separate tools row */
+  #aiChatPanel .ai-chat-attachment-tools {
+    display: none !important;
+  }
+
+  /* Remove the outer box completely */
+  #appContent #aiChatPanel .ai-chat-input-row {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    outline: 0 !important;
+  }
+
+  /* Preserve one single rounded composer box */
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    border: 1px solid #d9d9e3 !important;
+    border-radius: 28px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,.07) !important;
+  }
+</style>
+
+<style id="final-attachment-popup-position-fix">
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main {
+    overflow: visible !important;
+  }
+</style>
+
+<style id="clean-compact-composer-20261202">
+  /* Compact, clean composer positioned slightly lower */
+  #appContent #aiChatPanel .ai-chat-input-area {
+    padding: 6px 16px 4px !important;
+    background: #fff !important;
+    border-top: 0 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-row {
+    margin-bottom: 0 !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell {
+    min-height: 52px !important;
+    padding: 6px 10px !important;
+    border-radius: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-composer-main {
+    min-height: 38px !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-input-shell #aiChatInput {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 14px !important;
+  }
+
+  #appContent #aiChatPanel .ai-chat-hint {
+    margin-top: 4px !important;
+  }
+</style>
+<style id="composer-icon-send-state-20261202">
+  /* Keep attachment and send controls vertically centered */
+  #appContent #aiChatPanel .ai-chat-composer-main {
+    align-items: center !important;
+  }
+
+  #appContent #aiChatPanel #aiChatAttach {
+    align-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  #appContent #aiChatPanel #aiChatAttach svg {
+    display: block !important;
+  }
+
+  /* Empty composer: subtle grey send button */
+  #appContent #aiChatPanel #aiChatSend {
+    align-self: center !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: #e5e7eb !important;
+    color: #6b7280 !important;
+    box-shadow: none !important;
+    transition: background .18s ease, color .18s ease !important;
+  }
+
+  #appContent #aiChatPanel #aiChatSend svg {
+    width: 19px !important;
+    height: 19px !important;
+    stroke: currentColor !important;
+  }
+
+  /* While typing: blue send button with white arrow */
+  #appContent #aiChatPanel .ai-chat-input-shell:has(#aiChatInput:not(:placeholder-shown)) #aiChatSend {
+    background: #2563eb !important;
+    color: #fff !important;
+  }
+
+  #appContent #aiChatPanel #aiChatSend:hover:not(:disabled) {
+    filter: brightness(.94);
+  }
+
+  #appContent #aiChatPanel #aiChatSend:disabled {
+    opacity: .65 !important;
+    cursor: not-allowed !important;
+  }
+</style></body>
 </html>

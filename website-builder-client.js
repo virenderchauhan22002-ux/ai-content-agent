@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
     "use strict";
 
     let workspace = null;
@@ -576,12 +576,24 @@ document.addEventListener("keydown", handleEscape);
 
             <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,44%) minmax(0,56%);">
                 <div style="min-height:0;overflow:auto;padding:15px;background:#f1f4f9;">
+                    <div data-storage-usage style="background:white;border:1px solid #e0e5ed;border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                            <strong style="font-size:13px;color:#172033;">Website Storage</strong>
+                            <span data-storage-label style="font-size:12px;color:#526078;">Loading usage...</span>
+                        </div>
+                        <div style="height:7px;background:#e9edf4;border-radius:10px;overflow:hidden;margin-top:9px;">
+                            <div data-storage-bar style="height:100%;width:0%;background:#5268d8;border-radius:10px;transition:width .2s;"></div>
+                        </div>
+                        <div data-storage-detail style="font-size:11px;color:#69758a;margin-top:7px;">Checking storage...</div>
+                        <div data-storage-warning hidden style="font-size:12px;color:#b45309;background:#fff7e6;padding:8px;border-radius:7px;margin-top:8px;">Storage usage is above 80%. Consider managing your saved website assets.</div>
+                    </div>
+
                     <div style="background:white;border:1px solid #e0e5ed;border-radius:12px;padding:14px;margin-bottom:12px;">
                         <h3 style="margin:0 0 10px;font-size:16px;">AI Edit</h3>
                         <div style="border:1px solid #ccd3e0;border-radius:10px;padding:8px;background:white;">
                         <textarea data-ai-prompt placeholder="Example: Header red karo, button rounded karo..." style="width:100%;height:75px;box-sizing:border-box;padding:11px;border:0;outline:none;resize:vertical;"></textarea>
                         <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:5px;">
-                            <input type="file" data-ai-attachments multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+                            <input type="file" data-ai-attachments multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.txt,.md,.html,.htm,.css,.js,.json,.xml,.csv,.ts,.tsx,.jsx,.py,.java,.cs,.go,.rs,.php,.sql,.yaml,.yml,.toml,.sh,.ps1" hidden>
                             <button type="button" data-ai-attach title="Attach images or videos" style="padding:9px 12px;background:#f1f4fa;border:1px solid #d5dce8;border-radius:8px;cursor:pointer;">＋</button>
                             <button type="button" data-ai-clear-attachments hidden title="Remove attachments" style="width:27px;height:27px;padding:0;background:#fff1f1;color:#d93025;border:1px solid #f0caca;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;">×</button>
                             <span data-ai-attachment-status style="font-size:12px;color:#69758a;">Attach images/videos (max 10 files, 25 MB each)</span>
@@ -638,6 +650,72 @@ document.addEventListener("keydown", handleEscape);
         const jsInput = editor.querySelector("[data-js-code]");
         const promptInput = editor.querySelector("[data-ai-prompt]");
         const liveFrame = editor.querySelector("[data-live-frame]");
+
+        async function refreshStorageUsage() {
+            const panel = editor.querySelector("[data-storage-usage]");
+            if (!panel) return;
+
+            const label = panel.querySelector("[data-storage-label]");
+            const bar = panel.querySelector("[data-storage-bar]");
+            const detail = panel.querySelector("[data-storage-detail]");
+            const warning = panel.querySelector("[data-storage-warning]");
+
+            try {
+                const token = await getWebsiteBuilderToken();
+                const response = await fetch(
+                    getWebsiteBuilderApiBase() + "/api/websites/storage/usage",
+                    {
+                        headers: { "Authorization": "Bearer " + token },
+                        cache: "no-store"
+                    }
+                );
+
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Storage usage unavailable.");
+                }
+
+                const usage = data.usage || data.storageUsage || data;
+                const used = Math.max(0, Number(usage.usedBytes) || 0);
+                const quota = Math.max(0, Number(usage.quotaBytes) || 0);
+                const available = Math.max(0, Number(
+                    usage.availableBytes !== undefined
+                        ? usage.availableBytes
+                        : quota - used - (Number(usage.reservedBytes) || 0)
+                ));
+                const percent = Math.min(100, Math.max(0, Number(
+                    usage.percentUsed !== undefined
+                        ? usage.percentUsed
+                        : (quota > 0 ? (used / quota) * 100 : 0)
+                )));
+
+                function formatBytes(bytes) {
+                    if (bytes >= 1024 * 1024 * 1024) {
+                        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
+                    }
+                    if (bytes >= 1024 * 1024) {
+                        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+                    }
+                    return (bytes / 1024).toFixed(0) + " KB";
+                }
+
+                label.textContent = percent.toFixed(1) + "% used";
+                bar.style.width = percent + "%";
+                bar.style.background = percent >= 80 ? "#d97706" : "#5268d8";
+                detail.textContent = formatBytes(used) + " used of " +
+                    formatBytes(quota) + " | " + formatBytes(available) + " available";
+
+                warning.hidden = !(usage.warning === true || percent >= 80);
+            } catch (error) {
+                label.textContent = "Unavailable";
+                detail.textContent = error.message || "Could not load storage usage.";
+                bar.style.width = "0%";
+                warning.hidden = true;
+            }
+        }
+
+        refreshStorageUsage();
+
         let editorAssetState = {
             urls: {},
             revoke: function () {}
@@ -663,6 +741,21 @@ document.addEventListener("keydown", handleEscape);
         let aiAttachmentIds = [];
         let aiAttachmentFiles = [];
         let aiAttachmentItems = [];
+
+        function showAiCreateFileDialog(onSave) {
+            const overlay = document.createElement("div"); overlay.style.cssText = "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48);";
+            const dialog = document.createElement("div"); dialog.setAttribute("role", "dialog"); dialog.setAttribute("aria-modal", "true"); dialog.style.cssText = "width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.22);";
+            const heading = document.createElement("h3"); heading.textContent = "Create File"; heading.style.cssText = "margin:0 0 14px;font-size:18px;color:#172033;";
+            const filename = document.createElement("input"); filename.type = "text"; filename.value = "notes.txt"; filename.setAttribute("aria-label", "File name and extension"); filename.style.cssText = "width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;box-sizing:border-box;";
+            const content = document.createElement("textarea"); content.placeholder = "Write or paste your file content here…"; content.style.cssText = "width:100%;height:260px;resize:vertical;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;";
+            const note = document.createElement("div"); note.textContent = "Supported text/code files · Maximum 200 KB per file"; note.style.cssText = "font-size:12px;color:#64748b;margin:8px 0 14px;";
+            const actions = document.createElement("div"); actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;";
+            const cancel = document.createElement("button"); cancel.type = "button"; cancel.textContent = "Cancel"; cancel.style.cssText = "padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;";
+            const save = document.createElement("button"); save.type = "button"; save.textContent = "Save & Attach"; save.style.cssText = "padding:10px 14px;border:0;border-radius:8px;background:#3157c8;color:#fff;font-weight:600;cursor:pointer;";
+            const close = () => overlay.remove(); cancel.addEventListener("click", close); overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+            save.addEventListener("click", () => { const name = filename.value.trim(); if (!/^[^\\/:*?"<>|]+\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(name)) { alert("Enter a valid filename with a supported extension."); return; } const file = new File([content.value], name, { type: "text/plain;charset=utf-8" }); if (file.size > 200 * 1024) { alert("File must be 200 KB or smaller."); return; } onSave(file); close(); });
+            actions.append(cancel, save); dialog.append(heading, filename, content, note, actions); overlay.appendChild(dialog); document.body.appendChild(overlay); filename.focus();
+        }
 
         function renderAiAttachmentItems() {
             aiAttachmentList.innerHTML = "";
@@ -714,7 +807,29 @@ document.addEventListener("keydown", handleEscape);
             aiClearAttachmentsButton.hidden = aiAttachmentItems.length === 0;
         }
 
-        aiAttachButton.addEventListener("click", () => aiAttachmentInput.click());
+        const aiAttachMenu = document.createElement("div");
+        aiAttachMenu.style.cssText = "display:none;position:absolute;left:0;top:42px;z-index:1000;min-width:155px;padding:6px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);";
+        aiAttachButton.parentElement.style.position = "relative";
+        [["upload", "Upload File"], ["create", "Create File"]].forEach(([action, label]) => {
+            const option = document.createElement("button"); option.type = "button"; option.textContent = label;
+            option.style.cssText = "display:block;width:100%;padding:10px 12px;text-align:left;border:0;border-radius:7px;background:#fff;color:#263247;font-size:13px;cursor:pointer;";
+            option.addEventListener("mouseenter", () => option.style.background = "#f1f5f9"); option.addEventListener("mouseleave", () => option.style.background = "#fff");
+            option.addEventListener("click", () => {
+                aiAttachMenu.style.display = "none";
+                if (action === "upload") { aiAttachmentInput.click(); return; }
+                showAiCreateFileDialog(file => {
+                    if (aiAttachmentItems.length >= 10) { aiAttachmentStatus.textContent = "Maximum 10 attachments are allowed."; return; }
+                    const existingCodeBytes = aiAttachmentItems.filter(item => /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(item.name)).reduce((sum, item) => sum + (Number(item.size) || 0), 0);
+                    if (existingCodeBytes + file.size > 500 * 1024) { aiAttachmentStatus.textContent = "Combined code/text attachments must not exceed 500 KB."; return; }
+                    try { const transfer = new DataTransfer(); Array.from(aiAttachmentInput.files || []).forEach(existing => transfer.items.add(existing)); transfer.items.add(file); aiAttachmentInput.files = transfer.files; aiAttachmentInput.dispatchEvent(new Event("change", { bubbles: true })); }
+                    catch { aiAttachmentStatus.textContent = "This browser cannot attach a newly created file. Please use Upload File."; }
+                });
+            });
+            aiAttachMenu.appendChild(option);
+        });
+        aiAttachButton.parentElement.appendChild(aiAttachMenu);
+        aiAttachButton.addEventListener("click", event => { event.stopPropagation(); aiAttachMenu.style.display = aiAttachMenu.style.display === "block" ? "none" : "block"; });
+        document.addEventListener("click", event => { if (!aiAttachMenu.contains(event.target) && event.target !== aiAttachButton) aiAttachMenu.style.display = "none"; });
 
         aiClearAttachmentsButton.addEventListener("click", function () {
             aiAttachmentItems.forEach(item => {
@@ -737,6 +852,9 @@ document.addEventListener("keydown", handleEscape);
                 "video/mp4", "video/webm", "video/quicktime"
             ];
 
+            const isCodeFile = file =>
+                /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(file.name);
+
             if (aiAttachmentFiles.length + files.length > 10) {
                 status.textContent = "Maximum 10 attachments are allowed.";
                 aiAttachmentInput.value = "";
@@ -744,11 +862,30 @@ document.addEventListener("keydown", handleEscape);
             }
 
             for (const file of files) {
-                if (file.size > 25 * 1024 * 1024 || !allowed.includes(file.type)) {
-                    status.textContent = "Use supported image/video files up to 25 MB each.";
+                const isCode = isCodeFile(file);
+                const isVisual = allowed.includes(file.type);
+
+                if ((!isCode && !isVisual) ||
+                    (isCode && file.size > 200 * 1024) ||
+                    (isVisual && file.size > 25 * 1024 * 1024)) {
+                    status.textContent = "Use supported images/videos up to 25 MB or code/text files up to 200 KB.";
                     aiAttachmentInput.value = "";
                     return;
                 }
+            }
+
+            const existingCodeBytes = aiAttachmentItems
+                .filter(item => isCodeFile({ name: item.name }))
+                .reduce((total, item) => total + (Number(item.size) || 0), 0);
+
+            const incomingCodeBytes = files
+                .filter(isCodeFile)
+                .reduce((total, file) => total + file.size, 0);
+
+            if (existingCodeBytes + incomingCodeBytes > 500 * 1024) {
+                status.textContent = "Combined code/text attachments must not exceed 500 KB.";
+                aiAttachmentInput.value = "";
+                return;
             }
 
             aiAttachButton.disabled = true;
@@ -780,6 +917,7 @@ document.addEventListener("keydown", handleEscape);
                         id: item.attachmentId,
                         name: item.name || item.originalName || file.name || "Attachment",
                         type: file.type || "",
+                        size: file.size,
                         previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : ""
                     });
                 });
@@ -1005,7 +1143,7 @@ document.addEventListener("keydown", handleEscape);
                             "Content-Type": "application/json",
                             "Authorization": "Bearer " + token
                         },
-                        body: JSON.stringify({ prompt: prompt })
+                        body: JSON.stringify({ prompt: prompt, attachmentIds: aiAttachmentIds.slice() })
                     }
                 );
 
