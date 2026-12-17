@@ -449,7 +449,7 @@ async function verifyOwnerAdminPassword(password, owner) {
         password.length > 256 ||
         !Number.isInteger(Number(owner.password_iterations)) ||
         Number(owner.password_iterations) < 100000 ||
-        Number(owner.password_iterations) > 100000
+        Number(owner.password_iterations) > 1000000
     ) return false;
 
     const key = await crypto.subtle.importKey(
@@ -795,7 +795,7 @@ async function ownerAdminRoutes(request, url, db, env) {
         const derived = new Uint8Array(await crypto.subtle.deriveBits({
             name: "PBKDF2",
             salt: new TextEncoder().encode(salt),
-            iterations: 100000,
+            iterations: 310000,
             hash: "SHA-256"
         }, passwordKey, 256));
 
@@ -808,7 +808,7 @@ async function ownerAdminRoutes(request, url, db, env) {
             UPDATE aica_site_owner
             SET password_hash = ?,
                 password_salt = ?,
-                password_iterations = 100000,
+                password_iterations = 310000,
                 must_change_password = 0,
                 temporary_password_expires_at = NULL,
                 updated_at = ?
@@ -1056,14 +1056,14 @@ async function ownerAdminRoutes(request, url, db, env) {
             derived = new Uint8Array(await crypto.subtle.deriveBits({
                 name: "PBKDF2",
                 salt: new TextEncoder().encode(salt),
-                iterations: 100000,
+                iterations: 310000,
                 hash: "SHA-256"
             }, passwordKey, 256));
         } catch (error) {
             console.error("OWNER ADMIN RECOVERY PBKDF2 ERROR:", JSON.stringify({
                 name: error?.name || "UNKNOWN",
                 message: error?.message || "No error message",
-                iterations: 100000,
+                iterations: 310000,
                 saltBytes: new TextEncoder().encode(salt).length
             }));
             throw error;
@@ -1079,7 +1079,7 @@ async function ownerAdminRoutes(request, url, db, env) {
                 UPDATE aica_site_owner
                 SET password_hash = ?,
                     password_salt = ?,
-                    password_iterations = 100000,
+                    password_iterations = 310000,
                     must_change_password = 0,
                     temporary_password_expires_at = NULL,
                     updated_at = ?
