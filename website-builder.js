@@ -398,6 +398,61 @@ function configureWebsiteOwnerAdmin(fileTree) {
         }
     }
 
+    // Make the generated customer and owner dashboards discoverable from the homepage.
+    if (typeof fileTree["index.html"] !== "string" ||
+        typeof fileTree["style.css"] !== "string") {
+        throw new Error("Generated website entry files are missing.");
+    }
+
+    let homepage = fileTree["index.html"];
+    const missingDashboardLinks = [
+        ['dashboard.html', 'My Account'],
+        ['admin.html', 'Owner Admin']
+    ].filter(([href]) =>
+        !homepage.includes('href="/' + href + '"') &&
+        !homepage.includes("href='/" + href + "'")
+    );
+
+    if (missingDashboardLinks.length) {
+        const linkMarkup = missingDashboardLinks.map(([href, label]) =>
+            '<a class="aica-dashboard-entry" href="/' + href + '">' + label + '</a>'
+        ).join("");
+        const navEnd = homepage.toLowerCase().lastIndexOf("</nav>");
+        if (navEnd >= 0) {
+            homepage = homepage.slice(0, navEnd) + linkMarkup + homepage.slice(navEnd);
+        } else {
+            const bodyEnd = homepage.toLowerCase().lastIndexOf("</body>");
+            const entryMarkup = '<nav class="aica-dashboard-entries" aria-label="Account links">' + linkMarkup + '</nav>';
+            homepage = bodyEnd >= 0
+                ? homepage.slice(0, bodyEnd) + entryMarkup + homepage.slice(bodyEnd)
+                : homepage + entryMarkup;
+        }
+        fileTree["index.html"] = homepage;
+        fileTree["style.css"] += `
+
+/* AI Content Agent customer and owner dashboard entry points */
+.aica-dashboard-entries {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+}
+.aica-dashboard-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+}
+`;
+    }
+
     fileTree["owner-admin.html"] = String.raw`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1750,10 +1805,11 @@ router.post("/plan-chat", async (req, res) => {
                 content: "",
                 features: [],
                 adminPanel: [],
+                customerDashboard: [],
                 additionalRequirements: [],
-                backendRequired: false,
-                backendFeatures: [],
-                dataRequirements: []
+                backendRequired: true,
+                backendFeatures: ["customer authentication", "customer dashboard", "owner admin dashboard", "secure customer-specific data storage"],
+                dataRequirements: ["customer profiles", "business-specific customer activity", "owner-managed website records"]
             };
 
         const aiPrompt = `
@@ -1771,11 +1827,11 @@ Discuss these areas when relevant:
 - Website content
 - Features and functionality
 - Login, signup and payment requirements
-- Admin panel and what the administrator should manage
-- Backend requirements: secure login/signup, persistent database, APIs, admin dashboard and website-specific data
-- Set backendRequired to true only when the approved website needs server-side functionality or persistent customer data; otherwise false
-- List only required capabilities in backendFeatures and the information that must persist in dataRequirements
-- Do not invent backend features the user has not requested or that the website clearly needs
+- Customer dashboard: always define useful account features appropriate to this business (profile plus relevant orders, bookings, courses, appointments, enquiries, saved items or activity)
+- Owner Admin panel: always define owner management features appropriate to this business (customers, enquiries, products/services, bookings, content or other relevant records)
+- EVERY generated website requires secure login/signup, persistent database, APIs, customer dashboard and owner admin dashboard
+- Always set backendRequired to true. Include customer authentication, isolated customer data, owner-only management and website-specific persistent records in backendFeatures/dataRequirements
+- Do not invent unrelated business features; tailor both dashboards to the approved website purpose
 
 If the user is unsure, recommend useful options and explain why.
 Ask only relevant questions about missing requirements.
@@ -1809,8 +1865,9 @@ Return ONLY valid JSON in this exact structure:
     "content": "",
     "features": [],
     "adminPanel": [],
+    "customerDashboard": [],
     "additionalRequirements": [],
-    "backendRequired": false,
+    "backendRequired": true,
     "backendFeatures": [],
     "dataRequirements": []
   },
@@ -1868,9 +1925,11 @@ IMPORTANT:
                 ? result.plan.features.slice(0, 50) : [],
             adminPanel: Array.isArray(result.plan.adminPanel)
                 ? result.plan.adminPanel.slice(0, 50) : [],
+            customerDashboard: Array.isArray(result.plan.customerDashboard)
+                ? result.plan.customerDashboard.slice(0, 50) : [],
             additionalRequirements: Array.isArray(result.plan.additionalRequirements)
                 ? result.plan.additionalRequirements.slice(0, 50) : [],
-            backendRequired: result.plan.backendRequired === true,
+            backendRequired: true,
             backendFeatures: Array.isArray(result.plan.backendFeatures)
                 ? result.plan.backendFeatures.slice(0, 30) : [],
             dataRequirements: Array.isArray(result.plan.dataRequirements)
