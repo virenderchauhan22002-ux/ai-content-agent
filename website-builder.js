@@ -418,7 +418,7 @@ function configureWebsiteOwnerAdmin(fileTree) {
         <h2>Admin Login</h2>
         <p class="oa-muted">Sign in using the credentials provided during owner activation.</p>
         <form id="oa-login-form">
-            <label><span class="oa-field-label">?? Temporary Admin ID</span><input name="adminId" autocomplete="username" required maxlength="40"></label>
+            <label><span class="oa-field-label">?? Temporary Admin ID</span><input name="adminId" autocomplete="username" required maxlength="254"></label>
             <label><span class="oa-field-label">?? Temporary Password</span><span class="oa-password-field"><input id="oa-login-password" name="password" type="password" autocomplete="current-password" required maxlength="256"><button id="oa-password-toggle" class="oa-password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></label>
             <button type="submit">Sign in</button>
         </form>
@@ -1452,7 +1452,7 @@ router.post("/:projectId/owner-admin/activation/verify-otp", async (req, res) =>
             return res.status(400).json({ success: false, message: "OTP is invalid or expired." });
         }
 
-        const adminId = "AICA-" + crypto.randomBytes(6).toString("hex").toUpperCase();
+        const adminId = email;
         const temporaryPassword = crypto.randomBytes(24).toString("base64url");
         const passwordSalt = crypto.randomBytes(16).toString("hex");
         const passwordIterations = 100000;
