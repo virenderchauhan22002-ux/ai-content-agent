@@ -1179,7 +1179,7 @@ async function publicDataRoutes(request, url, db, env) {
     return json({ success: true, records: result.results || [] });
 }
 
-async function dataRoutes(request, url, db, user) {
+async function dataRoutes(request, url, db, user, isSiteOwner) {
     const parts = url.pathname.split("/").filter(Boolean);
     if (parts[0] !== "api" || parts[1] !== "data" || !parts[2]) return null;
 
@@ -1193,12 +1193,9 @@ async function dataRoutes(request, url, db, user) {
     const method = request.method;
 
     if (method === "GET" && !recordId) {
-        const result = await db.prepare(
-            `SELECT * FROM ${tableName}
-             WHERE owner_id = ?
-             ORDER BY created_at DESC LIMIT 50`
-        ).bind(user.id).all();
-
+        const result = isSiteOwner
+            ? await db.prepare(`SELECT * FROM ${tableName} ORDER BY created_at DESC LIMIT 100`).all()
+            : await db.prepare(`SELECT * FROM ${tableName} WHERE owner_id = ? ORDER BY created_at DESC LIMIT 50`).bind(user.id).all();
         return json({ success: true, records: result.results || [] });
     }
 
@@ -1250,13 +1247,10 @@ async function dataRoutes(request, url, db, user) {
     }
 
     if (method === "GET" && recordId) {
-        const record = await db.prepare(
-            `SELECT * FROM ${tableName} WHERE id = ? AND owner_id = ? LIMIT 1`
-        ).bind(recordId, user.id).first();
-
-        return record
-            ? json({ success: true, record })
-            : json({ success: false, error: "RECORD_NOT_FOUND" }, 404);
+        const record = isSiteOwner
+            ? await db.prepare(`SELECT * FROM ${tableName} WHERE id = ? LIMIT 1`).bind(recordId).first()
+            : await db.prepare(`SELECT * FROM ${tableName} WHERE id = ? AND owner_id = ? LIMIT 1`).bind(recordId, user.id).first();
+        return record ? json({ success: true, record }) : json({ success: false, error: "RECORD_NOT_FOUND" }, 404);
     }
 
     if ((method === "PUT" || method === "PATCH") && recordId) {
@@ -1287,11 +1281,11 @@ async function dataRoutes(request, url, db, user) {
         const values = keys.map(key =>
             allowed.get(key).type === "json" ? JSON.stringify(body[key]) : body[key]
         );
-        values.push(new Date().toISOString(), recordId, user.id);
-
+        values.push(new Date().toISOString(), recordId);
+        const updateWhere = isSiteOwner ? "WHERE id = ?" : "WHERE id = ? AND owner_id = ?";
+        if (!isSiteOwner) values.push(user.id);
         const result = await db.prepare(
-            `UPDATE ${tableName} SET ${assignments.join(", ")}
-             WHERE id = ? AND owner_id = ?`
+            `UPDATE ${tableName} SET ${assignments.join(", ")} ${updateWhere}`
         ).bind(...values).run();
 
         if (!result.meta || result.meta.changes !== 1) {
@@ -1301,9 +1295,11 @@ async function dataRoutes(request, url, db, user) {
     }
 
     if (method === "DELETE" && recordId) {
+        const deleteWhere = isSiteOwner ? "WHERE id = ?" : "WHERE id = ? AND owner_id = ?";
+        const deleteValues = isSiteOwner ? [recordId] : [recordId, user.id];
         const result = await db.prepare(
-            `DELETE FROM ${tableName} WHERE id = ? AND owner_id = ?`
-        ).bind(recordId, user.id).run();
+            `DELETE FROM ${tableName} ${deleteWhere}`
+        ).bind(...deleteValues).run();
 
         if (!result.meta || result.meta.changes !== 1) {
             return json({ success: false, error: "RECORD_NOT_FOUND" }, 404);
@@ -1404,13 +1400,8 @@ export default {
             const user = await authenticate(request, env.DB);
             if (!user) return json({ success: false, error: "UNAUTHENTICATED" }, 401);
 
-            if (url.pathname === "/api/data" || url.pathname.startsWith("/api/data/")) {
-                if (!env.SITE_OWNER_FIREBASE_UID || user.firebase_uid !== env.SITE_OWNER_FIREBASE_UID) {
-                    return json({ success: false, error: "SITE_OWNER_REQUIRED" }, 403);
-                }
-            }
-
-            const dataResponse = await dataRoutes(request, url, env.DB, user);
+            const isSiteOwner = Boolean(env.SITE_OWNER_FIREBASE_UID && user.firebase_uid === env.SITE_OWNER_FIREBASE_UID);
+            const dataResponse = await dataRoutes(request, url, env.DB, user, isSiteOwner);
             if (dataResponse) return dataResponse;
 
             return json({ success: false, error: "NOT_FOUND" }, 404);
