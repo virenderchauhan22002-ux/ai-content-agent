@@ -1750,10 +1750,11 @@ router.post("/plan-chat", async (req, res) => {
                 content: "",
                 features: [],
                 adminPanel: [],
+                customerDashboard: [],
                 additionalRequirements: [],
-                backendRequired: false,
-                backendFeatures: [],
-                dataRequirements: []
+                backendRequired: true,
+                backendFeatures: ["customer authentication", "customer dashboard", "owner admin dashboard", "secure customer-specific data storage"],
+                dataRequirements: ["customer profiles", "business-specific customer activity", "owner-managed website records"]
             };
 
         const aiPrompt = `
@@ -1771,11 +1772,11 @@ Discuss these areas when relevant:
 - Website content
 - Features and functionality
 - Login, signup and payment requirements
-- Admin panel and what the administrator should manage
-- Backend requirements: secure login/signup, persistent database, APIs, admin dashboard and website-specific data
-- Set backendRequired to true only when the approved website needs server-side functionality or persistent customer data; otherwise false
-- List only required capabilities in backendFeatures and the information that must persist in dataRequirements
-- Do not invent backend features the user has not requested or that the website clearly needs
+- Customer dashboard: always define useful account features appropriate to this business (profile plus relevant orders, bookings, courses, appointments, enquiries, saved items or activity)
+- Owner Admin panel: always define owner management features appropriate to this business (customers, enquiries, products/services, bookings, content or other relevant records)
+- EVERY generated website requires secure login/signup, persistent database, APIs, customer dashboard and owner admin dashboard
+- Always set backendRequired to true. Include customer authentication, isolated customer data, owner-only management and website-specific persistent records in backendFeatures/dataRequirements
+- Do not invent unrelated business features; tailor both dashboards to the approved website purpose
 
 If the user is unsure, recommend useful options and explain why.
 Ask only relevant questions about missing requirements.
@@ -1809,8 +1810,9 @@ Return ONLY valid JSON in this exact structure:
     "content": "",
     "features": [],
     "adminPanel": [],
+    "customerDashboard": [],
     "additionalRequirements": [],
-    "backendRequired": false,
+    "backendRequired": true,
     "backendFeatures": [],
     "dataRequirements": []
   },
@@ -1868,9 +1870,11 @@ IMPORTANT:
                 ? result.plan.features.slice(0, 50) : [],
             adminPanel: Array.isArray(result.plan.adminPanel)
                 ? result.plan.adminPanel.slice(0, 50) : [],
+            customerDashboard: Array.isArray(result.plan.customerDashboard)
+                ? result.plan.customerDashboard.slice(0, 50) : [],
             additionalRequirements: Array.isArray(result.plan.additionalRequirements)
                 ? result.plan.additionalRequirements.slice(0, 50) : [],
-            backendRequired: result.plan.backendRequired === true,
+            backendRequired: true,
             backendFeatures: Array.isArray(result.plan.backendFeatures)
                 ? result.plan.backendFeatures.slice(0, 30) : [],
             dataRequirements: Array.isArray(result.plan.dataRequirements)
