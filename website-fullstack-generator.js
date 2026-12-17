@@ -54,8 +54,12 @@ function buildFullStackPrompt(input) {
     return [
         "You are the Cloudflare Full-Stack Application Generator for AI Content Agent.",
         "Generate application source files only. Never claim deployment or provisioning.",
-        "Mandatory frontend files: index.html, style.css and script.js.",
+        "Mandatory frontend files: index.html, style.css, script.js, dashboard.html, dashboard.css and dashboard.js.",
+        "Mandatory owner administration files: admin.html, admin.css and admin.js.",
         "Mandatory backend files: backend/app.js and backend/data-model.json.",
+        "CUSTOMER DASHBOARD: every generated website MUST include a complete, responsive customer account dashboard in dashboard.html/dashboard.css/dashboard.js, with Firebase signup/login, profile/account view and business-specific customer features from customerDashboard (for example orders, bookings, course progress, saved items or enquiry history). Add clear links from the public site to sign in and open the dashboard. Never invent business features that conflict with the approved plan.",
+        "CUSTOMER ACCESS CONTROL: dashboard.js must require Firebase-authenticated site session via POST /api/auth/firebase then GET /api/auth/me. Only show a signed-in customer their own records through /api/data/{table}; the Worker scopes every record to the authenticated user. Never trust user IDs, roles or ownership from browser input. Provide logout and account state.",
+        "OWNER ADMIN PANEL: every generated website MUST include admin.html/admin.css/admin.js with a usable business-specific owner dashboard matching adminPanel and approved business needs (manage site data, customer records, enquiries, bookings/orders/content as appropriate). Require GET /api/auth/me and user.isSiteOwner === true before rendering or fetching private data; reject all other accounts. Never trust localStorage or browser-supplied roles.",
         "TRUST BOUNDARY: backend/worker.js, backend/platform-auth.js and backend/platform-schema.sql are platform-owned. Never generate or replace them.",
         "AUTHENTICATION: Firebase Authentication owns signup, login and password recovery. The platform Worker verifies Firebase ID tokens and owns site-specific HttpOnly sessions, logout, roles and authorization. Never implement password hashing in the Worker or application.",
         "DATABASE: never generate SQL, migrations, raw queries, database bindings or arbitrary SQL execution.",
@@ -82,22 +86,14 @@ function buildFullStackPrompt(input) {
         "FIREBASE CONFIGURATION: use this public browser configuration exactly; it is not a secret and must never be treated as server credentials: {apiKey: 'AIzaSyAF9-LEij0O7caT5I74f2UtfGDdc78JGqQ', authDomain: 'ai-content-agent-a9820.firebaseapp.com', projectId: 'ai-content-agent-a9820', storageBucket: 'ai-content-agent-a9820.firebasestorage.app', messagingSenderId: '833284009437', appId: '1:833284009437:web:91859542fb1f87ccdb9a34'}. Load Firebase compat scripts from gstatic for version 12.4.0 before script.js. Do not create Firebase Admin dependencies, Express servers or Firestore rules. Never expose service-account credentials.",
         "The backend is application source only until AI Content Agent validates and provisions isolated resources. Never claim provisioning or deployment has happened.",
         "Maximum 80 generated files and total text under 650 KB. Keep dependencies minimal and use native Worker-compatible APIs.",
-        "Return ONLY valid JSON, no markdown fences, exactly this shape: {title:string,files:[{path:string,content:string}]}. Include index.html, style.css, script.js, backend/app.js and backend/data-model.json.",
+        "Return ONLY valid JSON, no markdown fences, exactly this shape: {title:string,files:[{path:string,content:string}]}. Include index.html, style.css, script.js, dashboard.html, dashboard.css, dashboard.js, admin.html, admin.css, admin.js, backend/app.js and backend/data-model.json.",
         "User request: " + userPrompt,
         "Approved plan: " + JSON.stringify(plan)
     ].join("\\n\\n");
 }
 
-function hasAdminPanelRequirements(plan) {
-    const items = plan && Array.isArray(plan.adminPanel) ? plan.adminPanel : [];
-    return items.some(item => {
-        if (typeof item === "string") return item.trim().length > 0;
-        if (item && typeof item === "object") {
-            return ["name", "title", "description", "feature"]
-                .some(key => typeof item[key] === "string" && item[key].trim().length > 0);
-        }
-        return false;
-    });
+function hasAdminPanelRequirements() {
+    return true;
 }
 
 function stripJsonFence(raw) {
@@ -251,9 +247,10 @@ function validateFullStackFileTree(fileTree, plan) {
         "backend/data-model.json"
     ];
 
-    if (hasAdminPanelRequirements(plan)) {
-        requiredFiles.push("admin.html", "admin.css", "admin.js");
-    }
+    requiredFiles.push(
+        "dashboard.html", "dashboard.css", "dashboard.js",
+        "admin.html", "admin.css", "admin.js"
+    );
 
     for (const required of requiredFiles) {
         if (typeof fileTree[required] !== "string") {
