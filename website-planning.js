@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
     "use strict";
 
     const PLAN_STORAGE_KEY = "aiContentAgent.activeWebsitePlanId";
@@ -14,7 +14,7 @@
     function getApiBase() {
         const host = window.location.hostname;
         if (host === "localhost" || host === "127.0.0.1") {
-            return "http://localhost:3000";
+            return "http://localhost:3001";
         }
         return window.AI_CONTENT_AGENT_API_BASE_URL ||
             "https://ai-content-agent-3hb3.onrender.com";
@@ -175,48 +175,81 @@
         fetchSavedProject,
         getToken,
         async downloadProjectZip(projectId, title) {
-            if (!/^[a-zA-Z0-9_-]{1,100}$/.test(String(projectId || ""))) {
+            if (typeof projectId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(projectId)) {
                 throw new Error("Invalid website project ID.");
             }
 
             const token = await getToken();
-            const url = getApiBase() + "/api/websites/" +
-                encodeURIComponent(projectId) + "/export.zip";
-
-            const response = await fetch(url, {
-                method: "GET",
-                headers: { Authorization: "Bearer " + token },
-                cache: "no-store"
-            });
-
-            if (!response.ok) {
-                throw new Error("ZIP export failed: HTTP " + response.status);
+            const url = getApiBase() + "/api/websites/" + encodeURIComponent(projectId) + "/export.zip";
+            let response;
+            try {
+                response = await fetch(url, {
+                    method: "GET",
+                    cache: "no-store",
+                    headers: { "Authorization": "Bearer " + token }
+                });
+            } catch (networkError) {
+                console.error("ZIP download network error:", networkError);
+                throw new Error("ZIP download failed: server not reachable (network/CORS error). Check Render deploy and CORS.");
             }
 
-            const blob = await response.blob();
-            if (!blob.size) throw new Error("ZIP file is empty.");
+            const contentType = (response.headers.get("Content-Type") || "").toLowerCase();
+
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                console.error("ZIP download failed:", response.status, errorData);
+                throw new Error((errorData.message || "ZIP download failed.") + " (HTTP " + response.status + ")");
+            }
+
+            // Server returned 200 but not a zip (e.g. JSON/HTML) - do not save it as .zip.
+            if (contentType.includes("application/json") || contentType.includes("text/html")) {
+                const text = await response.text().catch(() => "");
+                console.error("ZIP download unexpected response:", contentType, text.slice(0, 300));
+                let message = "";
+                try { message = JSON.parse(text).message || ""; } catch { /* not JSON */ }
+                throw new Error(message || "Server did not return a ZIP file (got " + (contentType || "unknown type") + ").");
+            }
+
+            const buffer = await response.arrayBuffer();
+            if (!buffer.byteLength) {
+                throw new Error("ZIP file is empty (0 bytes). Backend archive.finalize() / files check karo.");
+            }
+            const blob = new Blob([buffer], { type: "application/zip" });
 
             const safeTitle = String(title || "website")
-                .replace(/[^a-z0-9_-]+/gi, "-") || "website";
+                .replace(/[^a-z0-9_-]+/gi, "-")
+                .replace(/^-+|-+$/g, "") || "website";
+            const fileName = safeTitle + ".zip";
 
-            const link = document.createElement("a");
+            // Legacy Edge/IE
+            if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === "function") {
+                window.navigator.msSaveOrOpenBlob(blob, fileName);
+                return;
+            }
+
             const objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
             link.href = objectUrl;
-            link.download = safeTitle + ".zip";
+            link.download = fileName;
+            link.rel = "noopener";
+            link.style.display = "none";
             document.body.appendChild(link);
             link.click();
-            link.remove();
 
-            setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+            // Fallback for browsers that ignore programmatic download clicks (some iOS Safari versions).
+            const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            if (isIOS) {
+                setTimeout(() => { window.location.href = objectUrl; }, 300);
+            }
+
+            setTimeout(() => {
+                link.remove();
+                URL.revokeObjectURL(objectUrl);
+            }, 120000);
         },
         getDiagnostics() {
             return request("/diagnostics", undefined, "GET");
         }
     };
 })();
-
-
-
-
-
-
