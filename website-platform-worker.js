@@ -566,7 +566,7 @@ async function ownerAdminRoutes(request, url, db, env) {
         const clientIp = request.headers.get("CF-Connecting-IP") || "";
 
         if (
-            !/^[A-Z0-9-]{4,40}$/i.test(adminId) ||
+            !(/^[A-Z0-9-]{4,40}$/i.test(adminId) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminId)) ||
             !password ||
             password.length > 256 ||
             !clientIp
@@ -612,9 +612,9 @@ async function ownerAdminRoutes(request, url, db, env) {
                    password_iterations, must_change_password,
                    temporary_password_expires_at
             FROM aica_site_owner
-            WHERE id = 'owner' AND admin_id = ?
+            WHERE id = 'owner' AND (admin_id = ? OR email = ?)
             LIMIT 1
-        `).bind(adminId).first();
+        `).bind(adminId, adminId).first();
 
         if (!owner) {
             return json({ success: false, error: "INVALID_CREDENTIALS" }, 401);
