@@ -536,8 +536,8 @@ async function ownerAdminRoutes(request, url, db, env) {
             const tables = [];
             for (const table of (APPLICATION_MODEL?.tables || [])) {
                 const count = await db.prepare(
-                    'SELECT COUNT(*) AS total FROM "' + table.name + '" WHERE owner_id = ?'
-                ).bind(owner.id).first();
+                    'SELECT COUNT(*) AS total FROM "' + table.name + '"'
+                ).first();
 
                 tables.push({
                     name: table.name,
@@ -555,7 +555,7 @@ async function ownerAdminRoutes(request, url, db, env) {
 
         const dataUrl = new URL(request.url);
         dataUrl.pathname = path.replace("/api/owner-admin/data", "/api/data");
-        return await dataRoutes(request, dataUrl, db, owner);
+        return await dataRoutes(request, dataUrl, db, owner, true);
     }
 
 
