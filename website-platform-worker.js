@@ -1404,12 +1404,6 @@ export default {
             const user = await authenticate(request, env.DB);
             if (!user) return json({ success: false, error: "UNAUTHENTICATED" }, 401);
 
-            if (url.pathname === "/api/data" || url.pathname.startsWith("/api/data/")) {
-                if (!env.SITE_OWNER_FIREBASE_UID || user.firebase_uid !== env.SITE_OWNER_FIREBASE_UID) {
-                    return json({ success: false, error: "SITE_OWNER_REQUIRED" }, 403);
-                }
-            }
-
             const dataResponse = await dataRoutes(request, url, env.DB, user);
             if (dataResponse) return dataResponse;
 
