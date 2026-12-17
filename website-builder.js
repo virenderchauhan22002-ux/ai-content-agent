@@ -1749,9 +1749,10 @@ router.post("/plan-chat", async (req, res) => {
                 colorTheme: null,
                 content: "",
                 features: [],
+                customerDashboard: [],
                 adminPanel: [],
                 additionalRequirements: [],
-                backendRequired: false,
+                backendRequired: true,
                 backendFeatures: [],
                 dataRequirements: []
             };
@@ -1771,9 +1772,10 @@ Discuss these areas when relevant:
 - Website content
 - Features and functionality
 - Login, signup and payment requirements
-- Admin panel and what the administrator should manage
-- Backend requirements: secure login/signup, persistent database, APIs, admin dashboard and website-specific data
-- Set backendRequired to true only when the approved website needs server-side functionality or persistent customer data; otherwise false
+- Customer dashboard: every website must include customer signup/login and a personal dashboard. Decide its business-specific sections (profile, orders, bookings, courses/progress, saved items, enquiry history, etc.) from the actual website purpose; do not add irrelevant modules.
+- Owner admin panel: every website must include a secure owner dashboard for managing the business-specific content, customers, enquiries, orders/bookings or other approved operations.
+- Backend requirements: secure login/signup, persistent database, APIs, customer dashboard, owner admin dashboard and website-specific data.
+- Set backendRequired to true for every generated website because both dashboards require real authentication, persistent data and server-side authorization.
 - List only required capabilities in backendFeatures and the information that must persist in dataRequirements
 - Do not invent backend features the user has not requested or that the website clearly needs
 
@@ -1808,9 +1810,10 @@ Return ONLY valid JSON in this exact structure:
     },
     "content": "",
     "features": [],
+    "customerDashboard": [],
     "adminPanel": [],
     "additionalRequirements": [],
-    "backendRequired": false,
+    "backendRequired": true,
     "backendFeatures": [],
     "dataRequirements": []
   },
@@ -1866,11 +1869,13 @@ IMPORTANT:
                 ? result.plan.content.slice(0, 3000) : "",
             features: Array.isArray(result.plan.features)
                 ? result.plan.features.slice(0, 50) : [],
+            customerDashboard: Array.isArray(result.plan.customerDashboard)
+                ? result.plan.customerDashboard.slice(0, 50) : [],
             adminPanel: Array.isArray(result.plan.adminPanel)
                 ? result.plan.adminPanel.slice(0, 50) : [],
             additionalRequirements: Array.isArray(result.plan.additionalRequirements)
                 ? result.plan.additionalRequirements.slice(0, 50) : [],
-            backendRequired: result.plan.backendRequired === true,
+            backendRequired: true,
             backendFeatures: Array.isArray(result.plan.backendFeatures)
                 ? result.plan.backendFeatures.slice(0, 30) : [],
             dataRequirements: Array.isArray(result.plan.dataRequirements)
@@ -2241,9 +2246,7 @@ router.post("/plans/:planId/generate", async (req, res) => {
         let fileTree = null;
         let files = null;
         let title = "";
-        const generationMode = approvedPlan.backendRequired === true
-            ? "fullstack"
-            : "frontend";
+        const generationMode = "fullstack";
 
         if (generationMode === "fullstack") {
             const fullStackPrompt = buildFullStackPrompt({
