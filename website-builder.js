@@ -398,6 +398,61 @@ function configureWebsiteOwnerAdmin(fileTree) {
         }
     }
 
+    // Make the generated customer and owner dashboards discoverable from the homepage.
+    if (typeof fileTree["index.html"] !== "string" ||
+        typeof fileTree["style.css"] !== "string") {
+        throw new Error("Generated website entry files are missing.");
+    }
+
+    let homepage = fileTree["index.html"];
+    const missingDashboardLinks = [
+        ['dashboard.html', 'My Account'],
+        ['admin.html', 'Owner Admin']
+    ].filter(([href]) =>
+        !homepage.includes('href="/' + href + '"') &&
+        !homepage.includes("href='/" + href + "'")
+    );
+
+    if (missingDashboardLinks.length) {
+        const linkMarkup = missingDashboardLinks.map(([href, label]) =>
+            '<a class="aica-dashboard-entry" href="/' + href + '">' + label + '</a>'
+        ).join("");
+        const navEnd = homepage.toLowerCase().lastIndexOf("</nav>");
+        if (navEnd >= 0) {
+            homepage = homepage.slice(0, navEnd) + linkMarkup + homepage.slice(navEnd);
+        } else {
+            const bodyEnd = homepage.toLowerCase().lastIndexOf("</body>");
+            const entryMarkup = '<nav class="aica-dashboard-entries" aria-label="Account links">' + linkMarkup + '</nav>';
+            homepage = bodyEnd >= 0
+                ? homepage.slice(0, bodyEnd) + entryMarkup + homepage.slice(bodyEnd)
+                : homepage + entryMarkup;
+        }
+        fileTree["index.html"] = homepage;
+        fileTree["style.css"] += `
+
+/* AI Content Agent customer and owner dashboard entry points */
+.aica-dashboard-entries {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+}
+.aica-dashboard-entry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: inherit;
+    text-decoration: none;
+    font: inherit;
+}
+`;
+    }
+
     fileTree["owner-admin.html"] = String.raw`<!DOCTYPE html>
 <html lang="en">
 <head>
