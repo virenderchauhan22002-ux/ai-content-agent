@@ -1,4 +1,5 @@
-(function () {
+/* wb-client toolbar-v2 */ console.log("website-builder-client toolbar-v2 loaded");
+﻿(function () {
     "use strict";
 
     let workspace = null;
@@ -24,8 +25,8 @@
                 inset: 0;
                 z-index: 99999;
                 overflow-y: auto;
-                background: #f7f9fc;
-                color: #172033;
+                background: var(--ac-soft,#f6f7fb);
+                color: var(--ac-ink,#1f2430);
                 font-family: inherit;
                 padding: 28px;
                 box-sizing: border-box;
@@ -42,9 +43,9 @@
                 font-weight: 700;
             }
             .wb-back {
-                border: 1px solid #d8deea;
+                border: 1px solid var(--ac-line,#e6e8f0);
                 background: #fff;
-                color: #26344d;
+                color: var(--ac-text,#2b3142);
                 border-radius: 10px;
                 padding: 11px 17px;
                 cursor: pointer;
@@ -61,7 +62,7 @@
                 letter-spacing: -1px;
             }
             .wb-content p {
-                color: #69758a;
+                color: var(--ac-muted-strong,#6b7390);
                 font-size: 16px;
                 line-height: 1.7;
                 margin: 0 auto;
@@ -83,22 +84,22 @@
                 min-height: 150px;
                 resize: vertical;
                 box-sizing: border-box;
-                border: 1px solid #d8deea;
+                border: 1px solid var(--ac-line,#e6e8f0);
                 border-radius: 14px;
                 padding: 16px;
                 font: inherit;
                 font-size: 15px;
                 line-height: 1.6;
-                color: #172033;
+                color: var(--ac-ink,#1f2430);
                 background: #fff;
                 outline: none;
             }
             .wb-prompt:focus {
-                border-color: #6479df;
+                border-color: var(--ac-primary,#5b5cf0);
                 box-shadow: 0 0 0 3px rgba(100,121,223,.12);
             }
             .wb-hint {
-                color: #7b8799;
+                color: var(--ac-muted-strong,#6b7390);
                 font-size: 13px;
                 margin-top: 9px;
             }
@@ -109,14 +110,14 @@
                 border: 0;
                 border-radius: 12px;
                 padding: 15px 20px;
-                background: #5268d8;
+                background: var(--ac-primary,#5b5cf0);
                 color: #fff;
                 font-size: 15px;
                 font-weight: 650;
                 cursor: pointer;
             }
             .wb-generate:hover {
-                background: #4056c5;
+                background: var(--ac-primary-hover,#4a4bd6);
             }
             .wb-generate:disabled {
                 opacity: .6;
@@ -126,7 +127,7 @@
                 min-height: 22px;
                 margin-top: 13px;
                 font-size: 14px;
-                color: #b54747;
+                color: var(--ac-danger,#b54747);
             }
             @media(max-width:600px) {
                 #websiteBuilderWorkspace { padding: 18px; }
@@ -146,7 +147,7 @@
             <header class="wb-topbar">
                 <div class="wb-title">Website Builder</div>
                 <button type="button" class="wb-back" data-wb-back>
-                    ÃƒÂ¢Ã¢â‚¬Â Ã‚Â Back to Chat
+                    Ã¢â€ Â Back to Chat
                 </button>
             </header>
             <main class="wb-content">
@@ -158,15 +159,15 @@
 
                 <div style="max-width:700px;margin:0 auto 18px;text-align:right;">
                     <button type="button" data-wb-mywebsites
-                        style="padding:11px 17px;border:1px solid #d8deea;border-radius:10px;background:#fff;color:#26344d;font-weight:600;cursor:pointer;">
+                        style="padding:11px 17px;border:1px solid var(--ac-line,#e6e8f0);border-radius:10px;background:#fff;color:var(--ac-text,#2b3142);font-weight:600;cursor:pointer;">
                         My Websites
                     </button>
                 </div>
 
                 <section data-wb-projects hidden
-                    style="max-width:700px;margin:0 auto 25px;padding:18px;background:#fff;border:1px solid #e1e6ef;border-radius:14px;text-align:left;">
+                    style="max-width:700px;margin:0 auto 25px;padding:18px;background:#fff;border:1px solid var(--ac-line,#e6e8f0);border-radius:14px;text-align:left;">
                     <h2 style="margin:0 0 14px;font-size:19px;">My Saved Websites</h2>                    <div data-wb-project-list style="display:grid;gap:12px;"></div>
-                    <div data-wb-project-message style="margin-top:12px;font-size:14px;color:#69758a;" role="status"></div>
+                    <div data-wb-project-message style="margin-top:12px;font-size:14px;color:var(--ac-muted-strong,#6b7390);" role="status"></div>
                 </section>
             </main>
         `;
@@ -190,8 +191,8 @@ document.addEventListener("keydown", handleEscape);
         const bubble = document.createElement("div");
         bubble.style.cssText = "padding:10px 12px;border-radius:10px;line-height:1.5;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;" +
             (role === "user"
-                ? "background:#eaf0ff;color:#253b75;margin-left:30px;"
-                : "background:#f2f5f9;color:#26344d;margin-right:30px;");
+                ? "background:var(--ac-tint-solid,#eceefe);color:var(--ac-navy,#102c57);margin-left:30px;"
+                : "background:var(--ac-soft,#f6f7fb);color:var(--ac-text,#2b3142);margin-right:30px;");
         bubble.textContent = text;
         messages.appendChild(bubble);
         messages.scrollTop = messages.scrollHeight;
@@ -202,7 +203,7 @@ document.addEventListener("keydown", handleEscape);
         if (!panel) return;
 
         const card = document.createElement("div");
-        card.style.cssText = "padding:13px;border:1px solid #dce3ef;border-radius:11px;background:#fbfcff;color:#172033;font-size:13px;";
+        card.style.cssText = "padding:13px;border:1px solid var(--ac-line,#e6e8f0);border-radius:11px;background:var(--ac-soft,#f6f7fb);color:var(--ac-ink,#1f2430);font-size:13px;";
         const heading = document.createElement("strong");
         heading.textContent = "Agreed Website Plan";
         card.appendChild(heading);
@@ -235,7 +236,7 @@ document.addEventListener("keydown", handleEscape);
         });
 
         const note = document.createElement("p");
-        note.style.cssText = "margin:10px 0 0;color:#64748b;font-size:12px;";
+        note.style.cssText = "margin:10px 0 0;color:var(--ac-muted-strong,#6b7390);font-size:12px;";
         note.textContent = status === "approved"
             ? "Plan approved. You can now generate the website."
             : readyForApproval
@@ -247,7 +248,7 @@ document.addEventListener("keydown", handleEscape);
             const approve = document.createElement("button");
             approve.type = "button";
             approve.textContent = "Approve Plan";
-            approve.style.cssText = "margin-top:11px;padding:10px 14px;border:0;border-radius:8px;background:#16834b;color:#fff;font-weight:600;cursor:pointer;";
+            approve.style.cssText = "margin-top:11px;padding:10px 14px;border:0;border-radius:8px;background:var(--ac-success,#16834b);color:#fff;font-weight:600;cursor:pointer;";
             approve.addEventListener("click", async function () {
                 approve.disabled = true;
                 approve.textContent = "Approving...";
@@ -267,7 +268,7 @@ document.addEventListener("keydown", handleEscape);
             const generate = document.createElement("button");
             generate.type = "button";
             generate.textContent = "Generate Website";
-            generate.style.cssText = "margin-top:11px;padding:10px 14px;border:0;border-radius:8px;background:#5268d8;color:#fff;font-weight:600;cursor:pointer;";
+            generate.style.cssText = "margin-top:11px;padding:10px 14px;border:0;border-radius:8px;background:var(--ac-primary,#5b5cf0);color:#fff;font-weight:600;cursor:pointer;";
             generate.addEventListener("click", async function () {
                 generate.disabled = true;
                 generate.textContent = "Generating...";
@@ -279,7 +280,7 @@ document.addEventListener("keydown", handleEscape);
                     statusNode.textContent = "Website generated successfully. Project saved.";
                     window.AIWebsitePlanning.clearPlanId();
                     if (result.project && result.project.files) {
-                        await openWebsitePreview(result.project.title, result.project.files, result.project.projectId);
+                        await openWebsitePreview(result.project.title, result.project.files, result.project.projectId, result.project.websiteUrl);
                     }
                     await loadMyWebsites();
                 } catch (error) {
@@ -479,7 +480,7 @@ document.addEventListener("keydown", handleEscape);
         return result;
     }
 
-    async function openWebsitePreview(title, files, projectId) {
+    async function openWebsitePreview(title, files, projectId, websiteUrl) {
         if (!workspace) return;
 
         const oldPreview = workspace.querySelector("[data-wb-preview]");
@@ -503,7 +504,7 @@ document.addEventListener("keydown", handleEscape);
 
         const topbar = document.createElement("div");
         topbar.style.cssText =
-            "height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#172033;color:#fff;";
+            "height:58px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--ac-ink,#1f2430);color:#fff;";
 
         const heading = document.createElement("strong");
         heading.textContent = title || "Website Preview";
@@ -512,14 +513,30 @@ document.addEventListener("keydown", handleEscape);
         closeButton.type = "button";
         closeButton.textContent = "Close Preview";
         closeButton.style.cssText =
-            "padding:9px 14px;border:0;border-radius:8px;background:#fff;color:#172033;font-weight:600;cursor:pointer;";
+            "padding:9px 14px;border:0;border-radius:8px;background:#fff;color:var(--ac-ink,#1f2430);font-weight:600;cursor:pointer;";
 
         closeButton.addEventListener("click", function () {
             loadedAssets.revoke();
             overlay.remove();
         });
 
-        topbar.append(heading, closeButton);
+        const safeWebsiteUrl = typeof websiteUrl === "string" &&
+            /^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.workers\.dev\/?$/i.test(websiteUrl)
+            ? websiteUrl
+            : "";
+
+        if (safeWebsiteUrl) {
+            const liveLink = document.createElement("a");
+            liveLink.href = safeWebsiteUrl;
+            liveLink.target = "_blank";
+            liveLink.rel = "noopener noreferrer";
+            liveLink.textContent = "Open Live Website";
+            liveLink.style.cssText =
+                "padding:9px 14px;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;text-decoration:none;";
+            topbar.append(heading, liveLink, closeButton);
+        } else {
+            topbar.append(heading, closeButton);
+        }
 
         const frame = document.createElement("iframe");
         frame.title = "Generated Website Preview";
@@ -566,74 +583,146 @@ document.addEventListener("keydown", handleEscape);
 
         const editor = document.createElement("section");
         editor.setAttribute("data-wb-editor", "true");
-        editor.style.cssText = "position:fixed;inset:0;z-index:100000;background:#f1f4f9;display:flex;flex-direction:column;overflow:hidden;";
 
         editor.innerHTML = `
-            <header style="height:58px;flex-shrink:0;background:#172033;color:white;padding:0 18px;display:flex;align-items:center;justify-content:space-between;">
-                <strong style="font-size:17px;">Website Builder Studio</strong>
-                <button type="button" data-editor-close style="padding:9px 15px;border:0;border-radius:8px;cursor:pointer;font-weight:600;">Close Editor</button>
-            </header>
-
-            <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,44%) minmax(0,56%);">
-                <div style="min-height:0;overflow:auto;padding:15px;background:#f1f4f9;">
-                    <div data-storage-usage style="background:white;border:1px solid #e0e5ed;border-radius:10px;padding:12px 14px;margin-bottom:12px;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-                            <strong style="font-size:13px;color:#172033;">Website Storage</strong>
-                            <span data-storage-label style="font-size:12px;color:#526078;">Loading usage...</span>
-                        </div>
-                        <div style="height:7px;background:#e9edf4;border-radius:10px;overflow:hidden;margin-top:9px;">
-                            <div data-storage-bar style="height:100%;width:0%;background:#5268d8;border-radius:10px;transition:width .2s;"></div>
-                        </div>
-                        <div data-storage-detail style="font-size:11px;color:#69758a;margin-top:7px;">Checking storage...</div>
-                        <div data-storage-warning hidden style="font-size:12px;color:#b45309;background:#fff7e6;padding:8px;border-radius:7px;margin-top:8px;">Storage usage is above 80%. Consider managing your saved website assets.</div>
-                    </div>
-
-                    <div style="background:white;border:1px solid #e0e5ed;border-radius:12px;padding:14px;margin-bottom:12px;">
-                        <h3 style="margin:0 0 10px;font-size:16px;">AI Edit</h3>
-                        <div style="border:1px solid #ccd3e0;border-radius:10px;padding:8px;background:white;">
-                        <textarea data-ai-prompt placeholder="Example: Header red karo, button rounded karo..." style="width:100%;height:75px;box-sizing:border-box;padding:11px;border:0;outline:none;resize:vertical;"></textarea>
-                        <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:5px;">
-                            <input type="file" data-ai-attachments multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.txt,.md,.html,.htm,.css,.js,.json,.xml,.csv,.ts,.tsx,.jsx,.py,.java,.cs,.go,.rs,.php,.sql,.yaml,.yml,.toml,.sh,.ps1" hidden>
-                            <button type="button" data-ai-attach title="Attach images or videos" style="padding:9px 12px;background:#f1f4fa;border:1px solid #d5dce8;border-radius:8px;cursor:pointer;">＋</button>
-                            <button type="button" data-ai-clear-attachments hidden title="Remove attachments" style="width:27px;height:27px;padding:0;background:#fff1f1;color:#d93025;border:1px solid #f0caca;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;">×</button>
-                            <span data-ai-attachment-status style="font-size:12px;color:#69758a;">Attach images/videos (max 10 files, 25 MB each)</span>
-                            <button type="button" data-ai-edit style="margin-left:auto;padding:11px 15px;background:#5268d8;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Generate AI Changes</button>
-                        </div>
-                        <div data-ai-attachment-list style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;"></div>
-                        <div data-ai-result hidden style="margin-top:12px;padding:12px;background:#f5f7ff;border:1px solid #d6dcf5;border-radius:8px;font-size:13px;color:#172033;"></div>
-                        <div data-ai-actions hidden style="display:flex;gap:8px;margin-top:10px;">
-                            <button type="button" data-ai-accept style="padding:10px 14px;background:#16834b;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Accept Changes</button>
-                            <button type="button" data-ai-discard style="padding:10px 14px;background:#e8ecf4;color:#172033;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Discard Changes</button>
-                        </div>
-                    </div>
-
-                    <div style="background:white;border:1px solid #e0e5ed;border-radius:12px;padding:14px;">
-                        <h3 style="margin:0 0 12px;font-size:16px;">Manual Code Editor</h3>
-                        <div style="display:flex;gap:7px;margin-bottom:10px;">
-                            <button type="button" data-tab="html" style="padding:8px 13px;border:0;border-radius:7px;background:#5268d8;color:white;cursor:pointer;">HTML</button>
-                            <button type="button" data-tab="css" style="padding:8px 13px;border:0;border-radius:7px;background:#e8ecf4;color:#172033;cursor:pointer;">CSS</button>
-                            <button type="button" data-tab="js" style="padding:8px 13px;border:0;border-radius:7px;background:#e8ecf4;color:#172033;cursor:pointer;">JS</button>
-                        </div>
-                        <textarea data-html-code spellcheck="false" style="width:100%;height:340px;box-sizing:border-box;padding:12px;border:1px solid #ccd3e0;border-radius:8px;font:13px/1.5 monospace;resize:vertical;"></textarea>
-                        <textarea data-css-code spellcheck="false" hidden style="width:100%;height:340px;box-sizing:border-box;padding:12px;border:1px solid #ccd3e0;border-radius:8px;font:13px/1.5 monospace;resize:vertical;"></textarea>
-                        <textarea data-js-code spellcheck="false" hidden style="width:100%;height:340px;box-sizing:border-box;padding:12px;border:1px solid #ccd3e0;border-radius:8px;font:13px/1.5 monospace;resize:vertical;"></textarea>
-                    </div>
-
-                    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;">
-                        <button type="button" data-apply-save style="padding:12px 17px;background:#16834b;color:white;border:0;border-radius:8px;font-weight:600;cursor:pointer;">Apply & Save</button><button type="button" data-version-history style="padding:12px 17px;margin-left:8px;border:1px solid #888;border-radius:8px;cursor:pointer;">Version History</button>
-<div data-version-list hidden style="margin-top:12px;padding:12px;border:1px solid #888;border-radius:8px;"></div>
-                    </div>
-                    <div data-editor-status role="status" style="padding:12px 2px;color:#526078;font-size:13px;">Loading website...</div>
-                </div>
-
-                <div style="min-width:0;min-height:0;background:#fff;display:flex;flex-direction:column;border-left:1px solid #dce2eb;">
-                    <div style="height:48px;flex-shrink:0;background:white;border-bottom:1px solid #e1e6ef;display:flex;align-items:center;justify-content:space-between;padding:0 14px;">
-                        <strong style="font-size:14px;color:#172033;">Live Website Preview</strong>
-                        <span style="font-size:12px;color:#16834b;">Ã¢â€”Â Live</span>
-                    </div>
-                    <iframe data-live-frame title="Live website preview" sandbox="allow-scripts" style="width:100%;height:100%;flex:1;border:0;background:white;"></iframe>
-                </div>
-            </div>
+<style>
+[data-wb-editor]{position:fixed;inset:0;z-index:100000;background:var(--ac-page-bg,linear-gradient(145deg,#eaf5ff 0%,#f8fbff 46%,#edf7ff 100%));color:var(--ac-text,#2b3142);display:flex;flex-direction:column;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+[data-wb-editor] [hidden]{display:none!important}
+[data-wb-editor] button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px;background:#fff;color:var(--ac-text,#2b3142);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+[data-wb-editor] button:disabled{opacity:.5;cursor:not-allowed}
+[data-wb-editor] button.dark{background:var(--ac-primary-grad,linear-gradient(135deg,#5b5cf0,#7778ff));border-color:var(--ac-primary,#5b5cf0);color:#fff}
+[data-wb-editor] button.on{background:var(--ac-tint-solid,#eceefe)}
+[data-wb-editor] .bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border:1px solid var(--ac-line,#e6e8f0);flex-shrink:0;flex-wrap:wrap}
+[data-wb-editor] .end{margin-left:auto}
+[data-wb-editor] .title b{display:block;font-size:19px}
+[data-wb-editor] .title span{font-size:12px;color:var(--ac-muted-strong,#6b7390)}
+[data-wb-editor] .main{flex:1;min-height:0;display:grid;grid-template-columns:260px minmax(0,1fr)}
+[data-wb-editor] aside{overflow:auto;background:#fff;border-right:1px solid var(--ac-line,#e6e8f0);padding:14px}
+[data-wb-editor] aside h3{margin:0 0 10px;font-size:14px}
+[data-wb-editor] aside .files{display:grid;gap:3px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--ac-line,#e6e8f0)}
+[data-wb-editor] .files button{justify-content:flex-start;border-color:transparent}
+[data-wb-editor] .files button.on{background:var(--ac-tint-solid,#eceefe)}
+[data-wb-editor] textarea[data-ai-prompt]{width:100%;height:100px;box-sizing:border-box;padding:10px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px;resize:vertical;font-family:inherit;font-size:13px;line-height:1.5}
+[data-wb-editor] .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+[data-wb-editor] .wide{width:100%}
+[data-wb-editor] .note{margin-top:10px;padding:10px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px;background:var(--ac-soft,#f6f7fb);font-size:12px;line-height:1.45}
+[data-wb-editor] .work{display:flex;flex-direction:column;min-width:0;min-height:0}
+[data-wb-editor] .panes{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,60%) minmax(0,40%)}
+[data-wb-editor] .panes.codeonly{grid-template-columns:minmax(0,1fr)}
+[data-wb-editor] .panes.codeonly .preview{display:none}
+[data-wb-editor] .code{display:flex;min-height:0;background:#fff}
+[data-wb-editor] .gutter,[data-wb-editor] .code textarea{margin:0;padding:12px 8px;font:13px/20px Consolas,monospace;box-sizing:border-box;height:100%}
+[data-wb-editor] .gutter{width:48px;overflow:hidden;text-align:right;color:var(--ac-muted,#8a91a8);white-space:pre;border-right:1px solid var(--ac-line,#e6e8f0)}
+[data-wb-editor] .code textarea{flex:1;min-width:0;border:0;outline:0;resize:none;white-space:pre}
+[data-wb-editor] .preview{display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--ac-line,#e6e8f0)}
+[data-wb-editor] iframe{flex:1;width:100%;border:0;background:#fff}
+[data-wb-editor] .main.mini{grid-template-columns:minmax(0,1fr)}
+[data-wb-editor] .main.mini aside{display:none}
+[data-wb-editor] .history{position:absolute;left:16px;bottom:64px;width:290px;max-height:50vh;overflow:auto;display:grid;gap:6px;padding:12px;background:#fff;border:1px solid var(--ac-line,#e6e8f0);border-radius:10px;box-shadow:0 8px 28px #0002;font-size:13px}
+[data-wb-editor] svg{flex-shrink:0}
+[data-wb-editor] header.bar{padding:18px 22px;gap:18px;border-radius:10px}
+[data-wb-editor] header .title b{font-size:25px}
+[data-wb-editor] header .title span{font-size:15px}
+[data-wb-editor] header>button:first-child{border:0}
+[data-wb-editor] .bar button{padding:11px 17px;font-size:14px}
+[data-wb-editor] .main{margin:4px 0;grid-template-columns:minmax(240px,21%) minmax(0,1fr)}
+[data-wb-editor] aside{border:1px solid var(--ac-line,#e6e8f0);border-radius:10px}
+[data-wb-editor] aside h3{display:flex;gap:10px;align-items:center;font-size:16px}
+[data-wb-editor] .folder{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px}
+[data-wb-editor] .files button{margin-left:22px;gap:10px;font-size:14px}
+[data-wb-editor] .files i{font:700 10px/17px monospace;width:17px;text-align:center;border-radius:3px}
+[data-wb-editor] .work{background:#fff}
+[data-wb-editor] .work>.bar{border-width:0 0 1px}
+[data-wb-editor] .tab{display:flex;gap:9px;align-items:center;padding:10px 16px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px 8px 0 0}
+[data-wb-editor] .panes{grid-template-columns:minmax(0,53%) minmax(0,47%)}
+[data-wb-editor] .preview{margin:8px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px;overflow:hidden}
+[data-wb-editor] .edit{position:relative;flex:1;min-width:0}
+[data-wb-editor] .edit pre,[data-wb-editor] .code .edit textarea{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:12px 8px;border:0;box-sizing:border-box;font:13px/20px Consolas,monospace;letter-spacing:0;white-space:pre;tab-size:4;overflow:auto}
+[data-wb-editor] .edit pre{overflow:hidden;color:var(--ac-text,#2b3142);background:#fff}
+[data-wb-editor] .code .edit textarea{background:transparent;color:transparent;caret-color:var(--ac-text,#2b3142)}
+[data-wb-editor] footer.bar{padding:18px 20px;border-radius:10px}
+[data-wb-editor] .work{container-type:inline-size}
+[data-wb-editor] .work>.bar{flex-wrap:nowrap;gap:8px;padding:10px 14px}
+[data-wb-editor] .work>.bar .tab{flex-shrink:1;min-width:0;white-space:nowrap}
+[data-wb-editor] .wbtools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:nowrap;margin-left:auto;background:none;box-shadow:none;border:0;border-radius:0;padding:0}
+[data-wb-editor] .wbtools button{white-space:nowrap;padding:9px 14px;font-size:13.5px;gap:7px}
+[data-wb-editor] .preview .bar{padding:10px 14px;gap:8px}
+[data-wb-editor] .preview .bar button{padding:7px 10px;font-size:13px}
+[data-wb-editor] .preview .bar .rfsh{margin-left:auto}
+[data-wb-editor] aside h3 .newf{margin-left:auto;padding:2px 10px;font-size:18px;line-height:1.2;border-color:var(--ac-line,#e6e8f0)}
+[data-wb-editor] .newfile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 12px;padding:10px;border:1px solid var(--ac-line,#e6e8f0);border-radius:10px;background:var(--ac-soft,#f6f7fb)}
+[data-wb-editor] .newfile input,[data-wb-editor] .newfile select{box-sizing:border-box;min-width:0;padding:8px 10px;border:1px solid var(--ac-line,#e6e8f0);border-radius:8px;background:#fff;color:var(--ac-text,#2b3142);font:inherit;font-size:13px}
+[data-wb-editor] .newfile .row,[data-wb-editor] .newfile .nferr{grid-column:1/-1;margin-top:0}
+[data-wb-editor] .newfile .nferr{font-size:12px;color:var(--ac-danger,#b54747);min-height:0}
+[data-wb-editor] .extras{display:grid;gap:3px}
+[data-wb-editor] .xrow{display:flex;align-items:center;gap:2px}
+[data-wb-editor] .xrow .xopen{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-wb-editor] .xrow .xdel{margin-left:0;padding:4px 9px;border-color:transparent;color:var(--ac-muted-strong,#6b7390)}
+@container (max-width:860px){[data-wb-editor] .wbtools button{padding:9px 11px}[data-wb-editor] .wbtools .lbl{display:none}}
+@media(max-width:760px){[data-wb-editor] .main{grid-template-columns:minmax(0,1fr);grid-template-rows:35% 65%}[data-wb-editor] .main.mini{grid-template-rows:100%}[data-wb-editor] .panes{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr 1fr}[data-wb-editor] .panes.codeonly{grid-template-rows:1fr}}
+</style>
+<header class="bar">
+<button type="button" data-editor-close aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+<div class="title"><b>Website Editor</b><span>Edit your website files and see live preview</span></div>
+<button type="button" class="end" data-wb-save-top><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M8 3v5h7M8 21v-7h8v7"/></svg> Save Project</button>
+<button type="button" class="dark" data-wb-zip><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> Download ZIP</button>
+</header>
+<div class="main">
+<aside>
+<h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6zM14 2v6h6"/></svg> Files<button type="button" class="newf" data-wb-newfile title="Create file" aria-label="Create file">+</button></h3>
+<div class="newfile" data-wb-newfile-panel hidden>
+<input type="text" data-wb-newfile-name placeholder="File name (e.g. about)" maxlength="100" autocomplete="off" spellcheck="false" aria-label="File name">
+<select data-wb-newfile-ext aria-label="File extension"><option value="html">.html</option><option value="css">.css</option><option value="js">.js</option><option value="json">.json</option><option value="txt">.txt</option><option value="md">.md</option><option value="svg">.svg</option><option value="xml">.xml</option></select>
+<div class="row"><button type="button" class="dark" data-wb-newfile-create>Create</button><button type="button" data-wb-newfile-cancel>Cancel</button></div>
+<div class="nferr" data-wb-newfile-msg role="alert"></div>
+</div>
+<div class="files">
+<div class="folder">&#8964; <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 3h10v10H3z"/></svg> my-website</div>
+<button type="button" data-tab="html" class="on"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg> index.html</button>
+<button type="button" data-tab="css"><i style="background:#2563eb;color:#fff">#</i> style.css</button>
+<button type="button" data-tab="js"><i style="background:#facc15">JS</i> script.js</button>
+<div class="extras" data-wb-extra-list></div>
+</div>
+<h3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/></svg> AI Edit Prompt</h3>
+<textarea data-ai-prompt placeholder="Tell me what changes you want... (e.g. Add a dark mode, update colors, or fix the layout)"></textarea>
+<input type="file" data-ai-attachments multiple accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden>
+<div class="row">
+<button type="button" data-ai-attach title="Attach images or videos">&#128206; Attach</button>
+<button type="button" data-ai-clear-attachments hidden>Remove attachments</button>
+<span data-ai-attachment-status style="font-size:11px;color:var(--ac-muted-strong,#6b7390)">Attach images/videos (max 10 files, 25 MB each)</span>
+<button type="button" class="wide" data-ai-edit><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg> Apply Changes</button>
+</div>
+<div class="note" data-ai-result hidden></div>
+<div class="note" data-ai-draft-actions hidden><b>AI draft preview.</b> Nothing is saved yet.
+<div class="row"><button type="button" class="dark" data-ai-accept>Accept Changes</button><button type="button" data-ai-discard>Discard Changes</button></div></div>
+</aside>
+<div class="work">
+<div class="bar">
+<span class="tab"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg> <b data-wb-filename>index.html</b></span>
+<div class="wbtools end" data-wb-tools>
+<button type="button" data-view="code"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><span class="lbl">Code</span></button>
+<button type="button" class="on" data-view="split"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM12 4v16"/></svg><span class="lbl">Split</span></button>
+<button type="button" data-wb-full><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="lbl">Full Screen</span></button>
+<button type="button" data-wb-mini><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg><span class="lbl">Minimize</span></button>
+<button type="button" data-wb-close2><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="lbl">Back</span></button>
+</div>
+</div>
+<div class="panes">
+<div class="code"><div class="gutter" data-wb-gutter></div><div class="edit"><pre data-wb-hl aria-hidden="true"></pre><textarea data-html-code spellcheck="false" wrap="off"></textarea><textarea data-css-code spellcheck="false" wrap="off" hidden></textarea><textarea data-js-code spellcheck="false" wrap="off" hidden></textarea><textarea data-extra-code spellcheck="false" wrap="off" hidden></textarea></div></div>
+<div class="preview">
+<div class="bar"><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></svg> Live Preview</strong><button type="button" class="rfsh" data-wb-refresh><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg> Refresh</button></div>
+<iframe data-live-frame title="Live website preview" sandbox="allow-scripts"></iframe>
+</div>
+</div>
+</div>
+</div>
+<footer class="bar">
+<button type="button" class="dark" data-apply-save><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Apply &amp; Save</button>
+<button type="button" data-wb-history><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg> Version History</button>
+<span data-editor-status role="status" style="font-size:12px;color:var(--ac-muted-strong,#6b7390)">Loading website...</span>
+<button type="button" class="end" data-wb-close3><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
+</footer>
+<div class="history" data-wb-history-panel hidden></div>
         `;
 
         workspace.appendChild(editor);
@@ -641,80 +730,16 @@ document.addEventListener("keydown", handleEscape);
         const status = editor.querySelector("[data-editor-status]");
         const aiButton = editor.querySelector("[data-ai-edit]");
         const aiResultBox = editor.querySelector("[data-ai-result]");
-        const aiActions = editor.querySelector("[data-ai-actions]");
-        const acceptAiButton = editor.querySelector("[data-ai-accept]");
-        const discardAiButton = editor.querySelector("[data-ai-discard]");
+        const aiDraftActions = editor.querySelector("[data-ai-draft-actions]");
+        const aiAcceptButton = editor.querySelector("[data-ai-accept]");
+        const aiDiscardButton = editor.querySelector("[data-ai-discard]");
         const saveButton = editor.querySelector("[data-apply-save]");
         const htmlInput = editor.querySelector("[data-html-code]");
         const cssInput = editor.querySelector("[data-css-code]");
         const jsInput = editor.querySelector("[data-js-code]");
+        const extraInput = editor.querySelector("[data-extra-code]");
         const promptInput = editor.querySelector("[data-ai-prompt]");
         const liveFrame = editor.querySelector("[data-live-frame]");
-
-        async function refreshStorageUsage() {
-            const panel = editor.querySelector("[data-storage-usage]");
-            if (!panel) return;
-
-            const label = panel.querySelector("[data-storage-label]");
-            const bar = panel.querySelector("[data-storage-bar]");
-            const detail = panel.querySelector("[data-storage-detail]");
-            const warning = panel.querySelector("[data-storage-warning]");
-
-            try {
-                const token = await getWebsiteBuilderToken();
-                const response = await fetch(
-                    getWebsiteBuilderApiBase() + "/api/websites/storage/usage",
-                    {
-                        headers: { "Authorization": "Bearer " + token },
-                        cache: "no-store"
-                    }
-                );
-
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok || !data.success) {
-                    throw new Error(data.message || "Storage usage unavailable.");
-                }
-
-                const usage = data.usage || data.storageUsage || data;
-                const used = Math.max(0, Number(usage.usedBytes) || 0);
-                const quota = Math.max(0, Number(usage.quotaBytes) || 0);
-                const available = Math.max(0, Number(
-                    usage.availableBytes !== undefined
-                        ? usage.availableBytes
-                        : quota - used - (Number(usage.reservedBytes) || 0)
-                ));
-                const percent = Math.min(100, Math.max(0, Number(
-                    usage.percentUsed !== undefined
-                        ? usage.percentUsed
-                        : (quota > 0 ? (used / quota) * 100 : 0)
-                )));
-
-                function formatBytes(bytes) {
-                    if (bytes >= 1024 * 1024 * 1024) {
-                        return (bytes / (1024 * 1024 * 1024)).toFixed(2) + " GB";
-                    }
-                    if (bytes >= 1024 * 1024) {
-                        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-                    }
-                    return (bytes / 1024).toFixed(0) + " KB";
-                }
-
-                label.textContent = percent.toFixed(1) + "% used";
-                bar.style.width = percent + "%";
-                bar.style.background = percent >= 80 ? "#d97706" : "#5268d8";
-                detail.textContent = formatBytes(used) + " used of " +
-                    formatBytes(quota) + " | " + formatBytes(available) + " available";
-
-                warning.hidden = !(usage.warning === true || percent >= 80);
-            } catch (error) {
-                label.textContent = "Unavailable";
-                detail.textContent = error.message || "Could not load storage usage.";
-                bar.style.width = "0%";
-                warning.hidden = true;
-            }
-        }
-
-        refreshStorageUsage();
 
         let editorAssetState = {
             urls: {},
@@ -731,116 +756,21 @@ document.addEventListener("keydown", handleEscape);
             editorAssetState.revoke();
         });
 
-        
-
         const aiAttachmentInput = editor.querySelector("[data-ai-attachments]");
         const aiAttachButton = editor.querySelector("[data-ai-attach]");
         const aiClearAttachmentsButton = editor.querySelector("[data-ai-clear-attachments]");
         const aiAttachmentStatus = editor.querySelector("[data-ai-attachment-status]");
-        const aiAttachmentList = editor.querySelector("[data-ai-attachment-list]");
         let aiAttachmentIds = [];
         let aiAttachmentFiles = [];
-        let aiAttachmentItems = [];
 
-        function showAiCreateFileDialog(onSave) {
-            const overlay = document.createElement("div"); overlay.style.cssText = "position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.48);";
-            const dialog = document.createElement("div"); dialog.setAttribute("role", "dialog"); dialog.setAttribute("aria-modal", "true"); dialog.style.cssText = "width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.22);";
-            const heading = document.createElement("h3"); heading.textContent = "Create File"; heading.style.cssText = "margin:0 0 14px;font-size:18px;color:#172033;";
-            const filename = document.createElement("input"); filename.type = "text"; filename.value = "notes.txt"; filename.setAttribute("aria-label", "File name and extension"); filename.style.cssText = "width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;box-sizing:border-box;";
-            const content = document.createElement("textarea"); content.placeholder = "Write or paste your file content here…"; content.style.cssText = "width:100%;height:260px;resize:vertical;padding:11px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;";
-            const note = document.createElement("div"); note.textContent = "Supported text/code files · Maximum 200 KB per file"; note.style.cssText = "font-size:12px;color:#64748b;margin:8px 0 14px;";
-            const actions = document.createElement("div"); actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;";
-            const cancel = document.createElement("button"); cancel.type = "button"; cancel.textContent = "Cancel"; cancel.style.cssText = "padding:10px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;";
-            const save = document.createElement("button"); save.type = "button"; save.textContent = "Save & Attach"; save.style.cssText = "padding:10px 14px;border:0;border-radius:8px;background:#3157c8;color:#fff;font-weight:600;cursor:pointer;";
-            const close = () => overlay.remove(); cancel.addEventListener("click", close); overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
-            save.addEventListener("click", () => { const name = filename.value.trim(); if (!/^[^\\/:*?"<>|]+\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(name)) { alert("Enter a valid filename with a supported extension."); return; } const file = new File([content.value], name, { type: "text/plain;charset=utf-8" }); if (file.size > 200 * 1024) { alert("File must be 200 KB or smaller."); return; } onSave(file); close(); });
-            actions.append(cancel, save); dialog.append(heading, filename, content, note, actions); overlay.appendChild(dialog); document.body.appendChild(overlay); filename.focus();
-        }
-
-        function renderAiAttachmentItems() {
-            aiAttachmentList.innerHTML = "";
-
-            aiAttachmentItems.forEach((attachment, index) => {
-                const card = document.createElement("div");
-                card.style.cssText = "position:relative;display:flex;align-items:center;gap:7px;width:190px;min-width:0;padding:6px 27px 6px 6px;border:1px solid #dce2ec;border-radius:9px;background:#f8faff;box-sizing:border-box;";
-
-                if (attachment.previewUrl && attachment.type.startsWith("image/")) {
-                    const image = document.createElement("img");
-                    image.src = attachment.previewUrl;
-                    image.alt = attachment.name;
-                    image.style.cssText = "width:48px;height:42px;object-fit:cover;border-radius:6px;flex-shrink:0;";
-                    card.appendChild(image);
-                } else {
-                    const videoIcon = document.createElement("div");
-                    videoIcon.textContent = "▶";
-                    videoIcon.style.cssText = "width:48px;height:42px;display:flex;align-items:center;justify-content:center;background:#e8edf8;border-radius:6px;color:#5268d8;font-size:18px;flex-shrink:0;";
-                    card.appendChild(videoIcon);
-                }
-
-                const name = document.createElement("span");
-                name.textContent = attachment.name;
-                name.title = attachment.name;
-                name.style.cssText = "min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#344054;";
-                card.appendChild(name);
-
-                const remove = document.createElement("button");
-                remove.type = "button";
-                remove.textContent = "×";
-                remove.title = "Remove this attachment";
-                remove.style.cssText = "position:absolute;top:3px;right:3px;width:21px;height:21px;padding:0;border:0;border-radius:50%;background:#fee4e2;color:#b42318;font-size:17px;line-height:20px;cursor:pointer;";
-                remove.addEventListener("click", function () {
-                    const removed = aiAttachmentItems.splice(index, 1)[0];
-                    if (removed && removed.previewUrl) URL.revokeObjectURL(removed.previewUrl);
-
-                    aiAttachmentIds = aiAttachmentItems.map(item => item.id);
-                    aiAttachmentFiles = aiAttachmentItems.map(item => item.name);
-                    renderAiAttachmentItems();
-                });
-                card.appendChild(remove);
-                aiAttachmentList.appendChild(card);
-            });
-
-            aiAttachmentStatus.textContent = aiAttachmentItems.length
-                ? aiAttachmentItems.length + " file(s) attached"
-                : "Attach images/videos (max 10 files, 25 MB each)";
-
-            aiClearAttachmentsButton.hidden = aiAttachmentItems.length === 0;
-        }
-
-        const aiAttachMenu = document.createElement("div");
-        aiAttachMenu.style.cssText = "display:none;position:absolute;left:0;top:42px;z-index:1000;min-width:155px;padding:6px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);";
-        aiAttachButton.parentElement.style.position = "relative";
-        [["upload", "Upload File"], ["create", "Create File"]].forEach(([action, label]) => {
-            const option = document.createElement("button"); option.type = "button"; option.textContent = label;
-            option.style.cssText = "display:block;width:100%;padding:10px 12px;text-align:left;border:0;border-radius:7px;background:#fff;color:#263247;font-size:13px;cursor:pointer;";
-            option.addEventListener("mouseenter", () => option.style.background = "#f1f5f9"); option.addEventListener("mouseleave", () => option.style.background = "#fff");
-            option.addEventListener("click", () => {
-                aiAttachMenu.style.display = "none";
-                if (action === "upload") { aiAttachmentInput.click(); return; }
-                showAiCreateFileDialog(file => {
-                    if (aiAttachmentItems.length >= 10) { aiAttachmentStatus.textContent = "Maximum 10 attachments are allowed."; return; }
-                    const existingCodeBytes = aiAttachmentItems.filter(item => /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(item.name)).reduce((sum, item) => sum + (Number(item.size) || 0), 0);
-                    if (existingCodeBytes + file.size > 500 * 1024) { aiAttachmentStatus.textContent = "Combined code/text attachments must not exceed 500 KB."; return; }
-                    try { const transfer = new DataTransfer(); Array.from(aiAttachmentInput.files || []).forEach(existing => transfer.items.add(existing)); transfer.items.add(file); aiAttachmentInput.files = transfer.files; aiAttachmentInput.dispatchEvent(new Event("change", { bubbles: true })); }
-                    catch { aiAttachmentStatus.textContent = "This browser cannot attach a newly created file. Please use Upload File."; }
-                });
-            });
-            aiAttachMenu.appendChild(option);
-        });
-        aiAttachButton.parentElement.appendChild(aiAttachMenu);
-        aiAttachButton.addEventListener("click", event => { event.stopPropagation(); aiAttachMenu.style.display = aiAttachMenu.style.display === "block" ? "none" : "block"; });
-        document.addEventListener("click", event => { if (!aiAttachMenu.contains(event.target) && event.target !== aiAttachButton) aiAttachMenu.style.display = "none"; });
+        aiAttachButton.addEventListener("click", () => aiAttachmentInput.click());
 
         aiClearAttachmentsButton.addEventListener("click", function () {
-            aiAttachmentItems.forEach(item => {
-                if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
-            });
-
-            aiAttachmentItems = [];
             aiAttachmentIds = [];
             aiAttachmentFiles = [];
             aiAttachmentInput.value = "";
-            renderAiAttachmentItems();
+            aiAttachmentStatus.textContent = "Attach images/videos (max 10 files, 25 MB each)";
+            aiClearAttachmentsButton.hidden = true;
         });
 
         aiAttachmentInput.addEventListener("change", async function () {
@@ -852,9 +782,6 @@ document.addEventListener("keydown", handleEscape);
                 "video/mp4", "video/webm", "video/quicktime"
             ];
 
-            const isCodeFile = file =>
-                /\.(txt|md|html|htm|css|js|json|xml|csv|ts|tsx|jsx|py|java|cs|go|rs|php|sql|yaml|yml|toml|sh|ps1)$/i.test(file.name);
-
             if (aiAttachmentFiles.length + files.length > 10) {
                 status.textContent = "Maximum 10 attachments are allowed.";
                 aiAttachmentInput.value = "";
@@ -862,30 +789,11 @@ document.addEventListener("keydown", handleEscape);
             }
 
             for (const file of files) {
-                const isCode = isCodeFile(file);
-                const isVisual = allowed.includes(file.type);
-
-                if ((!isCode && !isVisual) ||
-                    (isCode && file.size > 200 * 1024) ||
-                    (isVisual && file.size > 25 * 1024 * 1024)) {
-                    status.textContent = "Use supported images/videos up to 25 MB or code/text files up to 200 KB.";
+                if (file.size > 25 * 1024 * 1024 || !allowed.includes(file.type)) {
+                    status.textContent = "Use supported image/video files up to 25 MB each.";
                     aiAttachmentInput.value = "";
                     return;
                 }
-            }
-
-            const existingCodeBytes = aiAttachmentItems
-                .filter(item => isCodeFile({ name: item.name }))
-                .reduce((total, item) => total + (Number(item.size) || 0), 0);
-
-            const incomingCodeBytes = files
-                .filter(isCodeFile)
-                .reduce((total, file) => total + file.size, 0);
-
-            if (existingCodeBytes + incomingCodeBytes > 500 * 1024) {
-                status.textContent = "Combined code/text attachments must not exceed 500 KB.";
-                aiAttachmentInput.value = "";
-                return;
             }
 
             aiAttachButton.disabled = true;
@@ -911,20 +819,11 @@ document.addEventListener("keydown", handleEscape);
                     throw new Error(data.message || "Attachment upload failed.");
                 }
 
-                data.files.forEach((item, index) => {
-                    const file = files[index];
-                    aiAttachmentItems.push({
-                        id: item.attachmentId,
-                        name: item.name || item.originalName || file.name || "Attachment",
-                        type: file.type || "",
-                        size: file.size,
-                        previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : ""
-                    });
-                });
-
-                aiAttachmentIds = aiAttachmentItems.map(item => item.id);
-                aiAttachmentFiles = aiAttachmentItems.map(item => item.name);
-                renderAiAttachmentItems();
+                aiAttachmentIds.push(...data.files.map(item => item.attachmentId));
+                aiAttachmentFiles.push(...data.files.map(item => item.name || item.originalName || "Attachment"));
+                aiAttachmentStatus.textContent =
+                    aiAttachmentFiles.length + " file(s): " + aiAttachmentFiles.join(", ");
+                aiClearAttachmentsButton.hidden = false;
             } catch (error) {
                 status.textContent = error.message || "Attachment upload failed.";
                 aiAttachmentStatus.textContent = "Attachment upload failed.";
@@ -936,8 +835,10 @@ document.addEventListener("keydown", handleEscape);
 
         let currentTitle = "Website";
         let currentFiles = null;
-        let pendingAiDraft = null;
+        let savedFiles = null; // last files known to be saved in the backend: { html, css, js }
         let liveTimer = null;
+        let pendingAiDraft = null; // { files: {html, css, js}, title } - kept separate from the editor fields until accepted
+        let isSaving = false;
 
         editor.querySelector("[data-editor-close]").addEventListener("click", function () {
             clearTimeout(liveTimer);
@@ -953,15 +854,20 @@ document.addEventListener("keydown", handleEscape);
             };
         }
 
-        function updateLivePreview(filesOverride) {
-            const files = filesOverride || readDraft();
+        function updateLivePreview() {
+            const files = pendingAiDraft ? pendingAiDraft.files : readDraft();
 
             if (!files.html.trim()) {
                 status.textContent = "HTML cannot be empty.";
                 return;
             }
 
-            let html = rewriteWebsiteAssetReferences(files.html, editorAssetState.urls);
+            // An extra .html file that is open in the editor is previewed instead of index.html.
+            let baseHtml = files.html;
+            if (!pendingAiDraft && activeExtra && /\.html?$/i.test(activeExtra) && typeof extraFiles[activeExtra] === "string") {
+                baseHtml = extraFiles[activeExtra];
+            }
+            let html = rewriteWebsiteAssetReferences(baseHtml, editorAssetState.urls);
             const css = rewriteWebsiteAssetReferences(files.css || "", editorAssetState.urls)
                 .replace(/<\/style/gi, "<\\/style");
             const js = String(files.js || "").replace(/<\/script/gi, "<\\/script");
@@ -984,6 +890,7 @@ document.addEventListener("keydown", handleEscape);
                 }
             }
 
+            html = applyExtraFilesToPreview(html);
             liveFrame.srcdoc = html;
         }
 
@@ -1000,15 +907,404 @@ document.addEventListener("keydown", handleEscape);
             button.addEventListener("click", function () {
                 const selected = button.getAttribute("data-tab");
 
+                editor.querySelector("[data-wb-filename]").textContent =
+                    { html: "index.html", css: "style.css", js: "script.js" }[selected];
                 htmlInput.hidden = selected !== "html";
                 cssInput.hidden = selected !== "css";
                 jsInput.hidden = selected !== "js";
 
                 editor.querySelectorAll("[data-tab]").forEach(function (tab) {
-                    const active = tab === button;
-                    tab.style.background = active ? "#5268d8" : "#e8ecf4";
-                    tab.style.color = active ? "#fff" : "#172033";
+                    tab.classList.toggle("on", tab === button);
                 });
+            });
+        });
+
+        const $ = function (selector) { return editor.querySelector(selector); };
+        const gutter = $("[data-wb-gutter]");
+        const hl = $("[data-wb-hl]");
+        const inputs = [htmlInput, cssInput, jsInput, extraInput];
+        function updateGutter() {
+            const input = inputs.find(function (item) { return !item.hidden; });
+            gutter.textContent = input.value.split("\n").map(function (_, i) { return i + 1; }).join("\n");
+            gutter.scrollTop = input.scrollTop;
+            const safe = input.value.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+            hl.innerHTML = safe.replace(/&lt;[^<>]*>/g, function (tag) {
+                return '<span style="color:#a31515">' + tag.replace(/"[^"]*"/g, '<span style="color:#0451a5">$&</span>') + "</span>";
+            }) + "\n";
+            syncScroll(input);
+        }
+        function syncScroll(input) {
+            gutter.scrollTop = input.scrollTop;
+            hl.scrollTop = input.scrollTop;
+            hl.scrollLeft = input.scrollLeft;
+        }
+        inputs.forEach(function (input) {
+            input.addEventListener("input", updateGutter);
+            input.addEventListener("scroll", function () { syncScroll(input); });
+        });
+        editor.querySelectorAll("[data-tab]").forEach(function (tab) {
+            tab.addEventListener("click", updateGutter);
+        });
+        editor.querySelectorAll("[data-view]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                $(".panes").classList.toggle("codeonly", button.dataset.view === "code");
+                editor.querySelectorAll("[data-view]").forEach(function (item) {
+                    item.classList.toggle("on", item === button);
+                });
+            });
+        });
+        $("[data-wb-full]").addEventListener("click", function () {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else if (editor.requestFullscreen) editor.requestFullscreen();
+        });
+        $("[data-wb-mini]").addEventListener("click", function () {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else $(".main").classList.toggle("mini");
+        });
+        ["[data-wb-close2]", "[data-wb-close3]"].forEach(function (selector) {
+            $(selector).addEventListener("click", function () { $("[data-editor-close]").click(); });
+        });
+        $("[data-wb-refresh]").addEventListener("click", updateLivePreview);
+        $("[data-wb-save-top]").addEventListener("click", function () { saveButton.click(); });
+        $("[data-wb-zip]").addEventListener("click", async function () {
+            try {
+                await window.AIWebsitePlanning.downloadProjectZip(projectId, currentTitle);
+                status.textContent = "ZIP download started (last saved version).";
+            } catch (error) {
+                status.textContent = error.message || "ZIP download failed.";
+            }
+        });
+
+
+        // ===== Create File (extra project files) =====
+        // The backend project holds html/css/js. Extra files created here live in the editor, in the
+        // Live Preview and in this browser (localStorage). To store them on the server, set
+        // window.WB_EXTRA_FILES_BACKEND = true once the API accepts "extraFiles" (see notes).
+        const EXTRA_EXTS = ["html", "htm", "css", "js", "cjs", "mjs", "jsx", "ts", "tsx", "json", "txt", "md", "svg", "xml", "yml", "yaml", "toml", "webmanifest", "example", "rules"];
+        const MAX_EXTRA_FILES = 197;
+        const MAX_EXTRA_BYTES = 700 * 1024;
+        const CORE_FILES = { "index.html": "html", "style.css": "css", "script.js": "js" };
+        const NAME_SEGMENT = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+        const extraStoreKey = "wbExtra:" + projectId;
+        const newFilePanel = $("[data-wb-newfile-panel]");
+        const newFileName = $("[data-wb-newfile-name]");
+        const newFileExt = $("[data-wb-newfile-ext]");
+        const newFileMsg = $("[data-wb-newfile-msg]");
+        const extraList = $("[data-wb-extra-list]");
+        let extraFiles = {};
+        let activeExtra = null;
+
+        function extOf(name) {
+            const m = /\.([A-Za-z0-9]+)$/.exec(name);
+            return m ? m[1].toLowerCase() : "";
+        }
+        function byteLength(text) { return new Blob([String(text)]).size; }
+        function escapeRegExp(text) { return String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+        function validateNewName(raw, selectedExt) {
+            let name = String(raw || "").trim().replace(/^\.\//, "");
+            if (!name) return { error: "Enter a file name." };
+            if (name.length > 100) return { error: "File name is too long (max 100 characters)." };
+            if (/\\|\.\.|^\/|\/$|\s/.test(name)) return { error: "Use letters, numbers, - _ . and / for folders only. No spaces or '..'." };
+            let ext = extOf(name);
+            if (!ext) {
+                if (/\.$/.test(name)) return { error: "File name cannot end with a dot." };
+                name += "." + selectedExt;
+                ext = selectedExt;
+            }
+            if (EXTRA_EXTS.indexOf(ext) === -1) {
+                return { error: "Unsupported type ." + ext + ". Supported: " + EXTRA_EXTS.map(function (e) { return "." + e; }).join(" ") };
+            }
+            if (!name.split("/").every(function (part) { return NAME_SEGMENT.test(part); })) {
+                return { error: "Invalid file name. Start each part with a letter or number." };
+            }
+            return { name: name };
+        }
+
+        function starterContent(name) {
+            const ext = extOf(name);
+            if (ext === "html" || ext === "htm") {
+                const stylesheetPath = "../".repeat(name.split("/").length - 1) + "style.css";
+                return '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>New Page</title>\n    <link rel="stylesheet" href="' + stylesheetPath + '">\n</head>\n<body>\n\n</body>\n</html>\n';
+            }
+            if (ext === "css") return "/* " + name + " */\n";
+            if (ext === "js") return "// " + name + "\n";
+            if (ext === "json") return "{}\n";
+            if (ext === "svg") return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n\n</svg>\n';
+            if (ext === "xml") return '<?xml version="1.0" encoding="UTF-8"?>\n';
+            return "";
+        }
+
+        function persistExtras() {
+            try {
+                if (Object.keys(extraFiles).length) localStorage.setItem(extraStoreKey, JSON.stringify(extraFiles));
+                else localStorage.removeItem(extraStoreKey);
+            } catch (error) { console.warn("Extra files not stored in browser:", error); }
+        }
+
+        function sanitizeExtraMap(source) {
+            const clean = {};
+            if (!source || typeof source !== "object" || Array.isArray(source)) return clean;
+            Object.keys(source).forEach(function (name) {
+                const value = source[name];
+                if (typeof value !== "string" || Object.keys(clean).length >= MAX_EXTRA_FILES) return;
+                if (name.length > 100 || EXTRA_EXTS.indexOf(extOf(name)) === -1) return;
+                if (!name.split("/").every(function (part) { return NAME_SEGMENT.test(part); }) || /\.\./.test(name)) return;
+                if (CORE_FILES[name.toLowerCase()]) return;
+                if (byteLength(value) > MAX_EXTRA_BYTES) return;
+                clean[name] = value;
+            });
+            return clean;
+        }
+
+        function loadExtraFiles(project) {
+            let source = null;
+
+            if (project && project.fileTree && typeof project.fileTree === "object" && !Array.isArray(project.fileTree)) {
+                source = {};
+                Object.keys(project.fileTree).forEach(function (name) {
+                    if (!CORE_FILES[name.toLowerCase()]) {
+                        source[name] = project.fileTree[name];
+                    }
+                });
+            } else if (project) {
+                source = project.extraFiles || (project.files && project.files.extraFiles) || null;
+            }
+
+            if (!source || !Object.keys(source).length) {
+                try { source = JSON.parse(localStorage.getItem(extraStoreKey) || "null"); } catch (error) { source = null; }
+            }
+
+            extraFiles = sanitizeExtraMap(source);
+            renderExtraList();
+        }
+
+        function badgeFor(name) {
+            const ext = extOf(name);
+            const badge = document.createElement("i");
+            const map = { css: ["#", "#2563eb", "#fff"], js: ["JS", "#facc15", "#111"], json: ["{}", "#16a34a", "#fff"], html: ["<>", "#ea580c", "#fff"], htm: ["<>", "#ea580c", "#fff"] };
+            const look = map[ext] || [ext.slice(0, 2).toUpperCase(), "#94a3b8", "#fff"];
+            badge.textContent = look[0];
+            badge.style.cssText = "background:" + look[1] + ";color:" + look[2];
+            return badge;
+        }
+
+        function renderExtraList() {
+            extraList.replaceChildren();
+            Object.keys(extraFiles).sort().forEach(function (name) {
+                const row = document.createElement("div");
+                row.className = "xrow";
+                const open = document.createElement("button");
+                open.type = "button";
+                open.className = "xopen" + (name === activeExtra ? " on" : "");
+                open.title = name;
+                open.appendChild(badgeFor(name));
+                open.appendChild(document.createTextNode(" " + name));
+                open.addEventListener("click", function () { openExtra(name); });
+                const del = document.createElement("button");
+                del.type = "button";
+                del.className = "xdel";
+                del.title = "Delete " + name;
+                del.setAttribute("aria-label", "Delete " + name);
+                del.textContent = "\u00d7";
+                del.addEventListener("click", function () { deleteExtra(name); });
+                row.append(open, del);
+                extraList.appendChild(row);
+            });
+        }
+
+        function showCoreTab(selected) {
+            const button = editor.querySelector('[data-tab="' + selected + '"]');
+            if (button) button.click();
+        }
+
+        function openExtra(name) {
+            if (typeof extraFiles[name] !== "string") return;
+            activeExtra = name;
+            htmlInput.hidden = true;
+            cssInput.hidden = true;
+            jsInput.hidden = true;
+            extraInput.hidden = false;
+            extraInput.value = extraFiles[name];
+            editor.querySelectorAll("[data-tab]").forEach(function (tab) { tab.classList.remove("on"); });
+            editor.querySelector("[data-wb-filename]").textContent = name;
+            renderExtraList();
+            updateGutter();
+            updateLivePreview();
+            extraInput.scrollTop = 0;
+        }
+
+        function deleteExtra(name) {
+            if (pendingAiDraft) { status.textContent = "Accept or discard the AI draft first."; return; }
+            if (!window.confirm('Delete "' + name + '" from this project?')) return;
+            delete extraFiles[name];
+            persistExtras();
+            if (activeExtra === name) showCoreTab("html");
+            renderExtraList();
+            updateLivePreview();
+            status.textContent = 'Deleted "' + name + '". Click Apply & Save to keep the project in sync.';
+        }
+
+        // Switching to index.html / style.css / script.js leaves the extra file.
+        editor.querySelectorAll("[data-tab]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                const wasExtra = activeExtra;
+                activeExtra = null;
+                extraInput.hidden = true;
+                renderExtraList();
+                updateGutter();
+                if (wasExtra) updateLivePreview();
+            });
+        });
+
+        extraInput.addEventListener("input", function () {
+            if (!activeExtra || pendingAiDraft) return;
+            extraFiles[activeExtra] = extraInput.value;
+            clearTimeout(extraInput._persistTimer);
+            extraInput._persistTimer = setTimeout(persistExtras, 400);
+            if (byteLength(extraInput.value) > MAX_EXTRA_BYTES) {
+                status.textContent = activeExtra + " is larger than " + (MAX_EXTRA_BYTES / 1024) + " KB. Reduce it before saving.";
+            }
+            scheduleLivePreview();
+        });
+
+        function setNewFilePanel(open) {
+            newFilePanel.hidden = !open;
+            newFileMsg.textContent = "";
+            if (open) { newFileName.value = ""; newFileName.focus(); }
+        }
+        $("[data-wb-newfile]").addEventListener("click", function () { setNewFilePanel(newFilePanel.hidden); });
+        $("[data-wb-newfile-cancel]").addEventListener("click", function () { setNewFilePanel(false); });
+        newFileName.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") { event.preventDefault(); createNewFile(); }
+            else if (event.key === "Escape") { setNewFilePanel(false); }
+        });
+        $("[data-wb-newfile-create]").addEventListener("click", createNewFile);
+
+        function createNewFile() {
+            newFileMsg.textContent = "";
+            if (pendingAiDraft) { newFileMsg.textContent = "Accept or discard the AI draft first."; return; }
+            const result = validateNewName(newFileName.value, newFileExt.value);
+            if (result.error) { newFileMsg.textContent = result.error; return; }
+            const name = result.name;
+            const lower = name.toLowerCase();
+
+            const coreKey = CORE_FILES[lower];
+            const existing = Object.keys(extraFiles).find(function (key) { return key.toLowerCase() === lower; });
+
+            if (coreKey || existing) {
+                if (!window.confirm('"' + (existing || name) + '" already exists. Overwrite it with a new empty file? Its current content will be replaced.')) return;
+            } else if (Object.keys(extraFiles).length >= MAX_EXTRA_FILES) {
+                newFileMsg.textContent = "Maximum " + MAX_EXTRA_FILES + " extra files per project.";
+                return;
+            }
+
+            const content = starterContent(name);
+            if (coreKey) {
+                const target = coreKey === "html" ? htmlInput : coreKey === "css" ? cssInput : jsInput;
+                target.value = coreKey === "html" ? content : coreKey === "css" ? "" : "";
+                showCoreTab(coreKey);
+                updateGutter();
+                updateLivePreview();
+            } else {
+                extraFiles[existing || name] = content;
+                persistExtras();
+                renderExtraList();
+                openExtra(existing || name);
+            }
+            setNewFilePanel(false);
+            status.textContent = 'Created "' + (existing || name) + '". Edit it, then click Apply & Save.';
+        }
+
+        function applyExtraFilesToPreview(html) {
+            const names = Object.keys(extraFiles);
+            if (!names.length) return html;
+            const lookup = {};
+            names.forEach(function (name) {
+                const ext = extOf(name);
+                const text = String(extraFiles[name]);
+                lookup[name] = { body: text, type: ext === "json" ? "application/json" : ext === "css" ? "text/css" : ext === "js" ? "text/javascript" : "text/plain" };
+                if (ext === "css") {
+                    html = html.replace(new RegExp("<link\\b[^>]*href=[\"']\\s*(?:\\./)?" + escapeRegExp(name) + "(?:[?#][^\"']*)?\\s*[\"'][^>]*>", "gi"),
+                        function () { return "<style>" + text.replace(/<\/style/gi, "<\\/style") + "</style>"; });
+                } else if (ext === "js") {
+                    html = html.replace(new RegExp("<script\\b[^>]*src=[\"']\\s*(?:\\./)?" + escapeRegExp(name) + "(?:[?#][^\"']*)?\\s*[\"'][^>]*>\\s*</script>", "gi"),
+                        function () { return "<script>" + text.replace(/<\/script/gi, "<\\/script") + "</script>"; });
+                }
+            });
+            // fetch("data.json") etc. inside the sandboxed preview is answered from the editor files.
+            const shim = "<script>(function(){var F=" + JSON.stringify(lookup).replace(/</g, "\\u003c") +
+                ";var of=window.fetch;window.fetch=function(u){try{var k=String(u&&u.url||u).replace(/^\\.?\\//,'').split(/[?#]/)[0];" +
+                "if(Object.prototype.hasOwnProperty.call(F,k))return Promise.resolve(new Response(F[k].body,{status:200,headers:{'Content-Type':F[k].type}}));}catch(e){}" +
+                "return of.apply(this,arguments)}})();<\/script>";
+            if (/<head[^>]*>/i.test(html)) return html.replace(/<head[^>]*>/i, function (match) { return match + shim; });
+            return shim + html;
+        }
+
+        function validateExtrasBeforeSave() {
+            const names = Object.keys(extraFiles);
+            const core = readDraft();
+            const totalFiles = names.length + 3;
+
+            if (totalFiles > 200) return "Maximum 200 files allowed per website.";
+
+            let totalBytes = byteLength(core.html) + byteLength(core.css) + byteLength(core.js);
+
+            for (let i = 0; i < names.length; i++) {
+                const name = names[i];
+                const content = extraFiles[name];
+
+                totalBytes += byteLength(content);
+
+                if (extOf(name) === "json" && content.trim()) {
+                    try { JSON.parse(content); }
+                    catch (error) { return name + " has invalid JSON (" + error.message + ")."; }
+                }
+            }
+
+            if (totalBytes > MAX_EXTRA_BYTES) {
+                return "Total project size exceeds 700 KB. Reduce the combined file sizes before saving.";
+            }
+
+            return "";
+        }
+
+        // Version history: is browser ke localStorage me, last 10 versions
+        const historyKey = "wbVersions:" + projectId;
+        const historyPanel = $("[data-wb-history-panel]");
+        function readVersions() {
+            try { return JSON.parse(localStorage.getItem(historyKey)) || []; } catch (error) { return []; }
+        }
+        function addVersion(files) {
+            const list = readVersions();
+            if (list[0] && JSON.stringify(list[0].files) === JSON.stringify(files)) return;
+            list.unshift({ time: Date.now(), files: files });
+            try { localStorage.setItem(historyKey, JSON.stringify(list.slice(0, 10))); }
+            catch (error) { console.warn("Version not stored:", error); }
+        }
+        $("[data-wb-history]").addEventListener("click", function () {
+            historyPanel.hidden = !historyPanel.hidden;
+            if (historyPanel.hidden) return;
+            const list = readVersions();
+            historyPanel.textContent = list.length ? "Restore a version" : "No saved versions yet.";
+            list.forEach(function (version) {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.textContent = new Date(version.time).toLocaleString();
+                item.addEventListener("click", function () {
+                    if (pendingAiDraft || isSaving || !savedFiles) {
+                        status.textContent = "Finish the current AI draft or save first.";
+                        return;
+                    }
+                    htmlInput.value = version.files.html || "";
+                    cssInput.value = version.files.css || "";
+                    jsInput.value = version.files.js || "";
+                    historyPanel.hidden = true;
+                    updateGutter();
+                    updateLivePreview();
+                    status.textContent = "Version restored in editor. Click Apply & Save to keep it.";
+                });
+                historyPanel.appendChild(item);
             });
         });
 
@@ -1032,6 +1328,12 @@ document.addEventListener("keydown", handleEscape);
             htmlInput.value = currentFiles.html || "";
             cssInput.value = currentFiles.css || "";
             jsInput.value = currentFiles.js || "";
+            loadExtraFiles(data.project);
+
+            // Read back from the textareas: the browser normalizes CRLF to LF, so comparing raw project text would give false "unsaved" results.
+            savedFiles = readDraft();
+            addVersion(savedFiles);
+            updateGutter();
 
             await refreshEditorAssetUrls();
             updateLivePreview();
@@ -1046,9 +1348,6 @@ document.addEventListener("keydown", handleEscape);
         function clearAiResult() {
             aiResultBox.hidden = true;
             aiResultBox.textContent = "";
-            aiActions.hidden = true;
-            pendingAiDraft = null;
-            saveButton.disabled = false;
         }
 
         function normalizeChangedFiles(changedFiles) {
@@ -1076,8 +1375,7 @@ document.addEventListener("keydown", handleEscape);
         }
 
         function renderAiResult(data) {
-            aiResultBox.hidden = true;
-            aiResultBox.textContent = "";
+            clearAiResult();
 
             const summary = typeof data.summary === "string" ? data.summary.trim() : "";
             const hasChangedFiles = data.changedFiles !== undefined && data.changedFiles !== null;
@@ -1108,8 +1406,8 @@ document.addEventListener("keydown", handleEscape);
                     const chip = document.createElement("span");
                     chip.textContent = entry[1] + (isChanged ? " \u2013 changed" : " \u2013 unchanged");
                     chip.style.cssText = isChanged
-                        ? "padding:4px 9px;border-radius:999px;background:#16834b;color:white;font-weight:600;"
-                        : "padding:4px 9px;border-radius:999px;background:#e8ecf4;color:#69758a;";
+                        ? "padding:4px 9px;border-radius:999px;background:var(--ac-success,#16834b);color:white;font-weight:600;"
+                        : "padding:4px 9px;border-radius:999px;background:#e8ecf4;color:var(--ac-muted-strong,#6b7390);";
                     chips.appendChild(chip);
                 });
 
@@ -1120,8 +1418,96 @@ document.addEventListener("keydown", handleEscape);
             aiResultBox.hidden = false;
         }
 
+        function buildValidatedAiDraft(data) {
+            const files = data && data.project && data.project.files;
+
+            if (!files || typeof files.html !== "string" || !files.html.trim()) {
+                throw new Error("AI returned an invalid draft (HTML is missing). Nothing was changed.");
+            }
+
+            ["css", "js"].forEach(function (key) {
+                if (files[key] !== undefined && files[key] !== null && typeof files[key] !== "string") {
+                    throw new Error("AI returned an invalid draft (" + key.toUpperCase() + " must be text). Nothing was changed.");
+                }
+            });
+
+            return {
+                files: {
+                    html: files.html,
+                    css: files.css || "",
+                    js: files.js || ""
+                },
+                title: data.project.title || ""
+            };
+        }
+
+        function setDraftMode(active) {
+            [htmlInput, cssInput, jsInput, extraInput].forEach(function (input) {
+                input.readOnly = active;
+            });
+            aiDraftActions.hidden = !active;
+            aiButton.disabled = active;
+            saveButton.disabled = active || isSaving;
+        }
+
+        aiAcceptButton.addEventListener("click", function () {
+            if (!pendingAiDraft) return;
+
+            if (isSaving) {
+                status.textContent = "Please wait for the save to finish, then accept the AI changes.";
+                return;
+            }
+
+            const files = pendingAiDraft.files;
+
+            if (typeof files.html !== "string" || !files.html.trim()) {
+                status.textContent = "AI draft has no HTML and cannot be accepted.";
+                return;
+            }
+
+            currentTitle = pendingAiDraft.title || currentTitle;
+            currentFiles = { html: files.html, css: files.css, js: files.js };
+
+            htmlInput.value = files.html;
+            cssInput.value = files.css;
+            jsInput.value = files.js;
+            updateGutter();
+
+            pendingAiDraft = null;
+            setDraftMode(false);
+            updateLivePreview();
+            status.textContent = "AI changes accepted into the editor. Click Apply & Save to save them.";
+        });
+
+        aiDiscardButton.addEventListener("click", function () {
+            if (!pendingAiDraft) return;
+
+            pendingAiDraft = null;
+            setDraftMode(false);
+            clearAiResult();
+            updateLivePreview();
+            status.textContent = "AI draft discarded. Your previous editor content is restored.";
+        });
+
         aiButton.addEventListener("click", async function () {
             const prompt = promptInput.value.trim();
+
+            if (pendingAiDraft) {
+                status.textContent = "Accept or discard the current AI draft before generating another one.";
+                return;
+            }
+
+            // The backend edits the last SAVED version, so unsaved editor work would be lost on Accept.
+            const editorFiles = readDraft();
+            if (
+                !savedFiles ||
+                editorFiles.html !== savedFiles.html ||
+                editorFiles.css !== savedFiles.css ||
+                editorFiles.js !== savedFiles.js
+            ) {
+                status.textContent = "Please click Apply & Save before generating another AI edit. You have unsaved changes.";
+                return;
+            }
 
             if (!prompt) {
                 status.textContent = "Please describe the changes you want.";
@@ -1143,7 +1529,7 @@ document.addEventListener("keydown", handleEscape);
                             "Content-Type": "application/json",
                             "Authorization": "Bearer " + token
                         },
-                        body: JSON.stringify({ prompt: prompt, attachmentIds: aiAttachmentIds.slice() })
+                        body: JSON.stringify({ prompt: prompt, attachmentIds: aiAttachmentIds })
                     }
                 );
 
@@ -1153,145 +1539,26 @@ document.addEventListener("keydown", handleEscape);
                     throw new Error(data.message || "AI editing failed.");
                 }
 
-                pendingAiDraft = {
-                    title: data.project.title || currentTitle,
-                    files: {
-                        html: data.project.files.html || "",
-                        css: data.project.files.css || "",
-                        js: data.project.files.js || ""
-                    }
-                };
+                pendingAiDraft = buildValidatedAiDraft(data);
 
-                updateLivePreview(pendingAiDraft.files);
+                setDraftMode(true);
+                updateLivePreview();
                 renderAiResult(data);
-                aiActions.hidden = false;
-                saveButton.disabled = true;
-                status.textContent = "AI draft ready. Review the preview, then Accept or Discard changes.";
+                status.textContent = "AI draft ready in the preview. Accept or discard it. Nothing is saved yet.";
             } catch (error) {
                 status.textContent = error.message || "AI editing failed.";
             } finally {
-                aiButton.disabled = false;
-                aiButton.textContent = "Generate AI Changes";
+                aiButton.disabled = !!pendingAiDraft;
+                aiButton.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg> Apply Changes';
             }
         });
 
-        acceptAiButton.addEventListener("click", function () {
-            if (!pendingAiDraft) return;
-
-            currentTitle = pendingAiDraft.title;
-            currentFiles = pendingAiDraft.files;
-
-            htmlInput.value = currentFiles.html;
-            cssInput.value = currentFiles.css;
-            jsInput.value = currentFiles.js;
-
-            pendingAiDraft = null;
-            aiActions.hidden = true;
-            saveButton.disabled = false;
-            updateLivePreview();
-
-            status.textContent = "AI changes accepted. Click Apply & Save to save your website.";
-        });
-
-        discardAiButton.addEventListener("click", function () {
-            if (!pendingAiDraft) return;
-
-            pendingAiDraft = null;
-            aiActions.hidden = true;
-            saveButton.disabled = false;
-            updateLivePreview();
-
-            status.textContent = "AI changes discarded. Your previous editor code is unchanged.";
-        });
-
-        const versionButton = editor.querySelector("[data-version-history]");
-        const versionList = editor.querySelector("[data-version-list]");
-
-        versionButton.addEventListener("click", async function () {
-            versionButton.disabled = true;
-            versionList.hidden = false;
-            versionList.textContent = "Loading saved versions...";
-
-            try {
-                const token = await getWebsiteBuilderToken();
-                const response = await fetch(
-                    getWebsiteBuilderApiBase() + "/api/websites/" +
-                    encodeURIComponent(projectId) + "/versions",
-                    { headers: { "Authorization": "Bearer " + token } }
-                );
-
-                const data = await response.json();
-                if (!response.ok || !data.success) {
-                    throw new Error(data.message || "Could not load versions.");
-                }
-
-                versionList.replaceChildren();
-
-                if (!data.versions.length) {
-                    versionList.textContent = "No previous saved versions yet.";
-                    return;
-                }
-
-                data.versions.forEach(function (version) {
-                    const row = document.createElement("div");
-                    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;";
-
-                    const label = document.createElement("span");
-                    const seconds = version.createdAt?._seconds;
-                    label.textContent = seconds
-                        ? new Date(seconds * 1000).toLocaleString()
-                        : "Saved version";
-
-                    const restore = document.createElement("button");
-                    restore.type = "button";
-                    restore.textContent = "Restore";
-                    restore.addEventListener("click", async function () {
-                        if (!window.confirm("Restore this version? Your current version will also be preserved.")) return;
-
-                        restore.disabled = true;
-                        try {
-                            const restoreToken = await getWebsiteBuilderToken();
-                            const result = await fetch(
-                                getWebsiteBuilderApiBase() + "/api/websites/" +
-                                encodeURIComponent(projectId) + "/restore",
-                                {
-                                    method: "POST",
-                                    headers: {
-                                        "Content-Type": "application/json",
-                                        "Authorization": "Bearer " + restoreToken
-                                    },
-                                    body: JSON.stringify({ versionId: version.versionId })
-                                }
-                            );
-
-                            const restored = await result.json();
-                            if (!result.ok || !restored.success) {
-                                throw new Error(restored.message || "Restore failed.");
-                            }
-
-                            currentFiles = restored.project.files;
-                            htmlInput.value = currentFiles.html || "";
-                            cssInput.value = currentFiles.css || "";
-                            jsInput.value = currentFiles.js || "";
-                            updateLivePreview();
-                            status.textContent = "Previous website version restored successfully.";
-                            versionButton.click();
-                        } catch (error) {
-                            status.textContent = error.message;
-                            restore.disabled = false;
-                        }
-                    });
-
-                    row.append(label, restore);
-                    versionList.appendChild(row);
-                });
-            } catch (error) {
-                versionList.textContent = error.message;
-            } finally {
-                versionButton.disabled = false;
-            }
-        });
         saveButton.addEventListener("click", async function () {
+            if (pendingAiDraft) {
+                status.textContent = "Accept or discard the AI draft before saving.";
+                return;
+            }
+
             const files = readDraft();
 
             if (!files.html.trim()) {
@@ -1299,6 +1566,13 @@ document.addEventListener("keydown", handleEscape);
                 return;
             }
 
+            const extraProblem = validateExtrasBeforeSave();
+            if (extraProblem) {
+                status.textContent = "Cannot save: " + extraProblem;
+                return;
+            }
+
+            isSaving = true;
             saveButton.disabled = true;
             saveButton.textContent = "Saving...";
             status.textContent = "Updating your existing website...";
@@ -1315,7 +1589,12 @@ document.addEventListener("keydown", handleEscape);
                         },
                         body: JSON.stringify({
                             title: currentTitle,
-                            files: files
+                            files: files,
+                            fileTree: Object.assign({
+                                "index.html": files.html,
+                                "style.css": files.css,
+                                "script.js": files.js
+                            }, extraFiles)
                         })
                     }
                 );
@@ -1327,12 +1606,19 @@ document.addEventListener("keydown", handleEscape);
                 }
 
                 currentFiles = files;
-                status.textContent = "Website updated successfully. Existing project saved.";
+                savedFiles = { html: files.html, css: files.css, js: files.js };
+                addVersion(savedFiles);
+                persistExtras();
+                status.textContent = "Website updated successfully. Existing project saved." +
+                    (Object.keys(extraFiles).length && window.WB_EXTRA_FILES_BACKEND !== true
+                        ? " Extra files (" + Object.keys(extraFiles).length + ") are kept in this browser."
+                        : "");
             } catch (error) {
                 status.textContent = error.message || "Website save failed.";
             } finally {
-                saveButton.disabled = false;
-                saveButton.textContent = "Apply & Save";
+                isSaving = false;
+                saveButton.disabled = !!pendingAiDraft;
+                saveButton.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Apply &amp; Save';
             }
         });
     }
@@ -1372,14 +1658,14 @@ document.addEventListener("keydown", handleEscape);
             projects.forEach(function (project) {
                 const card = document.createElement("div");
                 card.style.cssText =
-                    "padding:14px;border:1px solid #e1e6ef;border-radius:11px;background:#f9faff;";
+                    "padding:14px;border:1px solid var(--ac-line,#e6e8f0);border-radius:11px;background:var(--ac-soft,#f6f7fb);";
 
                 const title = document.createElement("div");
-                title.style.cssText = "font-weight:650;color:#172033;font-size:15px;";
+                title.style.cssText = "font-weight:650;color:var(--ac-ink,#1f2430);font-size:15px;";
                 title.textContent = project.title || "Untitled Website";
 
                 const id = document.createElement("div");
-                id.style.cssText = "margin-top:6px;color:#7b8799;font-size:12px;overflow-wrap:anywhere;";
+                id.style.cssText = "margin-top:6px;color:var(--ac-muted-strong,#6b7390);font-size:12px;overflow-wrap:anywhere;";
                 id.textContent = "Project ID: " + (project.projectId || "");
 
                 card.append(title, id);
@@ -1388,7 +1674,7 @@ document.addEventListener("keydown", handleEscape);
                 previewButton.type = "button";
                 previewButton.textContent = "Open Preview";
                 previewButton.style.cssText =
-                    "margin-top:12px;padding:10px 16px;border:0;border-radius:9px;background:#5268d8;color:#fff;font-weight:600;cursor:pointer;";
+                    "margin-top:12px;padding:10px 16px;border:0;border-radius:9px;background:var(--ac-primary,#5b5cf0);color:#fff;font-weight:600;cursor:pointer;";
 
                 previewButton.addEventListener("click", async function () {
                     previewButton.disabled = true;
@@ -1408,7 +1694,7 @@ document.addEventListener("keydown", handleEscape);
                             throw new Error(projectData.message || "Could not open this website.");
                         }
 
-                        await openWebsitePreview(projectData.project.title, projectData.project.files, projectData.project.projectId);
+                        await openWebsitePreview(projectData.project.title, projectData.project.files, projectData.project.projectId, projectData.project.websiteUrl);
                     } catch (error) {
                         status.textContent = error.message || "Preview could not be opened.";
                     } finally {
@@ -1423,7 +1709,7 @@ document.addEventListener("keydown", handleEscape);
                 editButton.type = "button";
                 editButton.textContent = "Edit Website";
                 editButton.style.cssText =
-                    "margin:12px 0 0 8px;padding:10px 16px;border:0;border-radius:9px;background:#16834b;color:#fff;font-weight:600;cursor:pointer;";
+                    "margin:12px 0 0 8px;padding:10px 16px;border:0;border-radius:9px;background:var(--ac-success,#16834b);color:#fff;font-weight:600;cursor:pointer;";
 
                 editButton.addEventListener("click", function () {
                     openWebsiteEditor(project.projectId);
@@ -1435,7 +1721,7 @@ document.addEventListener("keydown", handleEscape);
                 zipButton.type = "button";
                 zipButton.textContent = "Download ZIP";
                 zipButton.style.cssText =
-                    "margin:12px 0 0 8px;padding:10px 16px;border:0;border-radius:9px;background:#27364f;color:#fff;font-weight:600;cursor:pointer;";
+                    "margin:12px 0 0 8px;padding:10px 16px;border:0;border-radius:9px;background:var(--ac-ink,#1f2430);color:#fff;font-weight:600;cursor:pointer;";
 
                 zipButton.addEventListener("click", async function () {
                     zipButton.disabled = true;
@@ -1502,15 +1788,9 @@ document.addEventListener("keydown", handleEscape);
             }
 
             if (!workspace) openWebsiteBuilder();
-            await openWebsitePreview(data.project.title, data.project.files, data.project.projectId);
+            await openWebsitePreview(data.project.title, data.project.files, data.project.projectId, data.project.websiteUrl);
         } catch (error) {
             alert(error.message || "Website preview could not be opened.");
         }
     });
 })();
-
-
-
-
-
-

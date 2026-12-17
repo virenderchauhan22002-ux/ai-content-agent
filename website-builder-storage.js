@@ -350,9 +350,9 @@ async function deleteProjectAssets(uid, projectId) {
                 ContinuationToken: continuationToken
             }));
 
-            const objects = (result.Contents || []).map(item => ({
-                Key: item.Key
-            }));
+            const objects = (result.Contents || [])
+                .filter(item => item.Key)
+                .map(item => ({ Key: item.Key }));
 
             if (objects.length) {
                 const deleteResult = await client.send(new DeleteObjectsCommand({
@@ -373,12 +373,21 @@ async function deleteProjectAssets(uid, projectId) {
 
             continuationToken = result.NextContinuationToken;
         } while (continuationToken);
+
+        const verification = await client.send(new ListObjectsV2Command({
+            Bucket: process.env.R2_BUCKET_NAME,
+            Prefix: prefix,
+            MaxKeys: 1
+        }));
+
+        if ((verification.Contents || []).length > 0) {
+            throw new Error("R2 asset cleanup verification failed. Assets still exist.");
+        }
     }
 
     const directory = getProjectDirectory(uid, projectId);
     await fsp.rm(directory, { recursive: true, force: true });
 }
-
 async function checkR2Connection() {
     const missingVariables = R2_VARIABLES.filter(
         name => !process.env[name]
@@ -413,8 +422,7 @@ async function checkR2Connection() {
             configured: true,
             reachable: false,
             bucketName: process.env.R2_BUCKET_NAME,
-            errorCode: String(error.name || error.Code || "R2_CHECK_FAILED").slice(0, 80),
-            errorMessage: String(error.message || "Unknown R2 error").replace(/https?:\/\/[^\s"'`]+/gi, "[endpoint]").slice(0, 200)
+            errorCode: String(error.name || error.Code || "R2_CHECK_FAILED").slice(0, 80)
         };
     }
 }
@@ -431,6 +439,4 @@ module.exports = {
     getAssetMime,
     isR2Configured,
     checkR2Connection
-
-
 };

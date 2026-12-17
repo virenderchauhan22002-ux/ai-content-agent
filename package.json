@@ -11,5 +11,11 @@
     "multer": "^2.5.0",
     "resend": "^6.39.0",
     "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.0",
+    "firebase-tools": "^15.40.0",
+    "jest": "^30.5.2"
   }
 }
