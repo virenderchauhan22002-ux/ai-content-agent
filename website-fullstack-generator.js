@@ -140,7 +140,7 @@ function parseFullStackResponse(raw, plan) {
         fileTree[entry.path] = entry.content;
     }
 
-    const error = validateFullStackFileTree(fileTree, plan);
+    const error = validateFullStackFileTree(fileTree, plan, { allowPlatformLoginFiles: true });
     if (error) throw new Error(error);
 
     return {
@@ -237,7 +237,7 @@ function validateSafeDatabaseSchema(schema) {
         /^CREATE\s+(?:TABLE|(?:UNIQUE\s+)?INDEX)\b/i.test(statement)
     );
 }
-function validateFullStackFileTree(fileTree, plan) {
+function validateFullStackFileTree(fileTree, plan, options = {}) {
     if (!fileTree || typeof fileTree !== "object" || Array.isArray(fileTree)) {
         return "Generated file tree is invalid.";
     }
@@ -255,7 +255,10 @@ function validateFullStackFileTree(fileTree, plan) {
         "backend/data-model.json"
     ];
 
-    requiredFiles.push("login.html", "login.css", "login.js", "dashboard.html", "dashboard.css", "dashboard.js", "admin.html", "admin.css", "admin.js");
+    if (!options.allowPlatformLoginFiles) {
+        requiredFiles.push("login.html", "login.css", "login.js");
+    }
+    requiredFiles.push("dashboard.html", "dashboard.css", "dashboard.js", "admin.html", "admin.css", "admin.js");
 
     for (const required of requiredFiles) {
         if (typeof fileTree[required] !== "string") {
