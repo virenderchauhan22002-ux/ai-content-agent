@@ -259,6 +259,19 @@ function validateFullStackFileTree(fileTree, plan) {
         }
     }
 
+    const customerDashboardScript = fileTree["dashboard.js"];
+    const ownerDashboardScript = fileTree["admin.js"];
+    if (!/firebase\.auth|onAuthStateChanged/.test(customerDashboardScript) ||
+        !/getIdToken/.test(customerDashboardScript) ||
+        !/\/api\/auth\/firebase/.test(customerDashboardScript) ||
+        !/\/api\/data\//.test(customerDashboardScript)) {
+        return "Customer dashboard must implement Firebase authentication, site-session creation and the customer-scoped data API.";
+    }
+    if (!/\/api\/auth\/me/.test(ownerDashboardScript) ||
+        !/isSiteOwner/.test(ownerDashboardScript)) {
+        return "Owner dashboard must verify the authenticated site-owner session before rendering private management features.";
+    }
+
     let total = 0;
 
     for (const [name, content] of entries) {
