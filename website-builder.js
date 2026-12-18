@@ -400,7 +400,7 @@ function configureCustomerLogin(fileTree) {
         throw new Error("Generated website homepage is missing.");
     }
 
-    fileTree["login.html"] = String.raw\`<!DOCTYPE html>
+    fileTree["login.html"] = String.raw`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -440,11 +440,11 @@ function configureCustomerLogin(fileTree) {
 </main>
 <script src="/login.js"></script>
 </body>
-</html>\`;
+</html>`;
 
-    fileTree["login.css"] = String.raw\`*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:radial-gradient(circle at 15% 10%,#e7edff 0,transparent 35%),linear-gradient(135deg,#f8faff,#eef2f8);display:grid;place-items:center;padding:24px}.auth-shell{width:min(100%,460px)}.back-link{display:inline-block;margin:0 0 18px;color:#475569;text-decoration:none;font-size:14px}.auth-card{background:#fff;border:1px solid #e6eaf1;border-radius:24px;padding:34px;box-shadow:0 24px 70px #1e293b14}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eef2ff;color:#4f46e5;font-size:24px}.eyebrow{margin:22px 0 8px;color:#6366f1;font-size:11px;font-weight:800;letter-spacing:.14em}h1{margin:0;font-size:30px;letter-spacing:-.04em}.intro{margin:9px 0 22px;color:#64748b;line-height:1.5}.mode-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#f1f5f9;margin-bottom:22px}.mode-tab{border:0;background:transparent;padding:11px;border-radius:9px;color:#64748b;font:inherit;font-weight:650;cursor:pointer}.mode-tab.active{background:#fff;color:#1e293b;box-shadow:0 1px 4px #0f172a14}form{display:grid;gap:9px}label{font-size:13px;font-weight:650;color:#334155;margin-top:8px}input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;outline:none}input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f11a}.primary-button{margin-top:12px;border:0;border-radius:11px;padding:14px;background:#4f46e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.primary-button:disabled{opacity:.65;cursor:wait}.text-button{display:block;margin:16px auto 0;border:0;background:none;color:#4f46e5;font:inherit;font-size:13px;cursor:pointer}.status{min-height:22px;margin:14px 0 0;text-align:center;color:#475569;font-size:13px;line-height:1.5}.status.error{color:#b91c1c}.status.success{color:#047857}@media(max-width:480px){body{padding:16px}.auth-card{padding:26px 22px}}\`;
+    fileTree["login.css"] = String.raw`*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:radial-gradient(circle at 15% 10%,#e7edff 0,transparent 35%),linear-gradient(135deg,#f8faff,#eef2f8);display:grid;place-items:center;padding:24px}.auth-shell{width:min(100%,460px)}.back-link{display:inline-block;margin:0 0 18px;color:#475569;text-decoration:none;font-size:14px}.auth-card{background:#fff;border:1px solid #e6eaf1;border-radius:24px;padding:34px;box-shadow:0 24px 70px #1e293b14}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eef2ff;color:#4f46e5;font-size:24px}.eyebrow{margin:22px 0 8px;color:#6366f1;font-size:11px;font-weight:800;letter-spacing:.14em}h1{margin:0;font-size:30px;letter-spacing:-.04em}.intro{margin:9px 0 22px;color:#64748b;line-height:1.5}.mode-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#f1f5f9;margin-bottom:22px}.mode-tab{border:0;background:transparent;padding:11px;border-radius:9px;color:#64748b;font:inherit;font-weight:650;cursor:pointer}.mode-tab.active{background:#fff;color:#1e293b;box-shadow:0 1px 4px #0f172a14}form{display:grid;gap:9px}label{font-size:13px;font-weight:650;color:#334155;margin-top:8px}input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;outline:none}input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f11a}.primary-button{margin-top:12px;border:0;border-radius:11px;padding:14px;background:#4f46e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.primary-button:disabled{opacity:.65;cursor:wait}.text-button{display:block;margin:16px auto 0;border:0;background:none;color:#4f46e5;font:inherit;font-size:13px;cursor:pointer}.status{min-height:22px;margin:14px 0 0;text-align:center;color:#475569;font-size:13px;line-height:1.5}.status.error{color:#b91c1c}.status.success{color:#047857}@media(max-width:480px){body{padding:16px}.auth-card{padding:26px 22px}}`;
 
-    fileTree["login.js"] = String.raw\`(() => {
+    fileTree["login.js"] = String.raw`(() => {
 "use strict";
 const firebaseConfig = {
  apiKey: "AIzaSyAF9-LEij0O7caT5I74f2UtfGDdc78JGqQ",
@@ -539,7 +539,7 @@ $("forgot-button").addEventListener("click", async () => {
  }
 });
 setMode("signin");
-})();\`;
+})();`;
 
     const homepage = fileTree["index.html"];
     const loginLink = '<a class="aica-dashboard-entry" href="/login.html">Customer Login</a>';
@@ -554,10 +554,10 @@ setMode("signin");
                 ? homepage.slice(0, bodyEnd) + nav + homepage.slice(bodyEnd)
                 : homepage + nav;
         }
-        fileTree["style.css"] += String.raw\`
+        fileTree["style.css"] += String.raw`
 .aica-dashboard-entry{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font:inherit}
 .aica-dashboard-entries{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem;padding:1rem}
-\`;
+`;
     }
     return fileTree;
 }
