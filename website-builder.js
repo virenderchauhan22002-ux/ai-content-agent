@@ -497,7 +497,7 @@ function configureWebsiteOwnerAdmin(fileTree) {
         <div class="oa-info"><span>Admin ID</span><strong id="oa-admin-id">—</strong></div>
         <div class="oa-info"><span>Owner email</span><strong id="oa-email">—</strong></div>
         <p class="oa-success">Your owner session is active.</p>
-        <p class="oa-muted">Additional website management tools can be added here.</p>
+        <section id="oa-management" class="oa-management"><div class="oa-management-head"><div><h3>Website data &amp; enquiries</h3><p class="oa-muted">Manage records stored for this website. Only your owner account can access them.</p></div><button type="button" class="oa-secondary" id="oa-refresh-data">Refresh data</button></div><p id="oa-data-status" class="oa-muted" role="status" aria-live="polite">Loading website data…</p><div id="oa-data-tables"></div></section>
     </section>
 
     <section id="oa-recovery" class="oa-card" hidden>
@@ -558,6 +558,63 @@ async function api(path, method, data) {
     }
     return result;
 }
+function node(tag, className, value) {
+ var el=document.createElement(tag); if(className)el.className=className;
+ if(value!==undefined&&value!==null)el.textContent=String(value);return el;
+}
+async function loadManagement(){
+ var statusEl=byId("oa-data-status"),root=byId("oa-data-tables");if(!statusEl||!root)return;
+ statusEl.textContent="Loading website data…";root.replaceChildren();
+ try{var overview=await api("overview","GET"),tables=Array.isArray(overview.tables)?overview.tables:[];
+ if(!tables.length){statusEl.textContent="No data collections have been configured for this website yet.";return;}
+ statusEl.textContent="Live records from this website database.";
+ for(var i=0;i<tables.length;i++)await renderTable(tables[i],root);
+ }catch(error){statusEl.textContent="Could not load website data: "+error.message;}
+}
+async function renderTable(table,root){
+ var section=node("section","oa-data-card"),head=node("div","oa-data-head");
+ head.append(node("h4","",table.name.replace(/_/g," ")),node("span","oa-count",String(table.count||0)+" records"));section.appendChild(head);
+ var fields=Array.isArray(table.fields)?table.fields:[],form=node("form","oa-create-form"),controls={};form.appendChild(node("strong","","Add record"));
+ fields.forEach(function(field){var label=node("label","oa-data-label",field.name.replace(/_/g," ")+(field.required?" *":""));
+ var input=document.createElement("input");input.name=field.name;input.required=Boolean(field.required);input.maxLength=4000;
+ input.type=field.type==="number"?"number":(field.type==="boolean"?"checkbox":(field.type==="date"?"date":"text"));
+ if(field.type==="json")input.placeholder="Valid JSON required";label.appendChild(input);form.appendChild(label);controls[field.name]={input:input,type:field.type};});
+ var add=node("button","","Add record");add.type="submit";form.appendChild(add);
+ form.addEventListener("submit",async function(event){event.preventDefault();add.disabled=true;try{var payload={};
+ Object.keys(controls).forEach(function(key){var item=controls[key];if(item.type==="boolean")payload[key]=item.input.checked;
+ else if(item.input.value!==""){if(item.type==="number")payload[key]=Number(item.input.value);else if(item.type==="json")payload[key]=JSON.parse(item.input.value);else payload[key]=item.input.value;}});
+ await api("data/"+encodeURIComponent(table.name),"POST",payload);await loadManagement();
+ }catch(error){status(error.message,true);}finally{add.disabled=false;}});
+ section.appendChild(form);
+ var list=node("div","oa-record-list"),result=await api("data/"+encodeURIComponent(table.name),"GET"),records=Array.isArray(result.records)?result.records:[];
+ if(!records.length)list.appendChild(node("p","oa-muted","No records yet."));
+ records.forEach(function(record){var card=node("article","oa-record"),details=node("div","oa-record-details");
+ fields.forEach(function(field){var value=record[field.name];if(value!==undefined&&value!==null&&value!==""){var line=node("p","oa-record-field");
+ line.appendChild(node("strong","",field.name.replace(/_/g," ")+": "));line.appendChild(document.createTextNode(typeof value==="object"?JSON.stringify(value):String(value)));details.appendChild(line);}});
+ if(!details.childNodes.length)details.appendChild(node("p","oa-muted","Empty record"));
+ var edit=node("button","oa-secondary","Edit");edit.type="button";edit.addEventListener("click",async function(){
+ var updates={};
+ for(var j=0;j<fields.length;j++){var field=fields[j],current=record[field.name],next;
+  if(field.type==="boolean")next=window.confirm("Set "+field.name+" to "+(!current)+"?")?!current:current;
+  else {var answer=window.prompt("Update "+field.name,current===undefined||current===null?"":(typeof current==="object"?JSON.stringify(current):String(current)));
+   if(answer===null)return;
+   if(field.type==="number"){next=Number(answer);if(!Number.isFinite(next)){status("Enter a valid number.",true);return;}}
+   else if(field.type==="json"){try{next=JSON.parse(answer);}catch(error){status("Enter valid JSON for "+field.name+".",true);return;}}
+   else next=answer;
+  }
+  updates[field.name]=next;
+ }
+ edit.disabled=true;
+ try{await api("data/"+encodeURIComponent(table.name)+"/"+encodeURIComponent(record.id),"PUT",updates);await loadManagement();}
+ catch(error){status(error.message,true);edit.disabled=false;}
+});
+var remove=node("button","oa-danger","Delete");remove.type="button";remove.addEventListener("click",async function(){
+ if(!window.confirm("Delete this record? This cannot be undone."))return;remove.disabled=true;
+ try{await api("data/"+encodeURIComponent(table.name)+"/"+encodeURIComponent(record.id),"DELETE");await loadManagement();}
+ catch(error){status(error.message,true);remove.disabled=false;}});
+ var actions=node("div","oa-record-actions");actions.append(edit,remove);card.append(details,actions);list.appendChild(card);});
+ section.appendChild(list);root.appendChild(section);
+}
 async function loadSession() {
     try {
         var result = await api("me", "GET");
@@ -568,6 +625,7 @@ async function loadSession() {
             byId("oa-admin-id").textContent = result.owner.adminId || "—";
             byId("oa-email").textContent = result.owner.email || "—";
             show("oa-dashboard");
+            await loadManagement();
         }
     } catch (error) {
         show("oa-login");
@@ -601,6 +659,7 @@ bindForm("oa-password-form", async function (form) {
     status("Permanent password saved successfully.", false);
 });
 byId("oa-show-recovery").addEventListener("click", function () { show("oa-recovery"); });
+byId("oa-refresh-data").addEventListener("click", loadManagement);
 byId("oa-back-login").addEventListener("click", function () { show("oa-login"); });
 bindForm("oa-send-otp-form", async function () {
     await api("recovery/send-otp", "POST", {});
@@ -623,6 +682,10 @@ byId("oa-logout").addEventListener("click", async function () {
 });
 loadSession();
 })();`;
+
+    fileTree["owner-admin.css"] += "\n.oa-management{margin-top:24px;border-top:1px solid #e8edf5;padding-top:22px}.oa-management-head,.oa-data-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.oa-management h3{margin:0;font-size:18px}.oa-data-card{border:1px solid #e4eaf3;border-radius:13px;padding:16px;margin-top:14px}.oa-data-head h4{margin:0;text-transform:capitalize}.oa-count{font-size:12px;color:#68758b}.oa-create-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px!important;align-items:end;margin-top:14px!important}.oa-create-form strong{grid-column:1/-1}.oa-data-label{font-size:12px;text-transform:capitalize}.oa-data-label input{margin-top:6px}.oa-record-list{display:grid;gap:8px;margin-top:14px}.oa-record{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid #edf0f5;padding:12px 0}.oa-record-field{font-size:12px;color:#526078;margin:3px 0;overflow-wrap:anywhere}.oa-danger{background:#fff0f0;color:#a12b2b;padding:8px 12px;font-size:12px}@media(max-width:560px){.oa-card{padding:20px}.oa-record{flex-direction:column}.oa-create-form{grid-template-columns:1fr}}";
+
+    fileTree["owner-admin.css"] += "\n.oa-record-actions{display:flex;gap:8px;flex-shrink:0}.oa-record-actions button{padding:8px 12px;font-size:12px}@media(max-width:560px){.oa-record-actions{width:100%}}";
 
     return fileTree;
 }
