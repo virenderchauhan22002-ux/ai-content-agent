@@ -592,11 +592,27 @@ async function renderTable(table,root){
  fields.forEach(function(field){var value=record[field.name];if(value!==undefined&&value!==null&&value!==""){var line=node("p","oa-record-field");
  line.appendChild(node("strong","",field.name.replace(/_/g," ")+": "));line.appendChild(document.createTextNode(typeof value==="object"?JSON.stringify(value):String(value)));details.appendChild(line);}});
  if(!details.childNodes.length)details.appendChild(node("p","oa-muted","Empty record"));
- var remove=node("button","oa-danger","Delete");remove.type="button";remove.addEventListener("click",async function(){
+ var edit=node("button","oa-secondary","Edit");edit.type="button";edit.addEventListener("click",async function(){
+ var updates={};
+ for(var j=0;j<fields.length;j++){var field=fields[j],current=record[field.name],next;
+  if(field.type==="boolean")next=window.confirm("Set "+field.name+" to "+(!current)+"?")?!current:current;
+  else {var answer=window.prompt("Update "+field.name,current===undefined||current===null?"":(typeof current==="object"?JSON.stringify(current):String(current)));
+   if(answer===null)return;
+   if(field.type==="number"){next=Number(answer);if(!Number.isFinite(next)){status("Enter a valid number.",true);return;}}
+   else if(field.type==="json"){try{next=JSON.parse(answer);}catch(error){status("Enter valid JSON for "+field.name+".",true);return;}}
+   else next=answer;
+  }
+  updates[field.name]=next;
+ }
+ edit.disabled=true;
+ try{await api("data/"+encodeURIComponent(table.name)+"/"+encodeURIComponent(record.id),"PUT",updates);await loadManagement();}
+ catch(error){status(error.message,true);edit.disabled=false;}
+});
+var remove=node("button","oa-danger","Delete");remove.type="button";remove.addEventListener("click",async function(){
  if(!window.confirm("Delete this record? This cannot be undone."))return;remove.disabled=true;
  try{await api("data/"+encodeURIComponent(table.name)+"/"+encodeURIComponent(record.id),"DELETE");await loadManagement();}
  catch(error){status(error.message,true);remove.disabled=false;}});
- card.append(details,remove);list.appendChild(card);});
+ var actions=node("div","oa-record-actions");actions.append(edit,remove);card.append(details,actions);list.appendChild(card);});
  section.appendChild(list);root.appendChild(section);
 }
 async function loadSession() {
@@ -668,6 +684,8 @@ loadSession();
 })();`;
 
     fileTree["owner-admin.css"] += "\n.oa-management{margin-top:24px;border-top:1px solid #e8edf5;padding-top:22px}.oa-management-head,.oa-data-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.oa-management h3{margin:0;font-size:18px}.oa-data-card{border:1px solid #e4eaf3;border-radius:13px;padding:16px;margin-top:14px}.oa-data-head h4{margin:0;text-transform:capitalize}.oa-count{font-size:12px;color:#68758b}.oa-create-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px!important;align-items:end;margin-top:14px!important}.oa-create-form strong{grid-column:1/-1}.oa-data-label{font-size:12px;text-transform:capitalize}.oa-data-label input{margin-top:6px}.oa-record-list{display:grid;gap:8px;margin-top:14px}.oa-record{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-top:1px solid #edf0f5;padding:12px 0}.oa-record-field{font-size:12px;color:#526078;margin:3px 0;overflow-wrap:anywhere}.oa-danger{background:#fff0f0;color:#a12b2b;padding:8px 12px;font-size:12px}@media(max-width:560px){.oa-card{padding:20px}.oa-record{flex-direction:column}.oa-create-form{grid-template-columns:1fr}}";
+
+    fileTree["owner-admin.css"] += "\n.oa-record-actions{display:flex;gap:8px;flex-shrink:0}.oa-record-actions button{padding:8px 12px;font-size:12px}@media(max-width:560px){.oa-record-actions{width:100%}}";
 
     return fileTree;
 }
