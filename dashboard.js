@@ -14,7 +14,11 @@ import {
     onAuthStateChanged,
     updateProfile,
     sendPasswordResetEmail,
-    deleteUser
+    deleteUser,
+    EmailAuthProvider,
+    GoogleAuthProvider,
+    reauthenticateWithCredential,
+    reauthenticateWithPopup
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 import {
@@ -3280,6 +3284,54 @@ function sendSupport() {
 
 
 // ============================================================
+// REAUTHENTICATE BEFORE DESTRUCTIVE ACCOUNT DELETION
+// ============================================================
+
+async function reauthenticateBeforeAccountDeletion(user) {
+
+    const providers = (user.providerData || []).map(
+        provider => provider.providerId
+    );
+
+    if (providers.includes("password")) {
+
+        const password = prompt(
+            "For security, enter your current account password to confirm deletion:"
+        );
+
+        if (password === null) {
+            throw new Error("Account deletion cancelled.");
+        }
+
+        if (!password) {
+            throw new Error("A password is required to verify your identity.");
+        }
+
+        const credential = EmailAuthProvider.credential(
+            user.email || "",
+            password
+        );
+
+        await reauthenticateWithCredential(user, credential);
+        return;
+    }
+
+    if (providers.includes("google.com")) {
+        await reauthenticateWithPopup(
+            user,
+            new GoogleAuthProvider()
+        );
+        return;
+    }
+
+    throw new Error(
+        "Your sign-in provider requires a fresh sign-in before account deletion. Please sign out, sign in again, and retry."
+    );
+
+}
+
+
+// ============================================================
 // DELETE SUBCOLLECTION
 // ============================================================
 
@@ -3394,6 +3446,17 @@ async function deleteAccount() {
 
 
     try {
+
+        // Verify the user BEFORE deleting any Firestore data. Firebase may
+        // reject deleteUser() when the session is old; doing this first avoids
+        // leaving a partially erased account after that rejection.
+        await reauthenticateBeforeAccountDeletion(user);
+
+        if (!auth.currentUser || auth.currentUser.uid !== user.uid) {
+            throw new Error(
+                "The signed-in account changed. Please retry account deletion."
+            );
+        }
 
         await deleteSubcollection(
             "contentHistory"
