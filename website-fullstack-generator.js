@@ -268,8 +268,9 @@ function validateFullStackFileTree(fileTree, plan) {
         return "Customer dashboard must implement Firebase authentication, site-session creation and the customer-scoped data API.";
     }
     if (!/\/api\/auth\/me/.test(ownerDashboardScript) ||
-        !/isSiteOwner/.test(ownerDashboardScript)) {
-        return "Owner dashboard must verify the authenticated site-owner session before rendering private management features.";
+        !/isSiteOwner/.test(ownerDashboardScript) ||
+        !/\/api\/data\//.test(ownerDashboardScript)) {
+        return "Owner dashboard must verify the authenticated site-owner session and use the protected website data API for management features.";
     }
 
     let total = 0;
