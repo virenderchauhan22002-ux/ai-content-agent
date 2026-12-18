@@ -18,7 +18,10 @@ const RESERVED_GENERATED_PATHS = new Set([
     "backend/platform-auth.js",
     "backend/platform-auth.mjs",
     "backend/platform-auth.json",
-    "backend/platform-schema.sql"
+    "backend/platform-schema.sql",
+    "login.html",
+    "login.css",
+    "login.js"
 ]);
 
 function isSafeGeneratedPath(filePath) {
@@ -63,6 +66,7 @@ function buildFullStackPrompt(input) {
         "DATA ISOLATION: never accept owner IDs, roles, permissions or tenant identity from browser input. Use only the platform-provided restricted record operations. Never access the database directly.",
         "Never accept owner IDs from users, browser requests or application payloads. The platform derives ownership exclusively from the authenticated session.",
         "ADMIN: do not create public admin bootstrap routes or self-assigned privileged roles. Platform owns privileged account provisioning and role checks.",
+        "CUSTOMER LOGIN: The platform injects login.html, login.css and login.js. Do not generate or replace these reserved files. Public navigation must link to /login.html for sign-in and registration. The platform login page supports email/password sign-in, account registration and password reset using Firebase Authentication, then creates a site session through POST /api/auth/firebase before redirecting to /dashboard.html.",
         "CUSTOMER DASHBOARD: ALWAYS generate dashboard.html, dashboard.css and dashboard.js as a complete responsive signed-in customer dashboard, even when the approved plan does not explicitly mention accounts. Tailor its modules, labels and data to the actual business and approved plan (for example orders, bookings, courses, appointments, enquiries or saved items). Include profile, account overview, useful activity/history and clear empty/loading/error states. Add a visible Account / My Dashboard entry point in the public site's navigation.",
         "CUSTOMER DASHBOARD SECURITY: require Firebase sign-in and the site session before showing private information. Customer dashboard may only access the current user's records through /api/data/{table}; never expose another customer's records or any owner-only controls. Do not use localStorage as an authentication or authorization mechanism.",
         "REQUIRED OWNER ADMIN PANEL: ALWAYS generate admin.html, admin.css and admin.js as a separate responsive owner management dashboard, regardless of whether adminPanel is empty. Tailor management modules to the approved business plan and provide sensible baseline management for customer records and website enquiries. Add an owner-only Admin entry point in the public site, clearly separated from customer navigation.",
@@ -251,12 +255,21 @@ function validateFullStackFileTree(fileTree, plan) {
         "backend/data-model.json"
     ];
 
-    requiredFiles.push("dashboard.html", "dashboard.css", "dashboard.js", "admin.html", "admin.css", "admin.js");
+    requiredFiles.push("login.html", "login.css", "login.js", "dashboard.html", "dashboard.css", "dashboard.js", "admin.html", "admin.css", "admin.js");
 
     for (const required of requiredFiles) {
         if (typeof fileTree[required] !== "string") {
             return "Generated project is missing required file: " + required;
         }
+    }
+
+    const customerLoginScript = fileTree["login.js"];
+    if (!/signInWithEmailAndPassword/.test(customerLoginScript) ||
+        !/createUserWithEmailAndPassword/.test(customerLoginScript) ||
+        !/sendPasswordResetEmail/.test(customerLoginScript) ||
+        !/getIdToken/.test(customerLoginScript) ||
+        !/\/api\/auth\/firebase/.test(customerLoginScript)) {
+        return "Customer login must support Firebase sign-in, registration, password reset and site-session creation.";
     }
 
     const customerDashboardScript = fileTree["dashboard.js"];
