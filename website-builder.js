@@ -386,6 +386,187 @@ function getLegacyFilesFromTree(fileTree) {
         js: fileTree["script.js"] || ""
     };
 }
+function configureCustomerLogin(fileTree) {
+    if (!fileTree || typeof fileTree !== "object" || Array.isArray(fileTree)) {
+        throw new Error("Customer login file configuration is invalid.");
+    }
+    const reserved = ["login.html", "login.css", "login.js"];
+    for (const file of reserved) {
+        if (Object.prototype.hasOwnProperty.call(fileTree, file)) {
+            throw new Error("Generated website uses a reserved customer login filename: " + file);
+        }
+    }
+    if (typeof fileTree["index.html"] !== "string") {
+        throw new Error("Generated website homepage is missing.");
+    }
+
+    fileTree["login.html"] = String.raw\`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Customer Account</title>
+<link rel="stylesheet" href="/login.css">
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.4.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+<main class="auth-shell">
+<a class="back-link" href="/">← Back to website</a>
+<section class="auth-card">
+<div class="brand-mark" aria-hidden="true">✦</div>
+<p class="eyebrow">CUSTOMER ACCOUNT</p>
+<h1 id="form-title">Welcome back</h1>
+<p class="intro" id="form-intro">Sign in to continue to your account.</p>
+<div class="mode-tabs" role="tablist" aria-label="Account action">
+<button type="button" class="mode-tab active" id="signin-tab">Sign in</button>
+<button type="button" class="mode-tab" id="signup-tab">Create account</button>
+</div>
+<form id="auth-form">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<div id="name-field" hidden>
+<label for="display-name">Full name</label>
+<input id="display-name" name="display-name" type="text" autocomplete="name">
+</div>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+<button class="primary-button" id="submit-button" type="submit">Sign in</button>
+</form>
+<button type="button" class="text-button" id="forgot-button">Forgot password?</button>
+<p class="status" id="auth-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<script src="/login.js"></script>
+</body>
+</html>\`;
+
+    fileTree["login.css"] = String.raw\`*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:radial-gradient(circle at 15% 10%,#e7edff 0,transparent 35%),linear-gradient(135deg,#f8faff,#eef2f8);display:grid;place-items:center;padding:24px}.auth-shell{width:min(100%,460px)}.back-link{display:inline-block;margin:0 0 18px;color:#475569;text-decoration:none;font-size:14px}.auth-card{background:#fff;border:1px solid #e6eaf1;border-radius:24px;padding:34px;box-shadow:0 24px 70px #1e293b14}.brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#eef2ff;color:#4f46e5;font-size:24px}.eyebrow{margin:22px 0 8px;color:#6366f1;font-size:11px;font-weight:800;letter-spacing:.14em}h1{margin:0;font-size:30px;letter-spacing:-.04em}.intro{margin:9px 0 22px;color:#64748b;line-height:1.5}.mode-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#f1f5f9;margin-bottom:22px}.mode-tab{border:0;background:transparent;padding:11px;border-radius:9px;color:#64748b;font:inherit;font-weight:650;cursor:pointer}.mode-tab.active{background:#fff;color:#1e293b;box-shadow:0 1px 4px #0f172a14}form{display:grid;gap:9px}label{font-size:13px;font-weight:650;color:#334155;margin-top:8px}input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;outline:none}input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f11a}.primary-button{margin-top:12px;border:0;border-radius:11px;padding:14px;background:#4f46e5;color:#fff;font:inherit;font-weight:700;cursor:pointer}.primary-button:disabled{opacity:.65;cursor:wait}.text-button{display:block;margin:16px auto 0;border:0;background:none;color:#4f46e5;font:inherit;font-size:13px;cursor:pointer}.status{min-height:22px;margin:14px 0 0;text-align:center;color:#475569;font-size:13px;line-height:1.5}.status.error{color:#b91c1c}.status.success{color:#047857}@media(max-width:480px){body{padding:16px}.auth-card{padding:26px 22px}}\`;
+
+    fileTree["login.js"] = String.raw\`(() => {
+"use strict";
+const firebaseConfig = {
+ apiKey: "AIzaSyAF9-LEij0O7caT5I74f2UtfGDdc78JGqQ",
+ authDomain: "ai-content-agent-a9820.firebaseapp.com",
+ projectId: "ai-content-agent-a9820",
+ storageBucket: "ai-content-agent-a9820.firebasestorage.app",
+ messagingSenderId: "833284009437",
+ appId: "1:833284009437:web:91859542fb1f87ccdb9a34"
+};
+const $ = id => document.getElementById(id);
+const form = $("auth-form"), email = $("email"), password = $("password");
+const nameField = $("name-field"), displayName = $("display-name");
+const status = $("auth-status"), submit = $("submit-button");
+let mode = "signin";
+function showStatus(message, type) {
+ status.textContent = message || "";
+ status.className = "status" + (type ? " " + type : "");
+}
+function setMode(next) {
+ mode = next;
+ const signup = mode === "signup";
+ $("signin-tab").classList.toggle("active", !signup);
+ $("signup-tab").classList.toggle("active", signup);
+ $("form-title").textContent = signup ? "Create your account" : "Welcome back";
+ $("form-intro").textContent = signup ? "Register to access your customer account." : "Sign in to continue to your account.";
+ $("submit-button").textContent = signup ? "Create account" : "Sign in";
+ $("forgot-button").hidden = signup;
+ nameField.hidden = !signup;
+ displayName.required = signup;
+ password.autocomplete = signup ? "new-password" : "current-password";
+ showStatus("");
+}
+async function createSiteSession(user) {
+ const idToken = await user.getIdToken(true);
+ const response = await fetch("/api/auth/firebase", {
+  method: "POST",
+  credentials: "same-origin",
+  headers: {"Content-Type":"application/json"},
+  body: JSON.stringify({idToken})
+ });
+ const result = await response.json().catch(() => ({}));
+ if (!response.ok || !result.success) {
+  const errors = {
+   ACCOUNT_EMAIL_CONFLICT: "This email is already linked to another account. Contact the website owner.",
+   AUTH_PROVIDER_UNAVAILABLE: "Sign-in is temporarily unavailable. Please try again.",
+   INVALID_ID_TOKEN: "Your sign-in expired. Please sign in again."
+  };
+  throw new Error(errors[result.error] || "Could not create a secure website session. Please try again.");
+ }
+ window.location.replace("/dashboard.html");
+}
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+auth.onAuthStateChanged(user => {
+ if (user) {
+  createSiteSession(user).catch(error => showStatus(error.message, "error"));
+ }
+});
+$("signin-tab").addEventListener("click", () => setMode("signin"));
+$("signup-tab").addEventListener("click", () => setMode("signup"));
+form.addEventListener("submit", async event => {
+ event.preventDefault();
+ if (!form.reportValidity()) return;
+ submit.disabled = true;
+ showStatus(mode === "signup" ? "Creating your account…" : "Signing you in…");
+ try {
+  let credential;
+  if (mode === "signup") {
+   credential = await auth.createUserWithEmailAndPassword(email.value.trim(), password.value);
+   if (displayName.value.trim()) await credential.user.updateProfile({displayName: displayName.value.trim()});
+  } else {
+   credential = await auth.signInWithEmailAndPassword(email.value.trim(), password.value);
+  }
+  await createSiteSession(credential.user);
+ } catch (error) {
+  const messages = {
+   "auth/email-already-in-use": "An account already exists with this email. Please sign in.",
+   "auth/invalid-email": "Enter a valid email address.",
+   "auth/weak-password": "Use a password with at least 6 characters.",
+   "auth/user-not-found": "No account was found for this email.",
+   "auth/wrong-password": "The email or password is incorrect.",
+   "auth/invalid-credential": "The email or password is incorrect.",
+   "auth/too-many-requests": "Too many attempts. Please wait and try again."
+  };
+  showStatus(messages[error.code] || error.message || "Sign-in failed. Please try again.", "error");
+  submit.disabled = false;
+ }
+});
+$("forgot-button").addEventListener("click", async () => {
+ const address = email.value.trim();
+ if (!address) { showStatus("Enter your email address first.", "error"); email.focus(); return; }
+ try {
+  await auth.sendPasswordResetEmail(address);
+  showStatus("Password reset instructions have been sent if an account exists for this email.", "success");
+ } catch (error) {
+  showStatus(error.code === "auth/invalid-email" ? "Enter a valid email address." : "Could not send the reset email. Please try again.", "error");
+ }
+});
+setMode("signin");
+})();\`;
+
+    const homepage = fileTree["index.html"];
+    const loginLink = '<a class="aica-dashboard-entry" href="/login.html">Customer Login</a>';
+    if (!/href=["']\/login\.html["']/.test(homepage)) {
+        const navEnd = homepage.toLowerCase().lastIndexOf("</nav>");
+        const bodyEnd = homepage.toLowerCase().lastIndexOf("</body>");
+        if (navEnd >= 0) {
+            fileTree["index.html"] = homepage.slice(0, navEnd) + loginLink + homepage.slice(navEnd);
+        } else {
+            const nav = '<nav class="aica-dashboard-entries" aria-label="Customer account">' + loginLink + '</nav>';
+            fileTree["index.html"] = bodyEnd >= 0
+                ? homepage.slice(0, bodyEnd) + nav + homepage.slice(bodyEnd)
+                : homepage + nav;
+        }
+        fileTree["style.css"] += String.raw\`
+.aica-dashboard-entry{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font:inherit}
+.aica-dashboard-entries{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem;padding:1rem}
+\`;
+    }
+    return fileTree;
+}
+
 function configureWebsiteOwnerAdmin(fileTree) {
     if (!fileTree || typeof fileTree !== "object" || Array.isArray(fileTree)) {
         throw new Error("Owner Admin file configuration is invalid.");
@@ -1760,6 +1941,7 @@ router.post("/generate-fullstack", async (req, res) => {
             { ...generated.fileTree },
             projectId
         );
+        configureCustomerLogin(fileTree);
         configureWebsiteOwnerAdmin(fileTree);
         const treeError = validateFileTree(fileTree) || validateFullStackFileTree(fileTree, approvedPlan);
         if (treeError) {
@@ -2440,6 +2622,7 @@ router.post("/plans/:planId/generate", async (req, res) => {
 
         if (generationMode === "fullstack") {
             configureManagedWebsiteForms(fileTree, reservedProjectId);
+            configureCustomerLogin(fileTree);
             configureWebsiteOwnerAdmin(fileTree);
             files = getLegacyFilesFromTree(fileTree);
 
