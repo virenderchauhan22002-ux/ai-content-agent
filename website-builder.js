@@ -498,11 +498,6 @@ async function createSiteSession(user) {
 }
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-auth.onAuthStateChanged(user => {
- if (user) {
-  createSiteSession(user).catch(error => showStatus(error.message, "error"));
- }
-});
 $("signin-tab").addEventListener("click", () => setMode("signin"));
 $("signup-tab").addEventListener("click", () => setMode("signup"));
 form.addEventListener("submit", async event => {
@@ -587,7 +582,7 @@ function configureWebsiteOwnerAdmin(fileTree) {
 
     let homepage = fileTree["index.html"];
     const missingDashboardLinks = [
-        ['dashboard.html', 'My Account'],
+        ['login.html', 'My Account'],
         ['admin.html', 'Owner Admin']
     ].filter(([href]) =>
         !homepage.includes('href="/' + href + '"') &&
