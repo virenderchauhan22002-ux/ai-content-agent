@@ -2902,6 +2902,9 @@ async function loadProfile() {
         currentUser.displayName || "";
 
 
+    // Default to least privilege before reading this user's plan.
+    userPlan = { isPaid: false, planType: "free" };
+
     try {
 
         const userRef =
@@ -3494,6 +3497,9 @@ async function startDashboard() {
                 currentUser =
                     user || null;
 
+
+                // Prevent plan state leaking across sign-in/sign-out transitions.
+                userPlan = { isPaid: false, planType: "free" };
 
                 if (
                     currentUser
