@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Website Project Dashboard | AI Content Agent</title>
+  <link rel="stylesheet" href="/website-builder/builder.css">
+  <link rel="stylesheet" href="/website-builder/project-dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/website-builder/builder.html">AI CONTENT AGENT <span>/ MY WEBSITES</span></a>
+    <div class="top-actions"><span id="userEmail">Checking session...</span><a class="button secondary" href="/website-builder/builder.html">All Websites</a></div>
+  </header>
+  <main class="layout project-dashboard">
+    <div class="dashboard-heading">
+      <div><p class="eyebrow">WEBSITE PROJECT DASHBOARD</p><h1 id="projectName">Loading website...</h1><p id="projectDescription" class="muted">Loading project details.</p></div>
+      <span id="projectStatus" class="project-status">Loading</span>
+    </div>
+    <div id="dashboardMessage" class="status" role="status" aria-live="polite"></div>
+
+    <section class="panel owner-admin-panel" aria-labelledby="ownerAdminHeading">
+      <div class="owner-admin-heading">
+        <div>
+          <p class="eyebrow">ACCESS MANAGEMENT</p>
+          <h2 id="ownerAdminHeading">Owner Admin</h2>
+          <p class="muted">Invite a trusted administrator to manage this website separately.</p>
+        </div>
+        <span id="ownerAdminStatus" class="project-status">Checking status</span>
+      </div>
+
+      <p><a id="manageOwnerAdminBtn" href="/owner-admin/activate.html">Activate, reset or disable access</a></p>
+      <div id="ownerAdminInactive">
+        <form id="ownerAdminInviteForm">
+          <label for="ownerAdminEmail">Owner Admin email</label>
+          <input id="ownerAdminEmail" type="email" maxlength="254" autocomplete="email" placeholder="admin@example.com" required>
+          <div class="form-actions">
+            <button class="button primary" type="submit" id="ownerAdminInviteBtn">Send Invitation</button>
+          </div>
+        </form>
+        <p class="muted owner-admin-help">A temporary password will be sent by email. The administrator must change it after the first login.</p>
+      </div>
+
+      <div id="ownerAdminActive" hidden>
+        <p>Administrator account: <strong id="ownerAdminAccountEmail"></strong></p>
+        <a class="button primary" id="openOwnerAdminBtn" href="#">Open Owner Admin</a>
+      </div>
+    </section>
+
+    <section class="project-action-grid" aria-label="Website management actions">
+      <button class="project-action" id="editBtn"><strong>Edit Website</strong><span>Edit source files and apply changes.</span></button>
+      <button class="project-action" id="aiEditBtn"><strong>AI Edit</strong><span>Describe changes and regenerate the required files.</span></button>
+      <button class="project-action" id="previewBtn"><strong>Live Preview</strong><span>Open the saved project in the preview workspace.</span></button>
+      <button class="project-action" id="assetsBtn"><strong>Manage Assets</strong><span>Upload or remove images, graphics and fonts.</span></button>
+      <button class="project-action" id="exportBtn"><strong>Download ZIP</strong><span>Export the saved website project.</span></button>
+      <button class="project-action" id="settingsBtn"><strong>Website Settings</strong><span>Update project name and description.</span></button>
+    </section>
+    <section class="dashboard-details panel">
+      <div><h2>Project details</h2><p><span class="detail-label">Files saved</span><strong id="fileCount">â€”</strong></p><p><span class="detail-label">Last updated</span><strong id="updatedAt">â€”</strong></p></div>
+      <div class="publish-notice" id="publishingPanel"><h3>Public Website</h3><p id="publishDescription">Publish the saved static website to Cloudflare Pages. Publishing uses the latest saved files and assets.</p><p class="publish-url-row"><span class="detail-label">Public URL</span><a id="publicWebsiteUrl" href="#" target="_blank" rel="noopener" hidden></a><span id="publicWebsiteEmpty">Not published yet</span></p><div class="publish-controls"><span id="publishStatus" class="project-status">Not published</span><button class="button primary" id="publishBtn" type="button">Publish Website</button><a class="button secondary" id="openWebsiteBtn" href="#" target="_blank" rel="noopener" hidden>Open Website</a></div><p class="muted publish-footnote">Current publisher supports static websites. Backend/full-stack hosting is not included in this publishing step.</p></div>
+    </section>
+    <form id="settingsForm" class="panel settings-panel" hidden>
+      <h2>Website Settings</h2>
+      <label for="settingsName">Website name</label><input id="settingsName" maxlength="80" required>
+      <label for="settingsDescription">Description</label><textarea id="settingsDescription" rows="3" maxlength="500"></textarea>
+      <div class="form-actions"><button class="button primary" type="submit" id="saveSettingsBtn">Save Settings</button><button class="button secondary" type="button" id="cancelSettingsBtn">Cancel</button></div>
+    </form>
+  </main>
+  <script type="module" src="/website-builder/project-dashboard.js?v=6"></script>
+</body>
+</html>

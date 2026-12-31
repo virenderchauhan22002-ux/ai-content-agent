@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Website Builder | AI Content Agent</title>
+    <link rel="stylesheet" href="/website-builder/builder.css?v=4">
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+        <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.800M4 4v5h5M12 8v5l3 2"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-files" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.500V8h4.500z" fill-rule="evenodd"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 3h11.500L21 7.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 2v4h8V5zm5 7a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400z"/></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v5h16v-5"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4 15v5h16v-5"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.200" stroke-width="3.800"/><path stroke-width="3.800" stroke-linecap="butt" d="M12 2v3.500M12 18.500V22M2 12h3.500M18.500 12H22M4.900 4.900l2.500 2.500M16.600 16.600l2.500 2.500M19.100 4.900l-2.500 2.500M7.400 16.600l-2.500 2.500"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.500V8h4.500z"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 6a2 2 0 0 1 2-2h5l2.500 2.500H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 17.200V21h3.800L18 9.800 14.200 6zM15.300 4.900l3.800 3.800 1.600-1.600a1.500 1.500 0 0 0 0-2.100l-1.700-1.700a1.500 1.500 0 0 0-2.100 0z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+        <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" stroke-width="2.400"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 4c.9 5.2 2.800 7.100 8 8-5.200.9-7.100 2.800-8 8-.9-5.200-2.800-7.100-8-8 5.200-.9 7.100-2.800 8-8zM18.500 1c.4 2.500 1.500 3.600 4 4-2.500.4-3.600 1.500-4 4-.4-2.500-1.500-3.600-4-4 2.500-.4 3.600-1.500 4-4z"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22 2 2 10.500l7.500 2.800L18 6.500l-6.500 8.200L15 22z"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></symbol>
+        <symbol id="i-split" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v16"/></symbol>
+        <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.500" cy="8.500" r="1.500"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.8.4-1 .9-1 1.700M12 17h.01"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    </svg>
+
+    <header class="topbar">
+        <a class="brand list-only" href="/">AI CONTENT AGENT <span>/ WEBSITE BUILDER</span></a>
+        <div class="ws-brand ws-only">
+            <a class="ws-logo" href="/"><strong>AICA</strong><small>AI Content Agent</small></a>
+            <span class="ws-globe"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <svg class="ws-cube" viewBox="0 0 44 48" aria-hidden="true">
+                <path d="M22 1 43 12.500 22 24 1 12.500z" fill="#9d8bff"/>
+                <path d="M1 12.500 22 24v23L1 35.500z" fill="#6a4df4"/>
+                <path d="M43 12.500 22 24v23l21-11.500z" fill="#4327d6"/>
+                <path d="M22 14 32 19.500 22 25 12 19.500z" fill="#d9d2ff"/>
+                <path d="M12 19.500 22 25v11l-10-5.500z" fill="#a898ff"/>
+                <path d="M32 19.500 22 25v11l10-5.500z" fill="#7b63f7"/>
+            </svg>
+            <div class="ws-title"><strong>Website Builder</strong><small>Edit your website files and see live preview</small></div>
+        </div>
+        <div class="top-actions">
+            <div class="ws-actions ws-only">
+                <button id="versionBtn" class="tool-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span>Version History</span></button>
+                <button id="saveBtn" class="tool-btn" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span class="label">Save Project</span></button>
+                <label class="tool-btn accent"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span>Import ZIP</span><input id="zipUploadInput" type="file" accept=".zip,application/zip" class="sr-only"></label>
+                <button id="exportZipBtn" class="tool-btn" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span class="label">Export ZIP</span></button>
+                <button id="settingsBtn" class="tool-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></button>
+                <button id="publishWebsiteBtn" class="tool-btn accent" type="button"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span>Publish Website</span></button>
+            </div>
+            <button id="ownerAdminBtn" class="button secondary" type="button" title="Open Owner Admin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></svg> Owner Admin</button>
+            <div class="user-menu">
+                <button id="userMenuBtn" class="avatar-btn ws-only" type="button" aria-label="Account menu" aria-expanded="false"><span id="avatar" class="avatar">A</span><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+                <div class="user-panel">
+                    <span id="userEmail">Checking session...</span>
+                    <button id="backBtn" class="button secondary" type="button">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section id="builderIntro" class="intro">
+            <div>
+                <p class="eyebrow">WEBSITE WORKSPACE</p>
+                <h1>Build your next website.</h1>
+                <p class="muted">Describe what you need. Generate, edit, preview and save a real website.</p>
+            </div>
+            <button id="newProjectBtn" class="button primary" type="button">+ New Website</button>
+        </section>
+
+        <section id="createPanel" class="panel" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Create a website project</h2>
+                    <p class="muted">Give your project a name. Add the full website brief in the workspace.</p>
+                </div>
+                <button id="closeCreateBtn" class="icon-button" type="button" aria-label="Close">&times;</button>
+            </div>
+            <form id="createForm">
+                <label for="projectName">Project name</label>
+                <input id="projectName" maxlength="80" required placeholder="e.g. My Business Website">
+                <label for="projectDescription">Short description (optional)</label>
+                <textarea id="projectDescription" maxlength="500" rows="3" placeholder="What is this website for?"></textarea>
+                <div class="form-actions">
+                    <button class="button primary" type="submit" id="createSubmit">Create Project</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="projectsHeading" class="section-heading">
+            <div>
+                <h2>My Projects</h2>
+                <p class="muted">Select a website card to open it in the builder.</p>
+            </div>
+            <button id="refreshBtn" class="button secondary" type="button">Refresh</button>
+        </section>
+
+        <div id="status" class="status" role="status" aria-live="polite">Loading your projects...</div>
+        <section id="projectsGrid" class="projects-grid"></section>
+
+        <section id="editorPanel" class="editor-panel" data-view="code" hidden>
+            <div class="ws-grid">
+                <div class="ws-left">
+                    <aside class="card file-explorer">
+                        <div class="file-explorer-heading">
+                            <strong><svg class="ico" aria-hidden="true"><use href="#i-files"/></svg>Files</strong>
+                            <button type="button" id="addFileBtn" class="bare-btn" title="Create file" aria-label="Create file"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                        </div>
+                        <div class="file-explorer-toolbar">
+                            <button type="button" id="newFileBtn" title="Create file" aria-label="Create file"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></button>
+                            <button type="button" id="newFolderBtn" title="Create folder" aria-label="Create folder"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></button>
+                            <button type="button" id="renameFileBtn" title="Rename selected item" aria-label="Rename selected item"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></button>
+                            <button type="button" id="duplicateFileBtn" title="Duplicate selected file" aria-label="Duplicate selected file"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg></button>
+                            <button type="button" id="moveFileBtn" title="Move selected item" aria-label="Move selected item"><svg class="ico" aria-hidden="true"><use href="#i-move"/></svg></button>
+                            <button type="button" id="deleteFileBtn" title="Delete selected item" aria-label="Delete selected item"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg></button>
+                        </div>
+                        <div id="fileTree" class="file-tree">
+                            <p class="file-tree-empty">Open or generate a project to view files.</p>
+                        </div>
+                        <div id="fileCountLabel" class="file-count">Total Files: 0</div>
+                    </aside>
+
+                    <section class="card ai-edit">
+                        <button type="button" id="aiEditToggle" class="card-toggle" aria-expanded="true" aria-controls="aiEditBody"><svg class="ico accent-ico" aria-hidden="true"><use href="#i-spark"/></svg><span>AI Edit Prompt</span><svg class="ico chev" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                        <div id="aiEditBody">
+                            <textarea id="editPrompt" rows="3" maxlength="12000" aria-label="AI edit instructions" placeholder="Tell me what changes you want... (e.g. Add a dark mode, update colors, or fix the layout)"></textarea>
+                            <button type="button" id="applyEditBtn" class="grad-btn block"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg><span class="label">Apply Changes</span></button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tabbar">
+                    <div id="editorTabs" class="editor-tabs"></div>
+                    <button type="button" id="addTabBtn" class="tab-add" title="Create file" aria-label="Create file"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+
+                <div class="view-controls">
+                    <button type="button" id="codeViewBtn" class="tool-btn" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></button>
+                    <button type="button" id="splitViewBtn" class="tool-btn" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-split"/></svg><span>Split</span></button>
+                    <button type="button" id="fullScreenBtn" class="tool-btn" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-full"/></svg><span class="label">Full Screen</span></button>
+                    <button type="button" id="minimizeBtn" class="tool-btn" aria-pressed="false" title="Hide or show the AI panels"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg><span class="label">Minimize</span></button>
+                    <button type="button" id="closeEditorBtn" class="tool-btn"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span>Back</span></button>
+                </div>
+
+                <section class="code-panel">
+                    <select id="fileSelect" aria-label="Select website file" disabled>
+                        <option value="">No files yet</option>
+                    </select>
+                    <div class="code-shell">
+                        <div class="gutter" aria-hidden="true"><div id="lineNumbers">1</div></div>
+                        <div class="code-area">
+                            <div id="lineMirror" aria-hidden="true"></div>
+                            <pre id="highlight" aria-hidden="true"></pre>
+                            <textarea id="fileEditor" class="code-editor" wrap="soft" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Selected file source" placeholder="Generated website source will appear here..." disabled></textarea>
+                        </div>
+                    </div>
+                    <div class="editor-status">
+                        <span id="cursorPos">Ln 1, Col 1</span>
+                        <span id="indentInfo">Spaces: 4</span>
+                        <span>UTF-8</span>
+                        <span id="languageInfo">Text</span>
+                        <span id="savedState" class="saved-state">Saved</span>
+                    </div>
+                </section>
+
+                <section class="card preview-panel">
+                    <div class="preview-bar">
+                        <h3><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>Live Preview</h3>
+                        <div>
+                            <button id="websiteAdminBtn" class="bare-btn" type="button">Activate Website Admin</button>
+                            <button id="openPreviewBtn" class="bare-btn" type="button" disabled>Open in New Tab <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+                            <button id="refreshPreviewBtn" class="bare-btn" type="button" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg> Refresh</button>
+                        </div>
+                    </div>
+                    <iframe id="websitePreview" title="Generated website live preview" sandbox="allow-scripts allow-forms allow-modals allow-popups" referrerpolicy="no-referrer"></iframe>
+                </section>
+            </div>
+
+            <section id="assistant" class="card assistant">
+                <div class="assistant-intro">
+                    <h3><svg class="ico accent-ico" aria-hidden="true"><use href="#i-spark"/></svg>AI Assistant</h3>
+                    <p>Generate, edit and<br>improve your website<br>with AI</p>
+                    <img class="bot" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIsAAACCCAIAAAD5dKxgAABfyUlEQVR42n29aZAl2XUeds65NzPfVvvWe/d0T8+CwQyAwQAEBAIgSIIEJVEWKVmkJJoyLTFIS5ZoORimbNnSDwclORzhsB3+YdlyKKSwJZqiSVCUBHEDQIogiY3ADGYGg9l6unt6q+pa35aZ955z/OPem5mvBnJHYaJQ9eq9zLzbWb4FD48EQAEQARQgfA8ACgoK6efa/AIBVQHCKxFBAQhAQVURIPxtfG34Nr4XKGj7o/Bemj4YQDV+k34NABg+NrxXvDwML40XBs1FY/PBitB+cvgOMfxRfIm2Vxd+geEF6eXx15juMV4NpgtDQADE5jkAtPeR3jJ+H55gep7Nx4aHFe+judT2EwDbR2zTSHSuEBQRQRHC/7S5UVBNzzZeXRpTBUBU1c7bKGjneSss/Ki92c5v41UjAoYJkmYDajuJ2sFrZw00F4QLI5zGr/25xstHxTCWgKCqYZiaidHMjvgnGOZlZxKpAoZZsTB/tPng7o1q8zybC4szQtsPwuZmmikb/hHGwWtmHgJguJhwBeGXiEDdFyEogErnecTZFS43fml8LXYWVDOk6Z/EpYnto1FsJjHGn0O8KVRNn5veCdOUgO7Kxe4ndJYUtpcs2lkGi38V5mL319jM8TBlBZvx7rwmXM/CuzY3Fp8NwOkP7Wxd7R6U/o/tTsVwwYiYpk7YYnThthYesoKEMUy7UfPeaR5pHE7tLrl3PJBmh2gnF5xedZh2h7hccWE760x4QMS4qSjGUdV4G2HxNPseqMRbDm8tit3Fl9ZneKewqeDCWaAaV3Y6DTDtufGT0y1g91JlYQA7DxRBQVE7ewtajW+vaWW07yRhfSsAqCh2NvJma0eJxw90liAAgEi76YrEy0iLm5qZEsY33IZ2PztdD56eWPHCm90OAd7x/vEX0p493btKk7rdZNMeiNicDumoag/M8OAwvqo9L+IrRJHSX2vn3eMJGW4wbqvpoXb3M4rDhuk6UEGBQO3Cjtmeac29Ns+tuwyaG+numOGvO3FEs1GnAyBumIvxQNxREQgAEAibp4J4asS0c7KYtMQ17HmqAkrYPMHOgKLGkzXeS3MEaPMh6XSFbkiSbh470Y+Gx9uOcbulqaQAA5uTvvOHixMF2z0NF8/k7pGhAGABiZojVMPBCe3zQe0u4TjMKu2W23ngImEsFNPh0VlJGBcltg+VEInSOAmyqGcVBpYQc+jiMaCqQISIaC0RAhIQIFkkAmNQRURRREUUsRNcgQKipE2ZAOPWBM2mhZ1QTZvH1szRFA1ge7qLAmHawrCJYrqxRDc+VaA2QkMKf6QLT1AVmskVByDMCNs9EVC1e1gCoJ4adW0uKl5ZDIOaYys9U5EUpoYdoonDFAiBDACgeKg8uFrZq3MqYYSayArSSMczTZvDh1CayUcWDUGekzGY52AMEoGKsqgoIMUZoik6kU70h2mHRUynVJxh4cSLezw2B1WcX4opTI/RC6Z3SwlEGPrmKZ1eQacWYLjZ9szFdLkxUlDRdrOO15Wi9hAjgsaHjAjhZJU09QEBBCRFwkjt5NO4YrBJAIwBUBRBV6mroa7Fe/UsYSdBg0SQGSBCMkiESOEeEJFUVVVF4y4uoiIgXl0NldcZAgiYDPMcez0sepTnCgAsyqzNZWDMzJrprU3sq4CagrNTuVQ3EuluUdrEaYshoaYcKzzBhS134agMAWKct4BAaZG2sRmCXTwU2ierTQzzjrCqs9KwPefbXCSuXmzWIYAhVIW6gqrUqhJfxUVHVvMCswytRSJFAjJhlBFRmtgupWZhjgMCiqCKipAIslPv0TvxDsZzGR+DsToY0mBAvQHluTIre0XCZiNo7ykFmt0npykhjYeUKiggYYp1O4dS+/r2rGyyuc544DtibITOwjv9C2jOOsWHB7JwesLpwUZtc2zVtMw7GbW2m11a5GnYQMEYAEBXw3wu5VzYKQBYC0WBxoLJAFCMRUIgiuNL2ETIIYjATrKAKmlmKoqCiKpg+GIG57SutZyLCCBob0BLyzRaMtaIZxXRePQhtKdtc9DGj2rvIG1ucQOMe284FTuhGFJ3A+vudgszv82NoD242hCyXZHQrWKEEdI2VW9PnvhBqkpt8QR0sZAD0o112oAoPF8idDXMZzKbCTs1BrIMigKsBZshGiVSQEXEcPI3BZcmRFINI9f8o/jRYYGrisTdWBhVkRmFgRnqWsoZV6WKwmBk1tdptIyqyhyTz1M1lyZySCWCZhKHEWoLO2mLUFQAamPRhTWQwizEzqG+UNlqt6SY2DWbZjrU41Pf3+f4qnjLzckHC1lYJ61vTrWFddeMlIAoEKEozGY6PvGuVmOgyCEv0GaQZWAMGAOIigRIGoYEF/L5uHJiZNimaNhk1E0lUMKqElAlZhAGDgcVg6thNpHZVJBwdd1sbhtr1DMAUrfOkZZGTF4Q29JdehbpTI3TR9u1h3G43hEHpHdo09tTI6TtQ8NOwtI91hCttodFrKYgggogoYaU7x2np3ZCUqTOThsmN4Ihcg6OjngyZgDtFdgrwGaa5WDj8CAiIKWKUBORY1qW6TzrZCsAgNTZSNtUkhBEwcSwCQmAlVA9QJbT0pIpCppMZH+Xy5mcOW97ffQeFuNxaGoQnZHSb1uXgXY37FYesU1fm/QIuxH4v6+gkvKchaWaKhEKtt2Sm/RZmypCKlrHLLf5O2jrQp1qUiitkMGy1P2HPJtyZqE/wCyD8GUzsBYorBtCorhQuqmpIlBKcpvagXZ3oRTvpPNJO89HiNqMy4Td0IDJYLREWQaTY3/b+bMXsqUlcKyiQDEHTIsDUEAJOyFPmiiadqMmhOhs+KnIi9ips7e5PPz7/2ncuxdmQPefXWgYyEI2lGokKbmW5gpgMVrrTCSD06k+2PV1pf0CihyyDPJMsxyzDMkoGkACIgynC1E8EhY2FI3xuSrIwoW3qXlbwG3r+NqUXJDiEyWjokpKKpJnOFqh8bHcuuEuXMqWV9GzyLc9jkJKvljmxE5jQEU6cRGEjHixOhyyqHeUZhcy5c76xVQigrZcE056iju6LrYJNPaBFBZqvZCCO001qma6qwARTGd6966v5tLrQV5AVkCWaZajzYCMGgOUhgdRiQARkTD8EBGAgNKBRBS/QjeirV53t+omEe3U18LaCyccYIjg1VgwmdpMR0voa33rDX98DIYWsx1JLRBtmzgpVoU2R1x8INpN1Jtk9lR61C0Of9vEFWFxBNr9lE6VgiRdn0iqNccCRbwHTdND0tYdpj0ZKCu9e8fVlfT7mFvNM81zyPIYFxgDZJAMGoOISERIoWjQ7nII3RomAgIhEkJ8abcdBSCqoiBt0IIL9ZGQ6KZhJoMmA2PVZDBaAq755pt+NkMyoBDS8M5gtOXn9oFKqrCIfLtHLQvbSjeuCnvY4lanzRvgYiB4qqmCaQPU9pRfzKDDVqOhd5fC3Hgfne3HELLA/fu+nPtBHzILeYF5jpkFY4FIicLmFqdtKK8RtEXOcEymbITCAIURJAq9KT1VdVUFiRuAioKqSmr4pKWlBGGQNKzgLMMs06zQ0QpWU3f7pnc+lUFiLTCug26jMlZDtQlsdaFtok1xNcwYxeYpYaeXod3GZttCa4KeVGNTRI3fIgCo1XbzakvubXkt1vEXmjGnqgxIAEQPd934xA8GmOeQF5AXmIU5G3Y2o7GKQ0CIqbSU5lzTpSOQmE+Txg5vjF5CEVZVBUIOBKASXqzdtdzdzcPAEyrGiNwQIaqC9ga0rHpw4O7fwwsXiNqNSRcyB+j0BNrRQIVu2zAECrgY8DU1SWwPzjBmp1IiSVFcbGbBqRjTYveMWWyJdwPsWHRvFm8nikfCk7E83K1zq3mONoM8B2M0ZjxhmyI0KUZASkPeaUG0vRqNxdP4qNNaJQDBGHyHTowqkrRlRgkDKhE3EWp3MR0mRMTYbAMUAQUYDq1z/v4tNxrmq2skItgNSttSQ0qDmtg1HdGdeF00DlKTSnY7LvBtCgztOMZ1i5ji9e6jV7UxP47xy+ngEBdL880ibWp3hOBquHe3FtGiD9aotWoMGNQQUiECq0ot/YGlpi3R1qxaoAoCKIuICCgRkqEss3ETP91KBRYQARUQSc0EbK62s9AJVNQz1zV7JyKKSNYgKHiF1dW8ms3v3XSDYWELUlFamMPYhnAxX0lF18X6XjuW3fJAmyMupBPvyGqhOVtCYNn2tBUA0C52NqG76cE76rYKnbUtoVuP+/s8HfOgB2TAEloCTKFU2Na883VV9/rLqdmMbRyqEp4IswKoMaYo8vBZrDCeVGVVi+h8Xp6czGbTal5W4/FsNp3PZ3Nfu7KuqrpiZiK0xhZFkWVFURT9or+8MhotDZeXBqOlwdLKsJcXRQHew7zkqXNhaRurq+v57r36cN9un7Gpr9DZLLTpLMQsvtmLYjCrMbjXJi3Rbv1AO01QXEAJaKcfmZrcTe0TOzUJCwACit2Zg6jyDpDEIvAjDDghzJ3u7jlUNQiWkEjDzhbiqFA1yDKbZWahvKZts19FmNUYk+e5Z7h77+jt27v39w5u3bpz482bD/f3nPMH+/t7u3vTyWQ+n02m0/lsWpdzVgdQAdQAPoVMBUDR7/UH/aWV1Y2lpeXl5eXNjc1HHrl29erVy1cunT9/ZntnYzDqzWdcOlbA/sAORry361fXKO81Tf3OQbOA2gHsVlm6LVnq1neahLtTaGsWeKdrDZ1yEXZqst3iuw2vgi4OQmKRVN6BhGnDPgAAZcCTE55N/KAAJERSNAoIZOIRHSrWxtjMEJJCwl00wa2wqkp/0C9LfuEbb33hC1/7/Oe+8PzXv3Z/9/7JyYlKCcAAHM6eNPaAAJQJgSAoYIaQx8BTBXRe+3l1sr9/dDNdKwMMEIZnd84+fv36d3zkw3/sOz/x+OOPZ0VRTh2prK7ZBw+q8Um2kVPbCY9Hr0K3/N0Ed6eS3ASX6SIYUiWieYcGbIbdgxfbP0ABJW3BKnHkdh9w02iIsXV7gnWKmdqGiuFkJlJWvHGzPt6rRiMajnDQ17wHeQ5ZhjYjY9EQWoNERAaJmtJ33AtEBBT7/eLm7d1f+qXf+L//r1/42h99EWACYI3t5XkvK3qIYXGoooCoqIRoToFVGFK8nWotBISEBGiIMgACIlEFLwiOfVWWc1B65MqTP/TDP/aDP/jDZ86cc3NPBvd3q7zIrlzLbA6qiqbzLDsBcspf4smeInHt7D5NAIdI3U6uNtiyFhYQjy5t2x6pFoydJBd3H0iT+TbDs3j2tMWPTlEGCHXu8LVvTZV5NKTBiHqFFj3Ic7AZZhkZQ8ZgaEsbQ4hgDEpEP4GIqEJe5F/+8it/7+//T7/6K78IMM6LlbxYCulsSHJEOGIWwmW1IbVAWDSpZdqACxEQwAAihhIFICouLa8OBoPaczmbjI/v+Ro/8d1/+j/7G3/rsWuPiRNXycEBX30sX11DEQ0PF9+JGcM2/dEurLaTdOJirNFpkENbS1xMO3Gh7tTCcMPUsJ3kNBUwtO3bdfEUi7UfUMD5lOvS9/MQVQua2HCjUCdI4Mbm+w4GWBFNnpt/+xtf/Jm//nOvvvoHvd7G0srF5dXlorDMztXVdDKdTsfMjB0MWGdTwE7qp5iAO83T6tb+VWBelmTsYDAYDvqjpdXJ0f7nPvuLR8fVf/O3/7vHr19TQJPJ8bGsrhFRQLwsFMw6YNAEuVgEeunCK1PzE78dOiEgu/DblEnbDCRCvxQAzM/+7N9pSm2qnb7uQu0Wm4WlChLrV3h0KJOxXxrZXh8MibGS5WgNGktEYfWgITIWQ5bKzE3JK8+zL3/5W3/hR3/8rZsvra5ePX/x6uUrl1eWl3pFDire+dl8VlalKKvGSkvC/ySkqy5WsbCDiI27STjTCZBCHM+sZMzS0vJguGLM4I3XvvRgt/yO73hueWkk4Kua19Yxz7HBAqWQralM6am4GRexDIQLoJEGD7PQSuoCHFrgYZtyabsmEQAtLBT+cKGypQqKMXkEUAGJ8CwN5azJSbV/MDOU2ywb9JCQUzyCbeMnriFUjd1QES2K/Phk9jM/81/uPnxrc+exixcurawuO1eNx+Pa1fPZZDobz6dTZk7omgY0o01eh51mvnbBmAt1mba9xezLcibKKrC5sTW4PDAWf+dz/8+n3/vcT/2VP7+8bPb3K1fbQS92e5v2VDdJbKEKurg8miXebdl3CuOLvIUu4LxbjmgAeSljbKs+ejqsbJL9EHmnJiaHvg47nczqt27uf/2FOwIyHBbvetfas8+sQy6qBKqIlAJI1PAziYAtQiSi/+V//Sdf+fLvrq5fu3zl0ZWV0cnJ2NWV8zybl/PZbDafes9xabf9qy7lAjtj0Ukr43+7IPO4C4iqCpdVKV4B4czZM9cfe7Kqxv/sl/7Jx7/rw08/ed1gXVWYWUOkzmszNRdR/BGjgbCIsw8HjmBEnibkEGG6cVisyOgClqgLEMO2SI6oaH72Z//uInKvqeFhOpAwYU8C8QMP9+u33jy59dbBbDZbXsrWV4uDo/FnP/saIz75+DaCGEuxwNPUrpsFqVj0ihtv3f9Pf/o/V8guXnl0ZWVlNp16Ze99Wc3LajabTpxzqoyondxbF6YttmB1xO43AdFDaWuiUB+H5nBEElHnHQtvbKyN1tZff/3l1dG5597/9HBodw+rhyd+fTWzJjYk2/KLNvipd54c0CECLNbLELpt4mZXXADGxuoLdDg3DeFBKVQhRWKgINppvcSCEVD4Ii0Ks//Qv/jCwf7uJMvgzNnhY4+tvu/ZnT/7Q09/5MOX/82/fuX5b+xaJF978cJevBdOBwAAolJ4mL/4//7Lw4O3V9Z3BkVRVyV7UWYRP5tNZ9OJ9y5ta2FKEGjogHSjyjbzbRgWsBDSEoQLR0NoCAyCUSBVVEDPcnh0cu/Bg6211XNbG7/9+c/efvvOzpnsjbcO/qv//vnf/eqxtUQxau7uUws5rHaaQyqggNpZ9S2TpBlY7JRYcbGnrh3ceXv+a0SoqugpTk+MwAjQAKESgbGaZTQ+5m99a1aW2F/Kt3YGG5vFYERkfZbxR77z2oWLo3/1mZfnlbKA9+K9ei/pG/aemRkA5zP/W7/+WcB8NBqKcF1VQOqcH08mZTmr60pEYmMPLZIliKVXUEz8LeqEbRiyZUADaBANgoWwxwIBGAQDgsqKSgAWYpMdveMHDw/H48m5C+dv33nzhRde9iyXLo4O92a//Ov37u35zC60Fjo1RYTTsDXtwOcX2TcBUI9NEI6KTftrgTOgp7ALaWuliJmJx0wTDCmSpt4XBBQVEbz6Wvng0J/UsHdc5j3c2elvbhVbO0tFH9fW6IPPXbn19v5Xnr+fZXlZsXMSvuo6fM91zQj49t37r79+A2lIxjjvnfPO1ePp9Pj4pKwq4ZCZIYBVteIz5wa1HznfU8kQLaJBJAQDSABhSCiAwMNuBkigBECgpEqu0rLKyjor5wiOUAiERARRy/Hk3oMH/f7Iknv5pZePDqdXz40+8P7tu3v++VdLVrIpm2ngLk3CFYcs1EliR6jpMrV1Tz3dhU38AF0gc7XgkUUWG4DaVH3CU7Fj+PwwWwggM7T7kG/dKR2YGuFkXK3fmz52fSnLCwV0Lj8+Ka9eWdvYWPnc7775wQ9cVFAWViUgMqoiSBQQ6fDW7TuHxwcmz4XZgRDidFKejI/qah4h90gEpEJeevnahZXzj4PtTY/2xm9/C+r7mXWhe9FJAzvcmFiCDg/TuAps7+K5939ieXPj7ktfP7z5fCZzQxyR3QCHB4c7m5vFoP/m7bcPjycXz/WWhsY/zF+64d/3BG+OqEPcWyx7d3E57bFyKvls+SjYoVecAhK1yFRdIJVE3LZqFyTXOcrShhLPIYJ799zJDDAnIFXsvXlv/uxJ9ejVJV8zDoyqX12157dXX/zmvTt3J+fPZd6ziZtNwt6jAsBrr715crg3XDlbVvPMEqgenxzNZpPUeA93YDz0Vh/5wCd+4qc/8F3vcWTu3pn9zqd/65u/8n+46Zt57hBlkfnZZBEJikPWV2JGVz7yH/23H/2Rjy6v4xvfnP/iP/j5/Rd+PbMzQgZwADibTsfjSb+w9+7v7j44vn5pe9AHEbp739/f5bUBxRpx0zRK9C0F7KK2sKlOd1kGihGt1qKjEBLZKAFOoXmvU/3DsIBJJZESF0AAqbIbDjeC2uvuIYshJnQCRNmshtduzlkRCDz7vKDRsj13bqVmuP32sTG59yKhNiqxYy0KLHrvwQOA2mTAfl5V8+Pjo+lszL4S9apOQQCU1Q7OPPXJv/o3/8xPfvDqu7KdR+i5T4x++ud/+P0/+V+b0QXWLJw6igE9FL4nBVIlRVK0Isq0+uH/+Oe+7698ZMrTr31tf3nTvP9HfjTfvOhqBqwVGNR5Pz+ZHGWGTqbH9x7sIfHKEEXqk0n94KHUDlRAGEI81R4XiqgtPQo7cBFdJNKe6t12KmvtaYWnmY0RNR9SIwrNedGAfoosUpUOAEhBFeclHB6zZ/Us7MULeZ/dvldNph5URURYCbHfzxBwb3dMZNiLsoKCcCykiaiITMZTABXnXFVW5XQyOXHVDNSDelBW9SIe7ODax3/46e9/9925/MHzk+dfmNy6BzN2P/LXPnrhkz8mUAAYQKNKABFYDCFOS0hOX863/9hffO5HP34007dePZmN3f0H5cUnH1954llQFO9VnKpnX0/Hx6gymc729o5UdWloXOmmU7+77+ZzFUZmYGkyQugC3zFxdBJ6vdNiwi7a51QA0cmtF/BlqN04IUAtRJRZJTYroXvcqYJG5gjMShhPQYGcE8/qWDyYgxN5eFAikTB7L9aaYpBTZg4OZyIR+R5hb533TO0NqetqXk6dm6l4UAbwAAzixflidPHKc995bPVLL8x+6Zde/Y1/88YffWP2xr3MGfngn//RfO0c+wDyx4WQOJ1EKqUMzz/9gz9UW7u3x998+eHcQUW2JFq+/jT0h+KdKoN6VZ7PZ8yOmR/uHZelG/Ws975ycHDMs7mETq4yhohfFzhVDU+9w69uuj0dXCN2eNhxZ9IGN5b6BS3+GzvoFbTQ9hWw21gDUQ0Bt6oCjcdyPCkFqBQRUFZVxGmpByf+4o7MS55Ouay1nMt0XN+5c1SWikgqoVSMIhEgrxqgT977ynPlXKXCTW1KVRFImIvhmXxztDfGV765zxWbgl79xq3j+nIp/Yvv6i1de/rhw9cybRDknQmqgEC+nAyfeM/KlZWjI6wnfPjWHanra6Prhc16o01jCmFvSAMM0dUlswem8cnUOe7lhp0TgeMTN53x6pIRUUTU9hZC8Vs7FKK0dEDxHUSTEPFhrJdCy91OGHjsdFkXFQASsSjAcRJoCNOsRxEQVvbADJMZT6Z+7tSxVrXUtdS1zB1M5jqd83wuk7GvSvUslXOHR2VdKwJp4GEFnLtqbD0QAKjzde1KZhf6PQCimnZDYGusz2j/WD0U1OtrVrCY2cTtHSoWODxzKUasCE3vTlUAGJERvDLny5uc07TUala7/Yd7t+5V81pVCQQIuitaQYAUEFzNzJJbQyooOpv4uk7djhRLgzSaGrFqkeCdCo3YRlhrncw0YRw6nN+mjdtE5wiqwtKWucKfWyQBMLgIn1xgVRE41LKSsmJU41VjyUrUEJQljE94OuZqpvOplHOuZr4sfe3YZqAIJCqgBJA6tyF65/BMFxBk7ZYg5fSwnItjsMNBf32VnaOiULBVBdUMfDlf4EKptAVvUAUCotnh7slRPVoCJ+AxW95c48IwZScHu1KPkTDSBwEIDagBMKoUpo8r51xO6nlfeDWUqsIhJBRaT6ox2m/q04sp/ynIVUvHbDsUzXlGhKrqvCpDZkNqogigFPmOdnmYH534zBIsYoBBUSRtgQreQ10roVYqLKFDqjljXetsKpMTX1VSllDW4tmLSlg0sZXOaUIF2EKRASARRfBmB1OmAc5ocH78xsEb91fPX8+W+4TGTeY2tyazo2U8uKWHr34dgYAgoes0yaVIqPSizdyDFw9u7I2e3ZzbfOeD71m9sN7fGFaT2eGLX9JqbmwOKBE+SoYoI6Qit5k1VeWqcnx0mJfrZCmRd8NMF4jgdlREIGpOjATub1F0uJCotW071e5EQpxN64d7s/GxziZke9nVa/21NeJ4gAMAUNEHBG2qnE03L5CqA1vKOwREEa1rCSQ3X6t3Io6lgvExzyY6n0g5k/FRNZvOQ2innaafxMaSAtDa6nogfzcFm1AUACVQo0Bocjfefes3/yVMeLhkbM/2l/qDUT7s2+URfeVXfq16+5vGUEvi1M5TVFVhY4we33n9X/3CZO+w2Ci23n1h6eIyFfkrv/GvJ6/8HqICZQgGKUMyhJkhaykb9Ht5Zo+O5vPx9ODgRMQVeTo5NSFwQxcmxKWswt3gqxuvtUg46KBZo7xA4vXt7c3feP1o735dz4347O3XZy+/cFJVmtkAHkIitN5DZimyeaLeTQShxTBGFQALiwa19iqEIsKigmxA0NPkyFelsmBd6d7DSTmfGyMByhuHPTYiFAFF4MqVi2RGCoABD9DpSmHMb4ky3fvqr7z+y89e+zPfuXTeuoqs1cLi1z79/I1f+YfAFVpKdKc0g1sVBBBUk9P0a7/w9f/Nb370z+2868L0uHzpF39597f/sbqHmGEopiAAKFtbEJksy5eWh1lhTyZzVa0q7vfzvCAB0QhnRxNo1aiBaRn5DqJIiXMKTdCA2mgBNH3liG0CQwCAD3an+w+nhDQcZM7Z+Qx8hbMJeKdmhOjjlmjrCij8RUTSoiRthbSYAFB7BfQLmpwwG1TQ2nvv5svbBdQ6KZmdsMh8zjdv71X1dHmpKPJUnQhMh8TF9h4evfro0vLq+GRi8p5qN29r1ICQDAnv3fgX/93+zR8++6GP9c9s19OTB1/8dwef/xc6v2stqTjtFk9OUyEA0BuQoy/9s6PnP3fr7FVfz/jhDZSpidOTmpQkL3oIJs/yre01Y83kuEJBY2BnvVcUVjqVgyB+EtAWDZlIQgBugAI3jd5Jt1PswLatJRG4tzseT+oiz1GQnTk5qk+O2DOsrhfDkQHVCLwBsDbXslYTZmSSbsEAsk0ZMDMUPVxfyx8czxDyal4quo2hubC+VI0dqqgAGtw/Ku/eP7S5OXNhPcuQvRpKHZuga0Dqanfh4vnzFy+8+vJLRDZ1PbDbYVElAURL4vcOf/8fHX31l7G3pG4Gsz1rgKyCemybjgly35EEU1AEQRKTqdRv1zfvAKDNMjUAKhG9ixT4aEUx9N4MBytnL2yL4LwUA9nSIL9yftTPiUVwkeegp6SGAFCUACVScdMJtAhFCForltCL7j6czEtXZEQMXmj/sD4+oXJmRmvZ1cd7/T5UJViDgdZB85k3RlVUFFKvKLE1YrIG4jUn2lnv5yI580jhytrwmYsbQ9D51Ndz8JUww737x0cH49FS/9HLW6ARCL3A7heoa7+2Ujz2+BOIPmFNTChRp95BxA4rCJG3pqb6ARy/aqq71tZAtaJTZEVBVAIg1PCF6b/a7DaqCkxWTIaUoQKDcguaARQWY7N+0ZtX1dnt7fPnNuclj8cMzOc2+9euDmyOCpEZ06EZaVvA0URD98oexINwTDCiDkTi84mAMehV9w4mZekzQwZRwRwc1idH4CrMevTM+/sXzpNzDNiSY0iZlEE40XEk5kMtYkMRFAjowk7vzHK23TePn1u6sjkcGPFenItCIrXHN27uV7P67Nm1yxdWvfMBzK7aoKtbZMV3f/d3B7Ga0PTE2G3DBrCIgXEBjOqJvDGCyAAe1AMIkCIKqLJnroUr5pqlVnGqnND3qcQNqqAM6lE9qoSopRFRyIsiy2xZ1u968smdrZWjo2oyJkvmo99x6ZGLA1UJXRjEgKXVpiIQgG4JOx5jBxbhED4oIKJzMp05EUEDJgNWfbg/nc2csYYAmXF/vz48MNXcWEvPfcfo+mOWWVWRqNHoAOt9KMyoSHqa2lCrE9tLUVQ31rPLF5fv358VmVGvlShkaglZhQj3DmbffP2esfDI5Z311X7tOMtMCLWVkAIuEUEFjg79n/gTf/wf/Pz5hw/3TDZU4ESI74Cau0pWCl0oV2Q4qIrkpn8ltxuABimgiObV7Da7XSTfAAS17c6GeJhC/1+F0ZrhYDCbloPe8gc/9GzeK+7dPbm7O3n06uanPrUzGMJ8pmQbMt4CPyQpA4K0aZCCKBmwFuuaT07GZVXV1Twz9sz57f6wd3/3eHpSZlnOTlH06NgfHuJsqgT6nucG1x63CioCRCjSAjMsc4fJFVk4uFiai//t9/Dq1dHRcVnWvk+WEEGNqgdEVvv7X/nWg93j4ebwXU9eMIQhUodO8h4rT0TTSXXp8tqP/diP/8//48+r9mI7PvZPT8tzYCQXY6sdGX+iCoOVMz+0snrVgkdwoojEhw9+Y/fOb4VYvqOhJAnG0arxIWie50XW373/4JMf+4tPPHG1rOHGG+PJ0fQv/aX3Xrvcq0r5NqJ8XR27BqfWZkNABifTavfBPqFsbC1lK7179w7u3n6Y9XqzSdXr9QCAvU7n/HBfTk5Ild733uH1xwvVICPQ1Gdj6c2KRDqqJlhP03lK1WgQRWBU1Z1Ne/3a6ssvPZxPPfcIQfs51hV86aXbf/iVWwrw+GMXH31kp645U4OgJGAMhCOUDBAH6Rbe2/N/9W/89X/+C//8/r2bZJdVWJUWqPNtQwxbcYW2uC8oSlqXBy/A9AGAR/SiaDPr5icJtdsBZmG3O0CBxWCM7fX7x8d7w97yD/3wD1tavndrXmS9H/tzH/iuj23UDioHRKiyMGVaKoy2OLbUTtW8R5NxdefOQ4X67M7KoF/kuV1b43t3j2Hsl5aGAOhqcQ6PDngyproyW9u9s+dzUK0qQKNNbU9aLnhYIp29NbAONfQgGJJ8W+h96tVHenm+vbdfO8fTSXn7weylV/e+8rXbYuxT73r0ox++OuwZ5zVsJSYgZkhRkAJKihARjg7nFy4t/YO/9z/8xb/wpzOdUNZXdpCUOzuPtxWCw0bvIYL4BGAyO/qDEvsKiMiqrCoAJWAdoWCiHUZ3qptpmCWUFT0Cfrj78G/+9Z997InHHuzOXS1PvXtlfX2dQeelIIBwajsuCFIt0LRS2UWNwbqGO28fT6fV1lZvOOyxZzYgot7L8uqgPyrKmWPG6UzHJ8y1z4yta3v7FueZyXvgHRLBqW6u+Rt/7e+qxEMPBEKtUwVUYtWnyaVBQRgRcXnVntnOz50r8n7+0msnr90qz51dfurJrfc9fe7yhVGRgyU0EViOoWQmAsqgQMKgis5JOffvffaxfm/9s7/9GVSf5XmIxAAhYnQ68B2Mta9Ue1EBDJWKSmEGMFWcAM4B5gAlGUkFS2pbn2ESRtUqNFluCA92b/+ZH/yJn/jLP310VBwd1JnJdnassVA7VUWQuO23jJWG69ZC7duKZlaYu3ePdh8c9wd2tFQMBzlZIsSjo5l3OloeeMfCNJ3wZOz6A3P+Uu/C+cGgbw8eqiIuLcdCczf6RQQrCQwsbZOqEWTrogbTlqOAopbAZHjxcvHo41ulDnbWqZ/NloZCqK7W2gACWiFjwSihRCIRiSAG/jmenDhB/Zmf+cnRaOlv/dzfnE8e9AdrZHIFVBEVADTaiqRKzNcgXF+E2gNyI5YUy5mh8d6lwzWgVyAEICIkcrPDuXd/4Uf+2l/9qZ87mSzvPahAqbdGrFBWCoBhc26BIx2BU8QOwy6cRALGIrMeHs6RqOhlWW5NZjKLLIpES6uDLCdfQ+21rOuVlfz8+f7qWsYeyhmp6p23Oc/wzBlUVGVAgvDQAMAKxxqPtlxnEIbFlrgqdPF8sdle5Hr9Sv/oqOpZtWgNeu+USWtSYSxyJa/GqjEYgdsIbZBt9HC/rCv58Z/40WeefvJv/52//eUvfg5A+4PVLC+AUBkVDAfqgzTM0RQuN/UuSRoXZIAokZgNqEFQY9CQEqoIO+9cNReeA8jVR979U//Jf/Gxj/0HB0eD+3drYc0LGoyMCHgPSY0DgnhUVzSmOdgWNVjVWqxqqeaMSJnNrAkhIM5nnr0x1oiY8bHbfTC3uW5fzIucZzOfmXw+9dOx7t5X9jIa5aNldQ6MRSQgBiKwzNrAshuI/SnVakySf10SKgIQ67lNc2YjPz6ujbEKwqKVV600YydsjVWbKSIaE0X9ABgRyRAyIOLxcVVX7olnnv3FX/qF3/6N3/kn//Qff+lLv3dydA+BkAwGvJwtkjRTXEMgoi3gPWjaRMJfQCNrIPZ5dq6ueC5SAwBANlzZeN97PvGpT37qox/6ZGHP3L5jDg9FHYrI+kY+GmKo4hvT1aLQheFBbRCuYSDD52cZAFCWG++118+ywohiOZfaw9zpvTeP53OYT2nvwfjK9eFgYIsCSqcP7lc33+TjA8NsZnOdlzJaotgzF1UCUbSxy3AK1nWqE9FAzBvNt8gB0n4Prz8yfOFFFmUVcrUoK7N6i468zcm6oHJBZIiIovyIA6SggUGzCd+8sb+xOvgTf+pPf/L7PvHiSy995UtffunVF+/dunN8crT74MH+4cO6nP7/q+MsyJuBBcrzougPeisrm2fPnnvyiSeeePzxCxcubW6cX1/dZl56uIeH+zifEQiwSFHgxroxBMxKGEpGGs7DtNcledIoRLjAGwiCEb0+Lq8W42M2qIaQWavSAwEL3rkzPzxSwPzoqM7v0/Gx1CW/dfP47dtuMrZQZ8VgYGzOjMwQtnmiqNhoVboqMh0o+gJSpdHoatrnIABBnODMljm+MHrt5hEgAYMKsQh7tcTk1FiyFq0VNGSNIQPWEKKQQVU0YsiQL+XB/fF4PB8tFU899cH3ve8DzPO6qj3z0eF49+Hu4cFRWVdVVTtfu/m8rMp5VQkriKIJckLGGpv1ikG/PxoMB6PhaDgaDUZLw2G/P8yLoqpkVsFsqg8e4Mmxn08zYQPesLKS7pwthiMUFRQAgyogiIggqCiACGSaPn2U7kho16hXCABZBsYaQ0GQEr2LAXM/M1mfysNK1WBBt2+d/Nqvvjzs+5qBqL+xvrK6PHA+Oz6q9nZhc6sgE0P8kBXYRV2t1i0AWwmVVOoGhUXcnQIqAwJcvZpPytGtW8fai/tRjWoIiNRasQZtBplVn6kx5A1YS5ZBCJjEYHjA2Xyis0lp9+ssMyZDosIaM+wvPfrIBX2kEbEUZRFlZo06CRRJBhHlHJ6rMguIV88ymWi5x/M515XWpbrKco1GLXjw4j3zzrnszI4hUlUgTZC42LwNnUJVATIpcxYUUGtanTMRGAzx9p36V//lH53f7l+48C4R9U4Q1dfa79vtnf6NW4d1zeJ8ZuqV9eH29mh1dbi+OlpZHZwcypuv+8kJT6aZKGSILmlwA4LVjsC4LnJURDuGBl1qkQAipJAWRCG3+sTVfjn1b9+f5FlG6ADEWEAUa8mS2gyyjHIWQ2AzEAUhREOWQAlJQRiMISSoZ1qyZwAV7qh9oIJRUUARFgBhUQ0bEmo3NcVGTjwVHpgBhUSsd6CKRJlHVGYRrllX1vOLFzJrVVSTPA020p3UCP8ptMKJHRQPUlTaYMEvfOGtf/VrX/je73n84/qEBWJmRGQRRLh4fnn3/snzzz8s+tmn/uQj739mU0TyzE4n/pVXD2+84RBW+6PMZBGTSR1lCCvaajQniZbWM6CBCzVZedOW0o7Kt5vDIIen3jVyTDffOswKMJawFiK0Afbt0Tl1XvMMMlFmsRlZI4JkQxCByD4lhgH0pKQKwhIQjqoBxguqKILMHK+PAMLDDXVyJDQAhAYNxtAUVUE8qKIweJaAQatqXV7vXbtaDAbISRMEu4YJuiA7H+AWCkqN4AmACuQ5zEp4sOsBDMrs3t3dk+PSmL7zQkQCKt7nmXn/+85lhPOqfvTK8tqqPTyavnHj8JWXT/Z2rYHl5SWLhleXKM/Bc4QLhHlgVVrQZAuqa1msoK20dmpJNHEdhjaSqoD32s/w6ccHpPDqG4feudGSNQaZIESeQYg5UYNBlSFDIFVFFCSCIDgPGIGVKU1GCFXdVLQJ/XWDFhBVREGQDCXFe1AAHzT6Y09KJCrFgAbMJNW11g43zwweuZIPRiAqBBhPFAKCpLi6qDiPgI2qUsjlhSEvsKzg/n23fzB57rmL3/8DT3/jpdd29w6W1y54r9ZEWKiI6/Xsc8+d39+f3XjjcPfu8fGJe3Cfq3K0tjQqsp6Kmr7Z3LK5Be9DQBryLrXd5LQhGre0HMVF7F0jiQjSHF0xAEatNSd49xPDpaF58eXDw6NpkeNoqWdYPSiCBhqToRS1q0IUow1nL2Fk2BJIaOcDIKpolx8gknac2IQBCc0ojD4woVqTNOGDAlNMxqsayoptll++0Dt/Nuv1ITToKCESCSP2gTDS7Ru6TlfsXQQIwGZYO3j7znwy8UCcZf4//LMfe+31F19/48blK+e8l0ArD7gx9pznuLo6uH93dnygIIPlQWZGuYK1RCfjeudstrVtVYVIkRITFNF2saqhDdE6CCUBw4QQxmYsRRqmb+hZxJ1EFIj08oX+yop9483h7dsnx/vVaGiXlgtLSiogIgxqNKr+RtlaYAYADo0iYY6CBAos3PCjEnwLCVA4uSyoCemlCkoSyIusH24Zk66S2gkZs73V2znT29wgImXt4HWiipRih35FCGga7QoARQFFQVBFC07g7tvl0cE87+NwWBzsHz7zzIV3P3H2lZdfefZ9zwwHvbL0WWbjIAHUpTcmGw0Hc1UCQ0TegS3MfOqHy+bR68VgoLMSjF0Q4TQ/9Zf/rnbcVJoybRqPuHS6KjwiQeogaQIKqqSauYD3qALDwmxtFFsbfcLeZMyzshbxRT/v9fK8MESBEyDSsecAJIkpKQUcSyoMBrXBkOg3HNI0yUOqEq+BRBCUWEjFiCf2UFY8nzlRWFvvX7w4vHixWFmmwChYsAVLtk3YLHFKQncUg5Wg7gOgBgGI7twrd3enWYb9PvX6aKxbX8031tc+/cufz/LhY9cfKefzuubW74dQGMspg5DNrLHG5tl06kXh6ff1zl8wzmm0w2i4nwhWW1HRgLXv6KNrlGVr0I2hv5car0FvIrLDGnwyEaigq8FY2Nko1laL8dX+7n51sF/OplU1d0vLZjSyRZFZI6q1D31S5uBvgFESEkWjUmjiqGosK0TQp0ZfrVChZVQxgCQR+C3inWcF0ryfr28tb21k6xu2lyPZCOTrVKkx2ZMlLWKN6JdGVB5bJTwVULJ070F1//6kyHAwMEUBRQ6DpcHhyfiZZ5/4yMc+8Olf/p3RYO1DH3yyrOau8rUiEYGiMNeVQSUVFOZZWfWG+dPv7l+6QiEOsgbToZtYFn/0Ba/x/G+ok6E8Giu7Ii09XbpRn6ZKZiNbr0knQ1pOks3QZqgAXng6rU9O/HTiXOXQVIMlzAc2y/smy0BAhdkpi4gHDhhigYiqSZgmYymkQUAY1JvRACsYoHLmjh+W9dyDAhjMe3Y4yJfX7cpqsbRkiwKJGk8CoFB8RVgwkoIYXZzKSVNaGle7yWlv1926PUHilZWs34feAPpD7PdQpe4P+5OJ//t/7xd+77NvfO93f+gjH3332towEosESS1z5ubofZUP8OzF4SOPFusbxAwcHnQ4LzrRAH7197yqds3oomyPRqxJ7BU1+15SeoXFFCoAxxsuWUvVJiCEPNe8AGtUCViFUR/s0//5D//xjbe/fubsxbXNjdWVleXRcr9YyvNeZvvW5kTWEgGgMUEzn0BUyAszi3gVYfGurNx0Xs7GR8dL/fNPXn+yX2TWgs2pPzS9nIoeGdsKYscuRnd1dJXFQKOkF8bjLhRPA1Qh/MsLfLjvb701UZLlJRoMoNfHYoC9PhpCIqlq1x8M9nZn/+h///xvfubFpf7aM09fvXxxZ21jZdgfHD2cO1985Hu2r1wzeYFr61mWAbNy2oRUGi+pKOBoF3mXKQFSYG3gLDFWXtD0btlFXQHi5D9A0AieEwaej4oCWiBDVWnu7+sXv/7q73/583fvv9B/ZWgMGUN5kfeyYV70rCmsyYkyQ5aQCA0QImYIylB7YRD2IgrCXDNMVcrJ8cn3fc9Pf9cnPzQsoJcBZUCo7IRZHDeawIlFpwsVx44ZJQKA9xARvwIa+MuKKooEeYF7+3z71kyBl5fNYID9PhQ9LHK0FCN7BDo6nAwGvZ/86e975ulH//Wnn//a12+8+PU7w/5odWnz+BA+9NGr1673zl5A54BIqwrayd+Rmk28vKB4kfw2IGkRx3MlxgXYeG80muSKrYMTdlZNrH13hJgNgskBLc3meP/AH+yNH+6Wb7754DOf+/TDh6+srY7yfq4CoqxQTctyUoXOISASkQVFIgtECEYVggFMdFcxRlXQVCKlZzqeTT772a+7E3fpwsUr17e2dsygT3mmzgs7AANksBGfaMlwqK2sOLaGWA1ukATQgAL2B7C7L2/dnJFWqys06EtvQL2CigJtjkjArN6J91pXcnh0Qkjvec+lzdXtl1/evXNzXE7FlzAaDT78ia3VDZxMRUQNEWFHpxK+jW+ihcZkKBxF0pTiGkdNxbTjNS1plUXbz0bniOIuHyTmrAUwOJ7p4dFsb396clJOT+ZV6Yph9cx7rzp99+07L9pqMlpaGgwHvV4/VokDIAPI2gzBkrEa+39hbBAQhYIQjPNuVpYzNfDi81986Q9eWeqffc+zHz+a5RubZnWUnTlXbG3awbLOS2YRQgoAdGxA1PJOdYrOJsigqCowGOLuHn/rtSnRfGtT+33tDcygB0WBeY6AwKLi2XutKq4rZYfHJ3Vd1QzFlSvndzaBPcwn9cbm6Jlnl1m0qsBmxI0HGCU5ZuyIZigAgm1FwVLrMuIltDl+YEGFSBt3GzwNl4bo5mAJEBUsMOl4Pt87nJ4cz8uyRvL9kRQjASo2L77n6qNnv/XNr7/6+jd2D+7sPjgCOLQGyRpryOY2M1mW96zNrS2CZDGzCICogKhjFlH2dVXP2fnl3vZobePM+Wtb21dXtlem06l35siag8P56rp99NHRpSt2OvEnx86aDFOnJQVBjTBhQ+nWpr/AADaDeQlff+GkKmeXr0B/AHkPiiLLMsoyIgMiIMzMyl6cU2Zgj6C5q+X4uHZzAbWIWPR7F68NBkOsaxFFz+mcQwAOAOr2sG+sT21SvMCOxG20RFJY0G/A1jE4YBwbSnLS2UGIvBcA01MlP6tKh2V/WGYFcJ15zpxj78TVAojrSxevXr784eOP7e7v7u7d399/MD4+mMzG8/msruZ1XdelVOIROMJbBGLGagxSZrMsL1bXVnr9/vrO5qWz249trG3meT8jYzLOC7LEQHp84l99U8T0rl/rg9Gj/dqAUVVDSJZiviXQOOwgIFCAFKqqOifLI/ONl6evvbn32KPFcJlMDlmeW4tBHEcVmMOogHcqDOzBOfWO2JFVYiAB9AyDYb6xTcaqc4gU4TyCStRixJoSdbK4QCstSRkbjmW3L6Qd+7UOTal1NGowyohgCETUjqS37BlqyP0IiaXvHdaOnRPvWIJFkIBzntBu71y4rpcd+7Ks52U5L8vZvJrNyvDPVTU79hIM8oCsQWOtyUxW2CzPTF4UeZH3iyw3ag2hMZhnxhaZzU1mMMvRGGTlW7cnmZVzFwbTsatK7hXFfO7Hs3I+dcwIGiX0jUEishll1vR6mOXaX4JK8ItfuXlyMl5ZOVMUkFm0NtaJVMALe68uSOR4VQZ2oIzCociCxqAldGLOXcw3NoyyqMbWWmv2hqFSox3v6oRoRKAmTpOu6Ik2Z06krDQW2Zj6Em2AFBhPiM6LFuVwRdBWlqDXzwisZ2EB9oZZvBfxAeplFFVYvQ/EcwM4BF0SAGH0jOykrtnX7J36AIIRQJv8CEx4pIAiyY8NgMgYJEsQMdwJSqWWWe7enarCoJ9N5+4br957cPfYKRgw/byX29xaE2AmAGAMIGHRw/4QLlzov/LKwz96/s1L5wfDgVoL1pqQ1Xuv7EVUPKtzwdMPagfMyA7YR/2ELCNRWFvJL1/OigI8h0p8YlRoYFJEBd+gTxWppLEu1zWvixF2ZMZKRw87mQJjw7RVbPK/GBOVzoOtLj2arW2Rq8jVWs69ChaWAALkHAFMwlQStqqfGGh7QTQzUF7FgxdgT8LqGURBGLV14+YA3Y6UI8JgxCHSyk0EAzZRZFZLBGIfPJifOWdNnn3mM18YT+brm0tXrjwyHAxMTnlOjcxfiFfIKoPMK7h1685kdmTzzOZqA9ZWhAXFRUcDFnBefeC+OQhf4hEUMmsQgUx+5WqxuUnB44qwq1zbyclacmvruBf4IQhyepySSFZHkU4XrPVUF2WCFPIBnbkyMFn58ktvu7raXF/Z2tyoHYsXg6G5Eq6NoImYAVLfjBqNo6YqI6rKGs3uNIkaMCpg6EHEnzOoqDCKKjOkgh74pIOABOziLn64X26dWTk8uHcwPvDa9368/cGP90eW0FtDxgACGKu9ns0LRat5z+dFPRywSIUI1mDwlwhNblFlD6LgWX0troLagauUaxQHiGSNQbRnLvQvXc6sVc8a3bEgdZsQT+tmJ155OG5sQz0WOeVbHl8k2gG7R81+lFApCd1AAWEFgt2HB199/cYrr762u3dkVHa2l77jA9c/+rH3FYVVEQroaWll/qM7R8A90WmDsSQ+qwAoAe+fsP8KyF5FQtYqIigC7NWLqpAIsAcWJVIRZNYgEemcGjSzqRfVC5e2X/yN3xkfDl6cfe382TM7288Zo5a8ydAQZBn2BpJlKihZQf0eLg1oMhk754n6zMwMDKICLMoehME7cR6cU1dh+FKFzBikbHW9uPJINhiqd7HPEkJs6nS3G93ARZsiQATb5DqR393Rl0u2uhgQhVGGizvgMQN1rWCVCn179+DLL33r/uHD2zcODMHKyuibb0xu3vnytJI/9f0fMJkBZoyeUJHJRoZMuExq7OWaidGOkAISiygqxZWtXjADURRWQWQBDDVXoYD9IyISNazeAyKCByGwhpgBAE5O6qfe/fSnf/Wf9rI879Errz//3nc/vr4xAKyLnLKM8gJtpobUK2QZ9jJcWc4OD08OD6cXL60iKLOoAnvwrOzDtqbOoXPgKnCViqK1FjEbLmWXr2XLq+A5KW9LsKZbcNUOGXpLomhdl8Eu2FbLgmRTZNpA01ptq3ChU115LZZh5QxRodOCnsrOfGj12sO7469++VtgocjPHh0//K3Pv3huZ+Oj3/mEK+uOrBMZi2iigiJ0XCRDSKOh3ZwKToiEEgSgEVTVBKIeokFEVa9hu0ABDhobgCTAyRAAAFRICdmDIZ0clteuPfrI1aeczHfO7Mzm05PJ4c7ZgSEscshyzHI0Fg2RUe3l2XCULa1kBwd66/aDx5/YKTLytYigr6V26n0wAEbnxNXoamAGY62qyYrs/KVsYwtZlVm7pmdd8eSuy8miPSgqgJUOVUdDozfEag3JWWIXFRoFQgTw4ECWzsKZK6Y3ElZ5am3lXU+sefb+yY2tdfOZ3/wjAdrZ2T48pt/+3ZeefvrK+nLh2cfWDiERGQIyCKCUCpOalKhUUBLXkBofcgrBARACJydTRDQGAEmSf4kgSEel3HtVRbFIPuyopird6srKY4+9+6vPfwmgR+CPjg8MXhj08yyXzBqbERkwhlggt2Z1bZgXuLzcu3nr/v7B1fNn10TEOXU1uBrqWusK6kqdA1crC5DJDBhCs3k229qxzMIClCJgAUAJ3OF2o6Ouk4wuGEyShhKOtusngMolKpInn6woLQIqwAwV6+iMnn+MekuuritXVb6uCMp+xlvr9Cc/9dj3ftdT8/kJqqysrO0f1V9/4ZbJTHTsiO1LtJZsRtaaoMFIbd85BZvQ0T4MeHsI9iaaHHYFUIg0qGRSNO0KAOFgaJAqhBQ/IlDU2fvLl64x23LmRHD/4FBB+72s3896/aw3sEVuM4vWEBlYW1/KrGysLx+flG+8db+uBIS8U+cxuDTXFVYV1iX6GhUsgUHE9e3izDkLpEFgSzuc0bATYEuEDfm/NNXcEOwkDQrpGCFJl1eNjfnYKc+HmmXlPFx6zJi8mpVz5hqFLUGR0bCfWRSD/gc++cTl82vj8VFGNOj3X3z51nRaB/0NSfoKIbiNjkSRTdaIfjfWpJKkW2FBzhTbjkJE6kaiQ7IGoYB7CNV1IACK/9AQcc1nz57t2ayalwi6t3c4m1WhqmAICckastZklpRlZWnQ75s8z4fD4Usv33j4cMbe1BXWJVYV1hXVFfoKvUNFS2ARaW2juHAp6xXg6vi4VRoWG2rS2ojpCiX7a22VZRriC4URS0rADXSEGlQYandqqxdZ2YZLj6GxVVVWBGoJBz0zHGS9IrOEGRhX+aUBffxDT0ymJ87Pe0Vvd2/64MEJIPngMBQCsZBMeBbWKPxzClj5DtuhqOBIlEgJGNPl2G2LTONASos9rKgSHDZVIAJrSZi3NjdHg35dzQXg4PDo+GhWlTifyXTiZxNfllxXIgKu4iIvVlaWZ/PJ2e2d3ftHL778VlVrWcp8Kr4mX4OvQRkI0SAR4fpW7/LVYjhE7zQSZ8OclEgBYg0t0o5jjXbFhwmRQpFOAUgWGIDYrfMqYqrgIRJaRBUYrODlx40tuKoqC5Aj9nNb9GxmkSL+Bg0ZV+v1a9uDIn+4f0iU1U5v3NxTRfbCLMziBZwT55m9sA+KwiLJwCv52zWOudKY5gReLSuyoBd0TLVQJaZi48QIWAgoiHCuNpaFBsiAtUAGs4xUeXVltLq2WruKWaaz2f7+8WzmJxM5PvbHx+7wsD4+qidjP5352vHFi+dn8zGSvXLp8tf/6JtvvHkfqVfVWs7FOwBFNJk1WZ6Z7TP9q48WKyvopVH4RdCON1/yYQZp7DsQW5fXLqsiVU6bvKdh/MbIqu10RV8zyvX8Y2awrNNpZQ1mFrPMWEuG4gviyeDVe28Mra8MX3jl1tbatoq+dWv3Qx+8HmizggqoDpUksPWaZd6K4gTyM3aq8rWHqgbPIgIswCGHFWIAUWKJ1d+ekZwIwROAEgoDEamqsRjI9YLA7Hs9u7a2/sabb7D3dVUd7p9Mp2qMqoqxSARBu4FIaT7Z2ti4cO7Cm2/deuzRyyf50W//5h8+/e5nzp29BGiIKGAzbYbbZ3sXH8kHg2RActp9o7UXFAWh6BOJC45rmAAIcXO2EYQWDXGTXJV2QnAARDAKnmDjMq5tQVmV1oglygsyZIzteDArOi91xbNZPZ1r0SvGJyfz+VSU7907KCsOQDgkQlYAsRYax+SOwU+7HSdeBpYOT6YaWjuhm5kormAgSgMJYOmhrs1yRjYY4gTmCsaSuyKAASZ0DvIc1tY2nKj3nms3HpfTqdpM2LMhIkNISiTGBEc2efqppw/367fevHtm69xbr73w67f+8E/90PalS2e49irY6+P2+fzseZv30DkFBNPV/Du9V2tMKhSJum0PbEIHTYIzNmwhjQt1XJqC3VEKlND+hu5cNM7XAD43Js/QJmfVCD9UcF7mc55O6+m4nkwZEabjo/l8rIqHh85V3kQAu3ICriIpYtcUJrk8tJgIVcTpXERgeRT6AiAMCsgCqsocMC8ogIWHvTFUrMZgrPYiJmAvGAI1CALGECEsra6xyHxelccnh4fj+QysVe8FQaMvNgKQIpJzztre+97z3Gtv3FChp57+4O79k+NjV1Xay2m0bM5eyDc2DRIzg6FYuVnw/OtYuwetQ2XQQMOGRROIppugoNjmQ9glPqh2tHYCOjrXnctkjK/qOrcmIwqgN2Mo1VXR1TKb+emUpxM/nXBZqQpMjw9mk2MBm5ueZ0nAAAmHSvCuweSz1NyFNmjkBP5yjvs90y+IWSRW71sShih4EQA0RKGO19ieaWe1KbY+KKo6WlkV0fHx0fHu/XJe11VoY4e+t4QII+27eV05hOzKxSfG45lfokev9/qFGS3B9k6+tW2HI1Rm9glRjElRr3uonBIhAhQBQ4hRESj56TSUZlAEtIuA08XzLPVoVWFpC4YrWJW1MYZiYBR73iEIc07Kkss5TydcllCW5NEeT+ZHB2+Px1cFi1HfsgRtl/CMAlADSCEaF2kr1JZqg8l5FgABagfOazjJojJlkn0UBe8VEEqn7NTaxkoXVSTkfMk8NGqVei/9YkiAJw/fJqC11U1Xs6hPRjoBoqWNs6uyrSvvfGXQbqyPLlwabG1lS8tQ9JRIqlpD+bfjjNM903WB2h69XtQzWmq4Px1n0E5lwSa1+qhDklxQW4MDZTB9WN3BuqxBhcCaiCpDRBBWBWAvVcnzOU9nUtfqHDoGtfatWzcn47vHx/tgls5srQKQiEcKHRFE1Sh8KNCYSmNH56qF84PkGU1mYg1Zi4igLEngEHwtXhEURXAykwwkNxhoLBHYHhiwEnGsoiBe2UmRFcQ4PTl5//s+sb11qZxzB3TW2viyqAQ9GIVePz9/fvTIldHqKhIJoHoHiGBsArOTJv2HUw66CgvhV/x/DGjTtpfOowUfHKtRRjFSHpo9IQJMBLzo8gbkPa3r0lpK5M2o9S2q4rWqpKykLKWuhBmcE1VTzqqXX/w6y7wsx6LQ7w0MUqQhJnSRBFKVxLZg0G3DjjtMyuG0V9iylsnE5YWxJiGrVAGgdiAKLFDVqo5X+mRAWEM7CkWDQEYAe2BUMBJVlYyK2dhub733mac/RjSYTx3ZUHRIhHhREQFQY6jXy9fW8nPnR2fO5bmRQOAiC+EwVgYk1WgN2aZzuGj01eDlmxsTATULXjmt32SQ05KkUaKSDBcSPgtUxQP0dXUHnXOJFhDYJCbMTRGoa61rqWqpamaW2imLGlvceevG3bdfzHsFqBPvzp3ZIUL20EKLTEJ+YSqpSWtvpp0TMTTthz0zVS5nHpHIgEFiEQASQefVs6rCSh97mXoWVVIACaJSQbGaA2NXgt2lEpEtRqNnrpw7Y+2Z6ViLAtBrJDaAhAJ8XmSjoV1b721s9NfXbb8nwlx7oCzyGkRC16s95hegOh3VjhbNlnDikPTIsDEPXzDUw+B+Eff7xmM7CPcKIQo40bV1KPpalS7LOk4UGsup3kntpXJS1+JqdU6YVdSQMd948fl6uru2uaWejaVHr57H0KDHTtalLZMq4bCb6dYK+qnEKxoNaAZS1VKXMfQRYZboFTHqoyVhURGMaUOjx8bBCTlMbjKWVGA46H/qB76fHKMqs2UGA8FLGfOcBgM7GmWra/3VlWw4IGNBmKsKjcHQ6MOOW3ej8YPJYhW7pw60WleJFxcZGs3mlsQjNJkGxq62jR5bodgjsUKqCsrKDKbQ9W10dU0UvLfAmNavlFmcF++1rrWq1fvG29Eyw5e/+odE2h8MHbtzZ7euXDvv2RtK2gq0IKYfyhHQQZAvWN1pQMcJAPZ6lFmtKnUevBMiNASZxcwCkXpOsoBhVGJ5PsABIllcFfLcWEvLPf3+77rMlUync8esqllGeUFFYXo9EyDzmY0TxnsgCpVZ6K6MyEvr6ht0rc5brAi0LqsRrZ/EpCUhLTuBXLMv2rC5gXYk7cLpwuhFVtagN9C6rrO8uT5soghmFa/eqXcqrKxBw0azrHfj5t43X/pi0esDmtmsfO8z715ZHjCXlqj13sGuCFQAtrdcpabL2ppohdXODAq9ArMMJE8OziCi4j1Efkt0agixXEt+isLmiMbiaAmrqValX1rGrY1ezHgpmhkRRcMn9kiEZMEEy94mv+z4RCcMVQuCapQzO7tbh1Pf5XaH7nYCS6XuQ6Nj33gl6ALZOJ5gJKs74MUhCkYlpVQbQ2BRUGBF7yMiIBRjFIzJ7O9/8Q/q+dtZMajL6cWLVz78gWd5Xkdqamw4aVIYDB3uoPIbNUaCeEardMfKzX4lwKreB8qxqopn9swJbQLMwLEqGw11IVWVIrHfgLHS70N/EBpIUFZSVeyD7xiLZ2WGaKFDQG1+kmJO1ZjRNSr8AhAgktrs3djW2LS1P9FW0TUJ0IRyPJwWewtjZjvkOmhIpoE51FvV4bLWdZVlaAiCUgChGhNfH2A0sWnkVFnFC4EdH04/99u/huTqeraxfu67P/HHV1dXqsplvcyENimFLpRGM3tdzOa0kzSHD4JGcEhTL1FFYME+JOEyo3IUdFaPaMjdVRNKizQvNNyXxdDtlYibaK31QpCOapK7DbWWQo0YYBykTpAePO0XLXARFrxcsQUcpiDA4ILKe9oJY10OWl2h5p+B9S0iw0hiDFmD1pLBsNhjNKocNKeBg3EFgwhkNnvlzd1bb93oFZubG+e/+7t+9MLZa/P5fDgYMCsTBFBqVPnQUy5JCvjO6gYGMUEJGUCztqAjJJmINJJUpIIaV4SYNwSN2JQFspBlGo+RjiFdo3BG0hghnorQEBYcbDr9AMXOwQMdB9XTlqHNIDQgxAbUi9B1bo3I+iYm0cZOVAXyoW5so/jaGrSG0KAxiNagCWqRyAzeKwt4Ru9BBJ0Ddog1PHxQP/LI92yu69UrVy+ef6KcOxWSoANrkSVQncOkXHBExyQtFOs9gTPbokq63yQlr2CnG4nmYWdDlqA2hwEyl2o/jd0kZBasQfUQWOANRbnrDblw2odKkLacA6Ak2tCoqRJqx5CT3sFmaI2OW3PnSF9vnT0aq67UerFtIRVSOwwADSxvwmgVZhPNM2NtUD2gKJurwKqe1TP4gHdh9aziQTQ7HsNkUnzwfT/Q61dZ7uYlb5gcBIPDB/tWYz96lpO2DdUmZgDoOi1DZzwaRcJmAYWANR5vEDByGGJrFQSBhkra8B1tHlilYjTRKVohu7i+F6xpKZWamv51cvNqDWckUjYTXPe0/3ebHnUcJRE6zaN3ABwxeBoHRWUK4QMBMDDq8jogMBm11hhDWUYRew4gAOw1KFi4Wl0t3kNdqvMAYubHPN2vpNQSFMki9NSjr8E79A4orVHN1ERZwWS4Bx1ZONFW8FwXPQPieQOqseakjDHWABQA8QKKnuOxGoxGW8E+RLTaywkV1SEZSGePNpJSQWSJsLsDa3I2ivmpBIHQRho9kmDDKRmtLEFPrUptoBcLkmgJQtqlpTTjaiP2MyVVYbpmfV1eQVW2hojQWjQmyloFfK9n9V6DB4Sr1VVSV+orUIfTqaJaxIxEkEVcWGfgvDqnFFADRhVRCQxgcJ1oTJOwxfK3Bnei2llSyTgWAtwlnExB+joKHTOnyMJjw+mMMhKIhFoUxAyeMYqQYdeBNx3pCE2MhQ11suGzQKiAaIvv7aBw07mOixgrXHQCjZXcRYmrhXdQUBvrlUnoEBSQJOtLv08sTIQUcFNpE1cBL8penYe60qrWutZy7p0DP6fpkQPu9Qf949mJZxSP3oGvwdXiKnEZEpKq2gxBAQyoRC3Uhq/TJV7ggudFdPNNirkYg7dgUREigmaoWDWZATf0m8BSDdgVa7GuArgg0PAVO42JBSsKSqlUG4V17MJD2plyz8ZRUgMsfdErqpGwpRgiLGB0FiXuG+/zQB+IkBgNsb8S5EPNepo8VbSpOiMiCzCLF/UeaqfOaVVz5bSaw3isdYXLS8XSUh/QqqAX9V6cE1eJC2WhWryHiKT1KqI+wEhERYATSjsMhjTJU4TLxK8mQhNOllbSoPtCgYeClHyj2RAJ/giAYCzYDKoyTMfQrAuM6FP0txhwN8lKwq6rtiXrlh3QLBPqeI+eiuKSbuCiQVHjp9cJE7XtPrSwx8jUYoThmmXPqrY/zAjV2jD1lD17FufYOa0qcazOcV2x1FLO6fjQbywv9TPsFzYztvIUBsCzVl6c09oJWSInQUqCwkaRCoZB1C0FrSCtXEuydU4RQdeCRxWFJW1x2AykdL0FY9oR5phaqwaxnIlwUH+ABOiARq9oweMRuzo6kTjXHJmqC69qXaOg62+QbJhT24E6LT3EJgVCXLCkRACwSawYgEARWHW4hhtb+puf/YYKvueZi8O+XVkdZNagMawoKs5r3VgW115UHevJCaPaQV6A4mhQZEXhdKaAohzCPO+FPQkDG0AOqzMWsxuDU029lfb+UuU0KdQsZN1Byx86dhVpeCIMvzXPCUBXBCANpbZ6rihBFGYhLYMFYIE20VXSQjm1HymcEk089ffJpHVxwNOSWbD8wA7juH2xjUkxRnQJq+YjAq5/9dd+/+1bd69d3sp7eOHy9pntjXPnt5ZHw+XVkaVcNWNQ5lBx0fkcxsf+wsYKITDraGQH/V7lMyQXFMjYS/BTYq9iQAiElDFyilWFUr0vKi01tcgOyC/5ujbnULNQUELyr7GGLZwUOJr1kCYCoua58TXUc0WkiH/GVA1rwManDu7FrkBL15GOJjGlyBMbgFQSHe3IftOCiyGccmR95z+rzcEULs+ED7CPXDl35+aNvd39rDCzcvatV950rppPpsPl5fWV7avXr164eHllZYUJHMv9+9N+vrK8lCsDIg5GtLo2mFRWwVDshGk0Zgl6FyY+xyh413RdERt5O21l4ltFQm1WSWtdksYpQZdjFNdqFEHj0EyEZDDPcT7XukJD2BYxm9HEhdwlLYPmOUFHyLlTAYqKgR24SIffkOj23ahOm4y1jcBP4RZDLJf6xKHpiU7UV54g+0s//qnHr5355vOvXLx85n3PPmGM3Xv48BsvvfqVr77yla++/MWvfrNfDK8/+dily4+g9P1k8NjjG6AQSqsZ4cZab/fACmYKLsyiMEiSTu9A6wnlALBBZEIT9FUXdo3Uxo7icrGVoKn9FdsKIhrOIQhbn2L7eAlAIVR9yUBe4NGBsouSAulEQT1tyb3QHk2tXwA67ecZTnDUtvOFgZRqMNENF9djE2W3Y7cgM9R9sfnxP/d3gqCnCgqDM7J+HvLMFz161+MXt3c2bt28vffwwHu3NOytrawuDVd7xSjPi5Px5I033vra8y8fHtZ/7LmPbq72lYMiI2YWEWF/PGd11upgYAcD28uzPCdj0NqgSo5E0K0odvjoyZS8UczXJJIlcZgBUCWqcbQ+QGmvU+0guwO5xZC1ZKwOl3A4pN23tZ5iGKGmWtoIbbUmO9CCj9M3wZRAm+JZKyWeojps5IWjrGen79DauDQ3jQpgTOimw2KsAgBqoYl8QGuvZsAry9a5uq4V+/6Z91567LHzd+/uvf327uHR8cMHR8J67uzWaGlleWnjwcO9N27eWhoOz26vc+WtRWsBBKzR1RXaXBvcPRjn1lKg6kV0PzCLsUZEmaPolQZKkAh1lO9SgTshYwK4IPD90pjFldQUT6WBbLfwVUrIA0RAo0UfyzmU40D6W4hwu42rLuKmQ3j/tsFAZydu8qY2nl6otDYhxzvfpsP16DQEMfRYQ1WJkVGW14hASs95TiI4m9TDQfbku86+66lzynqwP9s/mO/tTielPzyYHx2Ov/GtN0a9c7kFdoGVhyH+KAxtrw+Pqhy1NiZMpSgxH5wqgsIVskS/M1WiqDmIKepUWOgvLCwpad2x28y0M1StrCMCaiA+qM201zeH98VX4UoXLBxazZUOCBQWCYmo72imnlJ5Wdgr24LTOzZQXfw1dI+nNi7XpBUMgJ5FM1heJeE6+SECENaetYwo9cEwN1m+srbMirOJr0p++r2P7++KL70JoqIMhlAUCGFjvVieDKdTNgTMMQRjERJyThpYYVCzDszbyCHSBdRcqvxiGyNIxL1EicCoQtR4q7WNzqZUTgRoNO8hAoz3GzhcctALmyGlzocEUG8jU5yiM4mkEFIMdcwFziloZ5XBQmTR6NlCO/moA6Qj7Axlh9CrAY2V6I+Y9XAwAM8+ZNcmWHUSGkOhDuZrdo6rmkNHlYyMhpSdLR686cBnNiOV5NUFMOzZrZUlz3NADpXmUCzwrKTovSKAyVLMQzHcRWk6j02nBdM6Smi3QHRuW8PY/abjTNnoDCERYCbDJTs+0vmEkkHIootlm/d3wzilUwsAOxDFheCsOzbxQqizpPBUEgxt2yJ0QLp5cbOmbPKpA0Ut+pplOp2yaZT2UImisHTswCYtalHxXqvKIRCSeGdMRiHcCsRGIthcGRxP+nU9UwXn2NrAwiJBUBEEE3WhqeHsaytZ2dRBmn6RokTXkKT9u+i9DNpxRWwwnBj6W5DnkGf44CarNw0apGtxm+hJ0GnCNT9N+N4olaWt+zq1A4YtlhE77aBT1epFy/B25LpDrU3H0UZwAYMg9keIyuw1C4puoIaoweU01T4VjbhAAAYwRrMBlGPOOVNUEFSO0W2RZatLK/sntVM2zMab1P8RIwSIOaIxgZ0a489GPwxbZeK0YySTy7acEwid0ia3STs3OkAiAhk0GVCmK2vZ9FimBwSKolFMWCBtV8EhuXOC6+LTbe3AAju6tW9/x2GUxqoTemCzvrCdPxEaGEHRXfu/DkXcJnEI1UwHQ/XOizTPJ+XCqUDeeiiqqiKzsgdFKfr5vpfcAxkUBWQgA+wUDawtDWdlOS1PvFXnFFWC7yUzA4AhG6UDCVU0uAQ0SBlNNAHouFp2pW0SjizqpzQS+43rPRIag2h0NMRegW+9IVrbxtIIqFPy0VZ0jkTBIHbk8xAWLI2aEQvBJy706rrwrHesj7YO1K5h6vDCG1Xg5kiyrCAMXtBY7Q/Bc4JB4EKxqsVFRsS6CoMwhXC31ycF7xlMQrIESXn0ajPcWFphYV/PHGiiKSESkFcvQNE9MYpqxbwvxTSpTtruOgFAgrAQ1y3ow1Eq8RgwwdCgkNWN/PihzE5McohuM56OpWHCBSU6vHZwVEjY3Z06g5dIFSnH6eDHurCRjlxnF46FzT7ZOFK2zVfVRl9OgAxmVudzgUgB7RCuWvGJFP62dWVUlEEP06JB7EhoqQB46BfZ2mj14Nh7duQFAY0hA+gdeCfWUGNQTNghSbd+BomI0pHCCyoLybWvYe4rpWcUGBbWGrQ8XDaGYO+eR7EIrTleN4HpPMcWWR9CzdSi04VAOoJkgdpAovUk7dChGs8M7EZ2TSm9Tds7qBTsEI5t83ubAao6LwGi1YU5JocQ7WQnGvs3gYdkNO8bd6ymdR4LswhVVEWXbO4GS5PyhJ0L+xpZAgjN0Jiaqyin4x27WpeRy0GamkYNsjzqtkIsXBJhOFfi6UkGreY5bm/nt9+s6qkxiEDtgaWIRAq4kD42RPT28O8+uTj+CRJE0EU3QNsoUmpXFHZL4O0qDAUpRNN0fyBVnjopsG0MuYyF0OE2BkHaIj+zhLpz46bchXaEUAoUswxrUYTgi66xvRZ0r7wCw8AUnPWIgnuYBIyaqjrHhAYROfRHCRfzIcXowawRJqcLliHNuRNxJhQzcAIklDynnTP54S4f76Jp9GYXM4+uakNK+TW+T4dSr9oCUcIu280I2vwU2+cPLVO6OzrY9aKM6yVs1NRhDmOjL5fMUq3t7rEdnA2ARPfyjsdlG2bFvoUxCKrR9KrxYUnhCyGopxtvltDja1eHSwPy4hDIUAS8Y+JLIzdg2/g8OzmCajszOsK/mIp4qXusgAxaWFpdzR+87Q8eSGEMUHvN3SIZviMWa9UOEWL9s639hFhOEVEXFERPxwjd2s8CeiRhh8JmS53St0ooH7eYCCS0RMGDMTogQDIqxwYqHf8rCI3dLmqqqwT8LrMGtlcDXeskM4AI7KCX21x7/+4L9956Y/7ep0dPPrHMUjsVFSAGFUwpV2R9wDvVbtrkOlEjkyBhkIAQQSJAVceuGOb9nn3zlTk7M+xZlS7SusUTtnXMBpHV9ZjWJIMU4LESzFUWGgoL9R9clEY4tbxaFmT8NjiOn+5LLL5twljFiORUoILakbKXuLlCR84sGtAIh95Id7rHT6bgoG5QBZ+4uv7M9Z3jffy3n3n4+d/d864YFLkIVJU6Bu+BOWIlpYsyUEx4/3goNs4DKY7A6JsDyqqV50E/L4y58erEOyoyE6EKncSUoEExYkvY1sYIIqoDJc8L7UhXnsblnNJtWfz/be8Im99pm8uSATQNxgip9XVuw2kbg05qKigNbCCsneidF4SDEhg3xpKigT0F4gGDlhjrqWpgq0fG0CvoqUfXMsre3p1+4d89uPHa9GPfu331yrKKL2vPqgQRaZGEDEOxr2UWdN1ku1wP1ejT0OvR2trg5j3evTu9sNXP0CirNgZp2NhNdgYHF9SctQv3VTyVNiWnnE5EprjA6sIFvA6mhRB74dF3IfxKQ9+s1XxpNsOGmoRqOyylQGGmrnGhNlr80WiYEIOUlWhjrgKkisagoLBIvCB4RyMZQRVWlszOemZoJM5/8/Xb3/qHe0++a/XZ929f2BmYDAWJCBs8KhEoKqXbWuiEdloGobIFANaY8ZT+8IXxq6/OP/Ce1WEvV/GSyDoUN+9O5fodKgenf95YrElABbWlbkw+n4ALSSa0fPvGIW4x2MPoDGcM2MD2Qe1GLtiQjQI8FolVg8qAukqjWqgCCxJr5cAwGIpDEWSLRYE54aRSPkyZZj2Oi5EQNGhTKCTTBiBUQNvDzQvoc3d91FvZ2trdH0/q6Tdfv1f75bM7o34vzwyhoZTZaTgVKVWEwvNAXUDSEpqwLR3N6hdfnRwf8dXLvXNnSKEGwlhtCAdAwDVT3K7bZmEqRzA2Rm8huwIg0iT60LSJKAqPISYjBe0eTdqpxuIiNbXpYESsWYPJC86cqSlEKRJE+P8ANOJXyRXP71IAAAAASUVORK5CYII=">
+                </div>
+
+                <div class="assistant-main">
+                    <div class="mode-tabs" role="tablist">
+                        <button type="button" id="generateTab" role="tab" aria-selected="true" aria-controls="generatePane"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>Generate</button>
+                        <button type="button" id="editTab" role="tab" aria-selected="false" aria-controls="editPane"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+                    </div>
+                    <div id="generatePane" class="prompt-row" role="tabpanel">
+                        <textarea id="websitePrompt" rows="2" maxlength="12000" aria-label="Describe the website you want to build" placeholder="Describe what you want to do... (e.g. Create a modern landing page)"></textarea>
+                        <button id="generateBtn" class="grad-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span class="label">Generate Website</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                    </div>
+                    <div id="editPane" class="prompt-row" role="tabpanel" hidden>
+                        <textarea id="editPromptAlt" rows="2" maxlength="12000" aria-label="AI edit instructions" placeholder="Tell me what to change in this website..."></textarea>
+                        <button id="applyEditAltBtn" class="grad-btn" type="button"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg><span class="label">Apply Changes</span></button>
+                    </div>
+                    <div class="quick-prompts">
+                        <strong><svg class="ico accent-ico" aria-hidden="true"><use href="#i-bolt"/></svg>Quick Prompts:</strong>
+                        <button type="button" data-prompt="Create a modern personal portfolio website with a hero section, about, skills, projects and a contact form.">Portfolio</button>
+                        <button type="button" data-prompt="Create a professional business website with a hero section, services, about, testimonials placeholders and a contact form.">Business</button>
+                        <button type="button" data-prompt="Create a clean blog website with a featured post, article list, categories and an about section.">Blog</button>
+                        <button type="button" data-prompt="Create an e-commerce storefront with a hero banner, product grid, product details and a cart interface.">E-commerce</button>
+                    </div>
+                    <div id="generationSummary" class="generation-summary" hidden></div>
+                </div>
+
+                <div class="assistant-provider">
+                    <h4><svg class="ico accent-ico" aria-hidden="true"><use href="#i-bolt"/></svg>Provider Status</h4>
+                    <div class="provider-row">
+                        <svg class="ico provider-ico" aria-hidden="true"><use href="#i-spark"/></svg>
+                        <div>
+                            <strong id="providerName">Gemini Primary</strong>
+                            <p id="providerStatus">Powered by Google Gemini AI</p>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="closeAssistantBtn" class="bare-btn close-assistant" aria-label="Close AI Assistant"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </section>
+
+            <footer class="statusbar">
+                <span id="workState" class="work-state">Ready</span>
+                <span class="status-item"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>Project: <span id="editorTitle">Website project</span></span>
+                <span class="status-item"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span id="lastSaved">Not saved yet</span></span>
+                <span id="saveStatus" class="status-message" role="status" aria-live="polite">Generate a website to start editing.</span>
+                <span id="zipStatus" class="status-message" role="status" aria-live="polite"></span>
+                <button type="button" id="showAssistantBtn" class="bare-btn" hidden><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI Assistant</button>
+                <button type="button" id="helpBtn" class="tool-btn small-btn"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></button>
+            </footer>
+
+            <dialog id="assetDialog" aria-label="Project assets">
+                <section id="assetManager" class="asset-manager">
+                    <div class="section-bar">
+                        <div>
+                            <h3>Project Assets</h3>
+                            <p class="muted small">Upload images, SVG graphics and web fonts for this website.</p>
+                        </div>
+                        <div class="bar-actions">
+                            <label class="button secondary">Upload Asset<input id="assetUploadInput" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.woff,.woff2" multiple class="sr-only"></label>
+                            <button type="button" id="closeAssetsBtn" class="bare-btn" aria-label="Close assets"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="asset-manager-info">
+                        <span id="assetUsage" class="muted small">Maximum 20 assets &middot; 350 KB each &middot; 2 MB total</span>
+                        <span id="assetStatus" class="muted small" role="status" aria-live="polite">Open a project to manage its assets.</span>
+                    </div>
+                    <div id="assetList" class="asset-list">
+                        <p class="muted small">No assets loaded.</p>
+                    </div>
+                </section>
+            </dialog>
+
+            <dialog id="versionDialog" aria-label="Version history">
+                <div class="section-bar">
+                    <div>
+                        <h3>Version History</h3>
+                        <p class="muted small">The last 10 saved versions, kept in this browser only.</p>
+                    </div>
+                    <button type="button" id="closeVersionsBtn" class="bare-btn" aria-label="Close version history"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+                </div>
+                <ul id="versionList"></ul>
+            </dialog>
+
+            <dialog id="helpDialog" aria-label="Help">
+                <div class="section-bar">
+                    <h3>Website Builder help</h3>
+                    <button type="button" id="closeHelpBtn" class="bare-btn" aria-label="Close help"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+                </div>
+                <ul>
+                    <li><b>Generate</b>: describe a website, then press Generate Website.</li>
+                    <li><b>Apply Changes</b>: describe what to change. Review the result before saving.</li>
+                    <li><b>Save Project</b>: keeps your files. Export ZIP is available after saving.</li>
+                    <li><b>Import ZIP</b>: replaces all saved files in this project.</li>
+                    <li><b>Code / Split</b>: standard layout, or a wider live preview.</li>
+                    <li><b>Minimize</b>: hides the AI panels to give the editor more room.</li>
+                    <li><b>assets</b> (in Files): upload images and fonts used by your website.</li>
+                    <li><b>Version History</b>: restore an earlier save made in this browser.</li>
+                </ul>
+            </dialog>
+        </section>
+    </main>
+
+    <script type="module" src="/website-builder/builder.js?v=4"></script>
+</body>
+</html>
