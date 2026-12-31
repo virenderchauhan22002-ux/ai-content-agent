@@ -35,6 +35,16 @@ app.use(cors({
     }
 }));
 app.use(express.json({ limit: "1mb" }));
+const rootAssetFiles = ["auth.js", "dashboard.js", "history.js", "chat.js", "script.js", "style.css", "website-planning.js", "website-builder-client.js"];
+
+for (const assetFile of rootAssetFiles) {
+    app.get("/" + assetFile, (req, res, next) => {
+        res.sendFile(require("path").join(__dirname, assetFile), err => {
+            if (err) next(err);
+        });
+    });
+}
+
 app.use(express.static(require("path").join(__dirname, "public")));
 const authOtpRouter = require("./auth-otp");
 const { getAuth } = require("firebase-admin/auth");
@@ -1477,5 +1487,3 @@ server.on(
         );
     }
 );
-
-
