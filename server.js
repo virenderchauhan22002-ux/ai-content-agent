@@ -63,6 +63,82 @@ app.use("/api/chat-sharing", chatSharingRouter);
 app.use("/api/explore", require("./explore-api")({ firebaseAuth, generateWithFallback }));
 
 // Unknown /api routes and body-parse errors must return JSON, not HTML.
+// Website Builder APIs are isolated from normal Chat and platform authentication.
+const websiteBuilderRuntimeRoutes = require("./website-builder/routes/runtime");
+const { createRuntimeServices } = require("./website-builder/services/runtime-service-factory");
+const websiteBuilderProjectsRouter = require("./website-builder/routes/projects");
+const websiteBuilderGenerateRouter = require("./website-builder/routes/generate");
+const websiteBuilderZipRouter = require("./website-builder/routes/zip");
+const websiteBuilderAssetsRouter = require("./website-builder/routes/assets");
+
+// GitHub repository provisioning is enabled only when server credentials exist.
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+const { GitHubApiClient } = require("./website-builder/providers/github-api-client");
+const { FirestoreGitHubProjectMappingService } = require("./website-builder/services/firestore-github-project-mapping-service");
+const { GitHubProjectProvisioningService } = require("./website-builder/services/github-project-provisioning-service");
+const { createGitHubProvisioningRouter } = require("./website-builder/routes/github-provisioning");
+
+const githubProvisioningService =
+    process.env.GITHUB_TOKEN && process.env.AICA_GITHUB_OWNER
+        ? new GitHubProjectProvisioningService({
+            githubClient: new GitHubApiClient(),
+            mappingService: new FirestoreGitHubProjectMappingService({
+                db: getFirestore(),
+                serverTimestamp: () => FieldValue.serverTimestamp()
+            }),
+            repositoryOwner: process.env.AICA_GITHUB_OWNER
+        })
+        : {
+            async provisionProject() {
+                const error = new Error("GitHub provisioning is not configured.");
+                error.statusCode = 503;
+                throw error;
+            }
+        };
+
+const websiteBuilderGitHubProvisioningRouter =
+    createGitHubProvisioningRouter({
+        provisioningService: githubProvisioningService,
+        projects: getFirestore().collection("websiteBuilderProjects")
+    });
+
+// Runtime services are constructed only when all required credentials exist.
+// Construction does not create a Render service or trigger a deployment.
+const runtimeCredentialsReady = [
+    "RENDER_API_KEY",
+    "GITHUB_TOKEN",
+    "AICA_GITHUB_OWNER",
+    "RENDER_OWNER_ID"
+].every(name => Boolean(process.env[name] && process.env[name].trim()));
+
+const websiteBuilderRuntimeServices = runtimeCredentialsReady
+    ? createRuntimeServices({ db: getFirestore() })
+    : null;
+
+const websiteBuilderRuntimeRouter =
+    websiteBuilderRuntimeRoutes.createRuntimeRouter({
+        orchestrator: websiteBuilderRuntimeServices?.orchestrator || null
+    });
+app.use("/api/website-builder/projects", websiteBuilderProjectsRouter);
+app.use('/api/website-builder/projects', websiteBuilderRuntimeRouter);
+app.use("/api/website-builder/projects", websiteBuilderGitHubProvisioningRouter);
+// Separate customer Owner Admin authentication.
+const ownerAdminModule = require("./website-builder/routes/owner-admin");
+app.use("/api/website-builder/owner-admin", ownerAdminModule.router);
+const ownerAdminDataRouter = require("./website-builder/routes/owner-admin-data");
+app.use("/api/website-builder/owner-admin", ownerAdminDataRouter);
+
+app.use("/api/website-builder", websiteBuilderGenerateRouter);
+app.use("/api/website-builder/zip", websiteBuilderZipRouter);
+app.use("/api/website-builder/assets", websiteBuilderAssetsRouter);
+
+// Customer website data API (separate from AICA platform authentication).
+const createCustomerApiRouter = require("./website-builder/routes/customer-api");
+app.use("/api/customer-sites", createCustomerApiRouter());
+
+
+
+
 app.use("/api", (req, res) => {
     res.status(404).json({
         success: false,

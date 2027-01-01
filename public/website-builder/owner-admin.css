@@ -1,0 +1,25 @@
+﻿*{box-sizing:border-box}
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#171717;background:#f5f5f5}
+body{margin:0;min-height:100vh}
+.auth-shell{width:min(100% - 32px,480px);margin:0 auto;padding:34px 0 24px;min-height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;align-items:baseline;gap:10px;margin-bottom:56px}
+.brand a{font-size:25px;font-weight:800;letter-spacing:-1.2px;color:#111;text-decoration:none}
+.brand span{font-size:12px;color:#777}
+.auth-card{background:#fff;border:1px solid #e6e6e6;border-radius:15px;padding:34px;box-shadow:0 12px 36px rgba(0,0,0,.045)}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:750;color:#777}
+h1{font-size:29px;letter-spacing:-.8px;margin:10px 0}
+.intro{color:#666;font-size:14px;line-height:1.6;margin:0 0 27px}
+label{display:block;font-size:13px;font-weight:650;margin:17px 0 7px}
+input{width:100%;height:46px;border:1px solid #d8d8d8;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;outline:none;background:#fff}
+input:focus{border-color:#222;box-shadow:0 0 0 3px rgba(0,0,0,.07)}
+.primary-button{width:100%;height:47px;margin-top:23px;border:0;border-radius:8px;background:#171717;color:#fff;font-size:14px;font-weight:650;cursor:pointer}
+.primary-button:hover{background:#333}
+.primary-button:disabled{opacity:.55;cursor:wait}
+.notice{padding:13px 14px;background:#f5f5f5;border:1px solid #e5e5e5;border-radius:8px;color:#444;font-size:13px;line-height:1.6}
+.field-help{font-size:12px;color:#777;margin:9px 0 0}
+.status-message{min-height:20px;margin:17px 0 0;font-size:13px;line-height:1.5;color:#a32121}
+.status-message.success{color:#216b3a}
+.security-note{border-top:1px solid #eee;padding-top:17px;margin:20px 0 0;color:#888;font-size:11px;text-align:center}
+footer{margin-top:auto;padding-top:38px;text-align:center;color:#999;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:520px){.auth-shell{padding-top:22px}.brand{margin-bottom:35px}.auth-card{padding:25px 21px}h1{font-size:26px}}

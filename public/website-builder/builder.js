@@ -62,10 +62,30 @@ function setBusy(button, busy, busyText, normalText) {
     setLabel(button, busy ? busyText : normalText);
 }
 
+// Website Builder is hosted on Firebase Hosting while its authenticated API runs on Render.
+// Keep local development usable whether the page is served by Express (3000) or a static server (5500).
+const API_BASE_URL = (() => {
+    const configured = document.querySelector('meta[name="aica-api-base"]')?.content?.trim();
+    if (configured) return new URL(configured, window.location.origin).origin;
+
+    const host = window.location.hostname;
+    if (host === "ai-content-agent-a9820.web.app" || host === "ai-content-agent-a9820.firebaseapp.com") {
+        return "https://ai-content-agent-3hb3.onrender.com";
+    }
+    if ((host === "localhost" || host === "127.0.0.1") && window.location.port === "5500") {
+        return "http://127.0.0.1:3000";
+    }
+    return window.location.origin;
+})();
+
+function apiUrl(path) {
+    return new URL(path, API_BASE_URL).toString();
+}
+
 async function api(path, options = {}) {
     if (!currentUser) throw new Error("Please sign in again.");
     const token = await currentUser.getIdToken();
-    const response = await fetch(path, {
+    const response = await fetch(apiUrl(path), {
         ...options,
         headers: {
             "Content-Type": "application/json",
@@ -743,7 +763,7 @@ async function loadPreviewAssetUrls() {
         if (previewAssetUrls.has(cacheKey)) continue;
 
         const response = await fetch(
-            `/api/website-builder/assets/${encodeURIComponent(projectId)}/${encodeURIComponent(asset.id)}/content`,
+            apiUrl(`/api/website-builder/assets/${encodeURIComponent(projectId)}/${encodeURIComponent(asset.id)}/content`),
             { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -1030,6 +1050,17 @@ function handlePreviewMessage(event, frame) {
 
             const adminMatch = suffix.match(/^admin\/auth\/(login|session|change-password|logout)$/);
             const authMatch = suffix.match(/^auth\/(register|login|session|logout)$/);
+
+            // The sandbox preview executes frontend files only; generated customer backends are not running here.
+            // Return a clear capability response instead of calling non-existent preview-auth/preview-admin routes.
+            if (adminMatch || authMatch || /^records(?:\/|$)/.test(suffix)) {
+                return reply(501, {
+                    success: false,
+                    code: "PREVIEW_BACKEND_UNAVAILABLE",
+                    message: "Login, registration and database features need the generated website backend to be deployed. Live Preview does not run backend services."
+                });
+            }
+
             let targetPath = "";
             const token = typeof message.sessionToken === "string" ? message.sessionToken : "";
             const isAdminToken = token.startsWith("aica_preview_admin_");
@@ -1234,7 +1265,7 @@ async function renderAssetList() {
 
             const token = await currentUser.getIdToken();
             fetch(
-                `/api/website-builder/assets/${encodeURIComponent(projectId)}/${encodeURIComponent(asset.id)}/content`,
+                apiUrl(`/api/website-builder/assets/${encodeURIComponent(projectId)}/${encodeURIComponent(asset.id)}/content`),
                 { headers: { Authorization: `Bearer ${token}` } }
             ).then(response => {
                 if (!response.ok) throw new Error("Preview unavailable");
@@ -1294,7 +1325,7 @@ async function uploadProjectAssets(files) {
             formData.append("file", file);
 
             const response = await fetch(
-                `/api/website-builder/assets/${encodeURIComponent(projectId)}`,
+                apiUrl(`/api/website-builder/assets/${encodeURIComponent(projectId)}`),
                 {
                     method: "POST",
                     headers: { Authorization: `Bearer ${token}` },
@@ -1633,7 +1664,7 @@ async function importWebsiteZip(file) {
         formData.append("file", file);
 
         const response = await fetch(
-            `/api/website-builder/zip/${encodeURIComponent(activeProject.id)}/import-zip`,
+            apiUrl(`/api/website-builder/zip/${encodeURIComponent(activeProject.id)}/import-zip`),
             {
                 method: "POST",
                 headers: { Authorization: `Bearer ${token}` },
@@ -1692,7 +1723,7 @@ async function exportWebsiteZip() {
     try {
         const token = await currentUser.getIdToken();
         const response = await fetch(
-            `/api/website-builder/zip/${encodeURIComponent(activeProject.id)}/export-zip`,
+            apiUrl(`/api/website-builder/zip/${encodeURIComponent(activeProject.id)}/export-zip`),
             {
                 method: "GET",
                 headers: { Authorization: `Bearer ${token}` }
@@ -2112,14 +2143,14 @@ $("publishWebsiteBtn").addEventListener("click", async () => {
         return;
     }
     if (isDirty) {
-        setSaveStatus("Saving changes before opening publishing...");
+        setSaveStatus("Saving changes before publishing...");
         await saveWebsite();
     }
     if (saveInProgress || isDirty) {
         setSaveStatus("Save did not complete. Please resolve the save issue before publishing.");
         return;
     }
-    window.location.assign(`/website-builder/project.html?id=${encodeURIComponent(activeProject.id)}`);
+    setSaveStatus("Website changes are saved. Publishing is not connected yet because the Cloudflare Pages publish API is not configured.");
 });
 $("settingsBtn").addEventListener("click", () => {
     if (!activeProject) return;
@@ -2128,8 +2159,12 @@ $("settingsBtn").addEventListener("click", () => {
     window.location.assign(`/website-builder/project.html?id=${encodeURIComponent(activeProject.id)}&settings=1`);
 });
 $("ownerAdminBtn").addEventListener("click", () => {
-    const query = activeProject ? `?projectId=${encodeURIComponent(activeProject.id)}` : "";
-    window.open(`/owner-admin/${activeProject ? "login" : "activate"}.html${query}`, "_blank", "noopener");
+    if (!activeProject?.id) {
+        setSaveStatus("Open a saved website project before accessing Owner Admin.");
+        return;
+    }
+    const query = `?projectId=${encodeURIComponent(activeProject.id)}`;
+    window.open(`/website-builder/owner-admin.html${query}`, "_blank", "noopener");
 });
 $("websiteAdminBtn").addEventListener("click", async () => {
     if (!activeProject || !workingFiles.some(file => /(^|\/)admin\.html$/i.test(file.path))) {

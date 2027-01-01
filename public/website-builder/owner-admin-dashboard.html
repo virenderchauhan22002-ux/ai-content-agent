@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Owner Admin | AICA</title>
+  <link rel="stylesheet" href="/website-builder/owner-admin-dashboard.css">
+  <script src="/website-builder/owner-admin-dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/website-builder/">
+        <span class="brand-mark">A</span>
+        <span>AICA<small>OWNER ADMIN</small></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="overview">Overview</button>
+        <button class="nav-item" data-view="data">Data Manager</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="account-info">
+          <span class="account-dot"></span>
+          <span id="accountEmail">Loading account...</span>
+        </div>
+        <button id="logoutButton" class="logout-button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">OWNER WORKSPACE</div>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <span class="secure-label">Secure session</span>
+      </header>
+
+      <div id="statusMessage" class="status-message" role="status" aria-live="polite" hidden></div>
+
+      <section id="overviewView" class="view">
+        <div class="welcome-section">
+          <div>
+            <h2>Website administration</h2>
+            <p>Manage your website's connected data and records.</p>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="stat-card">
+            <span class="stat-label">ACCOUNT</span>
+            <strong id="overviewEmail">—</strong>
+            <span class="stat-note">Authenticated Owner Admin</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">PROJECT</span>
+            <strong id="projectIdentifier">—</strong>
+            <span class="stat-note">Connected website project</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">DATA ACCESS</span>
+            <strong id="dataAccessStatus">Verifying</strong>
+            <span class="stat-note">Protected server-side access</span>
+          </article>
+        </div>
+
+        <div class="content-card">
+          <div class="card-heading">
+            <div>
+              <h3>Data management</h3>
+              <p>Manage records stored for this website.</p>
+            </div>
+            <button class="primary-button" data-open-view="data">Open Data Manager</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dataView" class="view" hidden>
+        <div class="data-toolbar">
+          <div>
+            <h2>Website data</h2>
+            <p>Records are loaded directly from the connected database.</p>
+          </div>
+          <button id="refreshButton" class="secondary-button">Refresh</button>
+        </div>
+
+        <div class="content-card">
+          <div class="collection-toolbar">
+            <div class="collection-select">
+              <label for="collectionName">Collection name</label>
+              <input id="collectionName" type="text" maxlength="48"
+                placeholder="e.g. customers" autocomplete="off">
+            </div>
+            <button id="loadCollectionButton" class="secondary-button">Load collection</button>
+          </div>
+
+          <div id="collectionHelp" class="help-text">
+            Enter an existing collection name to load its records. A new collection is created when its first record is saved.
+          </div>
+
+          <div class="records-heading">
+            <div>
+              <h3 id="recordsTitle">Records</h3>
+              <span id="recordCount" class="muted-text">No collection loaded</span>
+            </div>
+            <button id="createRecordButton" class="primary-button" disabled>+ Create record</button>
+          </div>
+
+          <div id="recordsContainer" class="records-container">
+            <div class="empty-state">
+              <h3>No collection selected</h3>
+              <p>Enter a collection name above to load its actual records.</p>
+            </div>
+          </div>
+        </div>
+
+        <section id="recordEditor" class="content-card editor-card" hidden>
+          <div class="card-heading">
+            <div>
+              <h3 id="editorTitle">Create record</h3>
+              <p>Enter valid JSON data for this record.</p>
+            </div>
+          </div>
+          <label for="recordJson">Record data (JSON object)</label>
+          <textarea id="recordJson" rows="12" spellcheck="false"
+            placeholder='{\n  "name": "Example"\n}'></textarea>
+          <div id="editorError" class="editor-error" role="alert"></div>
+          <div class="editor-actions">
+            <button id="cancelEditorButton" class="secondary-button">Cancel</button>
+            <button id="saveRecordButton" class="primary-button">Save record</button>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        AICA Owner Admin <span>•</span> Connected data workspace
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

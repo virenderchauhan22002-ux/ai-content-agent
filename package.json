@@ -1,21 +1,33 @@
 {
-  "dependencies": {
-    "@aws-sdk/client-s3": "^3.1179.0",
-    "@google/genai": "^2.27.0",
-    "@huggingface/inference": "^4.13.30",
-    "archiver": "^7.0.1",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.5",
-    "express": "^5.2.1",
-    "firebase-admin": "^14.5.1",
-    "multer": "^2.5.0",
-    "resend": "^6.39.0",
-    "unzipper": "^0.12.5"
-  },
-  "devDependencies": {
-    "@firebase/rules-unit-testing": "^6.0.0",
-    "firebase": "^13.5.0",
-    "firebase-tools": "^15.40.0",
-    "jest": "^30.5.2"
-  }
+    "dependencies": {
+        "@aws-sdk/client-s3": "^3.1179.0",
+        "@google/genai": "^2.27.0",
+        "@huggingface/inference": "^4.13.30",
+        "archiver": "^7.0.1",
+        "cors": "^2.8.6",
+        "dotenv": "^18.0.5",
+        "express": "^5.2.1",
+        "firebase-admin": "^14.5.1",
+        "multer": "^2.5.0",
+        "openai": "^7.82.1",
+        "resend": "^6.39.0",
+        "unzipper": "^0.12.5"
+    },
+    "devDependencies": {
+        "@firebase/rules-unit-testing": "^6.0.0",
+        "firebase": "^13.5.0",
+        "firebase-tools": "^15.40.0",
+        "jest": "^30.5.2"
+    },
+    "name": "ai-content-agent",
+    "version": "2.0.0",
+    "private": true,
+    "scripts": {
+        "start": "node server.js",
+        "test:website-builder": "node tests/website-builder-basic-flow.test.cjs && node tests/website-builder-file-policy.test.cjs && node tests/runtime-lifecycle.test.cjs && node tests/runtime-registry.test.cjs && node tests/runtime-operation-lifecycle.test.cjs && node tests/runtime-operation-registry.test.cjs && node tests/runtime-routes.test.cjs && node tests/runtime-provider.test.cjs && node tests/runtime-mock-provider.test.cjs && node tests/runtime-orchestrator.test.cjs && node tests/runtime-orchestrator-recovery.test.cjs && node tests/render-api-client.test.cjs && node tests/render-runtime-provider.test.cjs && node tests/github-api-client.test.cjs && node tests/github-repository-service.test.cjs && node tests/firestore-github-sync-service.test.cjs && node tests/github-project-mapping.test.cjs && node tests/firestore-github-project-mapping-service.test.cjs && node tests/github-project-provisioning-service.test.cjs && npm run test:customer-sites",
+        "test:website-builder-basic": "node tests/website-builder-basic-flow.test.cjs && node tests/website-builder-auth-contract.test.cjs && node tests/website-builder-patch-static.test.cjs",
+        "test:owner-admin": "node tests/owner-admin.test.cjs",
+        "test:website-builder-auth-contract": "node tests/website-builder-auth-contract.test.cjs",
+        "test:customer-sites": "node tests/customer-api.test.cjs && node tests/customer-project-security.test.cjs && node tests/customer-session-service.test.cjs && node tests/customer-site-auth.test.cjs"
+    }
 }

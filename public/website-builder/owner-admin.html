@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Owner Admin | AICA</title>
+  <link rel="stylesheet" href="/website-builder/owner-admin.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <header class="brand">
+      <a href="/website-builder/" aria-label="AICA">AICA</a>
+      <span>AI Content Agent</span>
+    </header>
+
+    <section class="auth-card" aria-labelledby="pageTitle">
+      <div class="eyebrow">WEBSITE MANAGEMENT</div>
+      <h1 id="pageTitle">Owner Admin</h1>
+      <p class="intro" id="pageIntro">Sign in to manage your website.</p>
+
+      <div id="loginPanel">
+        <form id="loginForm">
+          <label for="email">Administrator email</label>
+          <input id="email" name="email" type="email"
+            autocomplete="username" maxlength="254" required>
+
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password"
+            autocomplete="current-password" maxlength="256" required>
+
+          <button class="primary-button" id="loginButton" type="submit">
+            Sign in
+          </button>
+        </form>
+      </div>
+
+      <div id="passwordPanel" hidden>
+        <div class="notice">
+          Your temporary password must be replaced before you can access
+          the Owner Admin dashboard.
+        </div>
+        <form id="passwordForm">
+          <label for="newPassword">New password</label>
+          <input id="newPassword" name="newPassword" type="password"
+            autocomplete="new-password" minlength="12" maxlength="128" required>
+
+          <label for="confirmPassword">Confirm new password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password"
+            autocomplete="new-password" minlength="12" maxlength="128" required>
+
+          <p class="field-help">Use at least 12 characters.</p>
+          <button class="primary-button" id="changePasswordButton" type="submit">
+            Set new password
+          </button>
+        </form>
+      </div>
+
+      <p id="statusMessage" class="status-message" role="status"
+        aria-live="polite"></p>
+      <p class="security-note">Secure, project-specific administrator access.</p>
+    </section>
+
+    <footer>AICA · Owner Admin</footer>
+  </main>
+
+  <script src="/website-builder/owner-admin.js" defer></script>
+</body>
+</html>
